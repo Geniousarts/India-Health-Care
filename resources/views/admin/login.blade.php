@@ -28,7 +28,7 @@
                         <h2>Sign In</h2>
                         <p>Enter your username and password to login</p>
                     </div>
-                    <form method="POST" action="{{ route('admin.login') }}" class="text-left login-form needs-validation" id="login" novalidate = "novalidate">
+                    <form method="POST" action="{{ route('login') }}" class="text-left login-form needs-validation" id="login" novalidate = "novalidate">
                         @csrf
 
                     <div class="col-md-12">
