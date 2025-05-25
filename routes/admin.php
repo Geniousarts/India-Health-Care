@@ -136,7 +136,7 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
     Route::put('password', [PasswordController::class, 'update'])->name('password.update');
 });
-Route::get('/admin/login', [AdminController::class, 'AdminLogin'])->name('admin.login')->middleware(RedirectIfAuthenticated::class);
+Route::get('/admin/login', [AdminController::class, 'AdminLogin'])->name('login')->middleware(RedirectIfAuthenticated::class);
 Route::post('admin/login', [AuthenticatedSessionController::class, 'store']);
 Route::get('/admin/logout', [AdminController::class, 'AdminLogout'])->name('admin.logout');
 // End Group Admin Middleware
