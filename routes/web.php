@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\CodeGeneratorController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +16,8 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
+Route::get('/code-generator', [CodeGeneratorController::class, 'showForm'])->name('code-generator.show');
+Route::post('/code-generator', [CodeGeneratorController::class, 'generate'])->name('code-generator.generate');
 require __DIR__.'/admin.php';
 
 // require __DIR__ . '/auth.php';
