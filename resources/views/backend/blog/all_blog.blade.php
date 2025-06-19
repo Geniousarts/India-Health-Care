@@ -25,6 +25,7 @@
                                         <th>Post Category</th>
                                         <th>Post Title</th>
                                         <th>Created</th>
+                                        <th class="text-center">Status</th>
                                         <th class="text-center">Action</th>
                                     </tr>
                                 </thead>
@@ -46,10 +47,20 @@
                                                 <img src="{{ asset($small_img) }}"
                                                     class="img-thumbnail img-fluid img-responsive w-10">
                                             </td>
-                                            <td> <span class="badge badge-light-{{ ($post->popular==1)?'secondary':'success'}}">{{ ($post->popular==1)?'Popular':'Normal'}}</span></td>
+                                            <td> <span
+                                                    class="badge badge-light-{{ $post->popular == 1 ? 'secondary' : 'success' }}">{{ $post->popular == 1 ? 'Popular' : 'Normal' }}</span>
+                                            </td>
                                             <td>{{ $post->category->category_name }}</td>
-                                            <td>{{ $post->post_title }}</td>
-                                            <td>{{ $post->created_at->format('l d M Y') }}</td>
+                                            <td>{{ Str::words($post->post_title, 3, '...') }}</td>
+                                            <td>{{ $post->created_at->format('l d M Y h:i A') }}</td>
+                                            <td class="text-center">
+                                                <button type="button"
+                                                    onClick="statusFunction( {{ $post->id }} ,'Blog')"
+                                                    class="shadow-none badge badge-light-{{ $post->status == 1 ? 'danger' : 'success' }} warning changestatus{{ $post->id }}  bs-tooltip"
+                                                    data-toggle="tooltip" data-placement="top" title="Status"
+                                                    data-original-title="Status">{{ $post->status == 1 ? 'Deactive' : 'Active' }}</button>
+
+                                            </td>
                                             <td class="text-center">
                                                 <div class="action-btns">
                                                     <a href="{{ route('blog.edit', $post->id) }}"
@@ -105,7 +116,7 @@
                     }
                 });
                 if (checkedValues.length === 0) {
-                    // Display an alert if none are checked               
+                    // Display an alert if none are checked
                     toastr.warning("Please check at least one checkbox.");
                 } else {
                     // Output the array to the console (you can do whatever you want with the array)
@@ -124,11 +135,76 @@
                         _token: crf,
                         id: checkedValues,
                         table: table,
-                        table: table
                     }, function(data) {
                         toastr.success("Selected Data Deleted");
                     });
                 }
+            }
+
+            function statusFunction(id, table) {
+                // event.preventDefault(); // prevent form submit
+                // var form = event.target.form; // storing the form
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                })
+
+                document.querySelector('.warning.changestatus' + id).addEventListener('click', function() {
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: "You want to change the status!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Yes, Change it!',
+                        cancelButtonText: 'No, cancel!',
+                        reverseButtons: true
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            swalWithBootstrapButtons.fire(
+                                'Changed!',
+                                'Your status has been changed.',
+                                'success'
+                            )
+                            setTimeout(function() {
+                                var crf = '{{ csrf_token() }}';
+                                $.post("{{ route('blog.status') }}", {
+                                    _token: crf,
+                                    id: id,
+                                    table: table
+                                }, function(data) {
+                                    var elems = document.querySelector('.warning.changestatus' +
+                                        id);
+                                    if (data == 'active') {
+                                        elems.classList.remove("badge-light-danger");
+                                        elems.classList.add("badge-light-success");
+                                        elems.innerText = 'Active';
+                                        toastr.success("Status Active");
+                                    } else {
+                                        elems.classList.remove("badge-light-success");
+                                        elems.classList.add("badge-light-danger");
+                                        elems.innerText = 'Deactive';
+                                        toastr.warning(" Status Deactived");
+                                    }
+
+                                });
+
+                            }, 1000);
+                        } else if (
+                            /* Read more about handling dismissals below */
+                            result.dismiss === Swal.DismissReason.cancel
+                        ) {
+                            swalWithBootstrapButtons.fire(
+                                'Cancelled',
+                                'Your status is not Changed :)',
+                                'error'
+                            )
+                        }
+                    })
+                })
+
             }
 
             function deleteFunction(id, table) {
