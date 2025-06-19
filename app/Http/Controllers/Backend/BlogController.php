@@ -235,7 +235,7 @@ class BlogController extends Controller
             }
         }
 
-        //  $blogs->delete();
+          $blogs->delete();
         $notification = array(
             'message' => 'Blog Deleted successfully',
             'alert-type' => 'success',
