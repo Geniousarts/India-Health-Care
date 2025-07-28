@@ -3,28 +3,32 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
-
 use App\Models\Blog;
 use App\Models\Blogcategory;
 use App\Models\Blogtag;
 use App\Models\ImagePresets;
+use App\Traits\CommonTrait;
+use App\Traits\ImageGenTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Traits\ImageGenTrait;
-use App\Traits\CommonTrait;
 
 class BlogController extends Controller
 {
-    public $path = "upload/blog/thumbnail/";
+    public $path = 'upload/blog/thumbnail/';
+
     public $image_preset;
+
     public $image_preset_main;
-    use ImageGenTrait;
+
     use CommonTrait;
+    use ImageGenTrait;
+
     public function __construct()
     {
         $this->image_preset = ImagePresets::whereIn('id', [4, 12])->get();
         $this->image_preset_main = ImagePresets::find(14);
     }
+
     public function index()
     {
         $blog = Blog::latest()->with(['category:id,category_name'])->get(['id', 'blogcat_id', 'popular', 'post_title', 'post_image', 'status', 'created_at']);
@@ -39,6 +43,7 @@ class BlogController extends Controller
     {
         $blogCategories = Blogcategory::pluck('category_name', 'id');
         $postTags = Blogtag::pluck('tag_name', 'id');
+
         return view('backend.blog.add_blog', compact('blogCategories', 'postTags'));
     }
 
@@ -50,11 +55,11 @@ class BlogController extends Controller
 
         $validated = $request->validate([
             'post_title' => 'required|unique:blogs|max:200',
-            'post_image' =>  'mimes:jpeg,jpg,png|max:5048',
+            'post_image' => 'mimes:jpeg,jpg,png|max:5048',
         ]);
         $post_tag = $request->post_tags;
         if ($post_tag != '') {
-            $post_tags = implode(",", $post_tag);
+            $post_tags = implode(',', $post_tag);
         }
 
         $image = $request->file('post_image');
@@ -65,22 +70,23 @@ class BlogController extends Controller
             $save_url = '';
         }
 
-        $blog =  Blog::insert([
+        $blog = Blog::insert([
             'blogcat_id' => $request->blogcat_id,
             'popular' => $request->popular,
             'user_id' => Auth::user()->id,
             'post_title' => $request->post_title,
             'post_slug' => strtolower(str_replace(' ', '-', $request->post_title)),
-            'post_image' =>  $save_url,
+            'post_image' => $save_url,
             'short_descp' => $request->short_descp,
             'long_descp' => $request->long_descp,
             'post_tags' => $post_tags,
         ]);
 
-        $notification = array(
+        $notification = [
             'message' => 'Blog Added Successfully',
             'alert-type' => 'success',
-        );
+        ];
+
         return redirect()->back()->with($notification);
     }
 
@@ -99,6 +105,7 @@ class BlogController extends Controller
     {
         $blogCategories = Blogcategory::pluck('category_name', 'id');
         $postTags = Blogtag::pluck('tag_name', 'id');
+
         return view('backend.blog.edit_blog', compact('blog', 'blogCategories', 'postTags'));
     }
 
@@ -108,21 +115,21 @@ class BlogController extends Controller
     public function update(Request $request, Blog $blog)
     {
         $validated = $request->validate([
-            'post_image' =>  'mimes:jpeg,jpg,png|max:5048',
+            'post_image' => 'mimes:jpeg,jpg,png|max:5048',
         ]);
         $post_tag = $request->post_tags;
 
         if (is_array($post_tag)) {
-            $post_tags = implode(",", $post_tag);
+            $post_tags = implode(',', $post_tag);
         }
 
         $image = $request->file('post_image');
         if ($request->file('post_image') != null) {
             if (file_exists($blog->post_image)) {
                 $img = explode('.', $blog->post_image);
-                $small_img = $img[0] . "_thumb." . $img[1];
-                $small_img_front = $img[0] . "_blog_image_front." . $img[1];
-                $small_img_large = $img[0] . "_blog_image_large." . $img[1];
+                $small_img = $img[0].'_thumb.'.$img[1];
+                $small_img_front = $img[0].'_blog_image_front.'.$img[1];
+                $small_img_large = $img[0].'_blog_image_large.'.$img[1];
                 if (file_exists($blog->post_image)) {
                     unlink($blog->post_image);
                 }
@@ -151,7 +158,7 @@ class BlogController extends Controller
             'popular' => $request->popular,
             'post_title' => $request->post_title,
             'post_slug' => strtolower(str_replace(' ', '-', $request->post_title)),
-            'post_image' =>  $save_url,
+            'post_image' => $save_url,
             'short_descp' => $request->short_descp,
             'long_descp' => $request->long_descp,
             'post_tags' => $post_tags,
@@ -161,17 +168,17 @@ class BlogController extends Controller
             'meta_description' => $request->meta_description,
             'meta_keywords' => $request->meta_keywords,
         ]);
-        $notification = array(
+        $notification = [
             'message' => 'Blog Updated Successfully',
             'alert-type' => 'success',
-        );
+        ];
+
         return redirect()->back()->with($notification);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-
     public function BlogDetails($slug)
     {
 
@@ -194,7 +201,9 @@ class BlogController extends Controller
         $dpost = Blog::latest()->limit(3)->get();
 
         return view('frontend.blog.blog_cat_list', compact('blog', 'breadcat', 'bcategory', 'dpost'));
-    } // End Method
+    }
+
+    // End Method
     public function BlogList()
     {
 
@@ -203,18 +212,20 @@ class BlogController extends Controller
         $dpost = Blog::latest()->limit(3)->get();
 
         return view('frontend.blog.blog_list', compact('blog', 'bcategory', 'dpost'));
-    } // End Method
+    }
+
+    // End Method
     public function BlogDelete(Request $request)
     {
 
         if (is_array($request->id)) {
             $blogs = Blog::whereIn('id', $request->id);
             foreach ($blogs as $blog) {
-                $image =public_path($blog->post_image);
+                $image = public_path($blog->post_image);
                 if (file_exists($image)) {
                     $img = explode('.', $blog->post_image);
-                    $small_img = $img[0] . "_" . $this->image_preset[0]->name . "." . $img[1];
-                    $small_img1 = $img[0] . "_" . $this->image_preset[1]->name . "." . $img[1];
+                    $small_img = $img[0].'_'.$this->image_preset[0]->name.'.'.$img[1];
+                    $small_img1 = $img[0].'_'.$this->image_preset[1]->name.'.'.$img[1];
                     unlink(public_path($small_img));
                     unlink(public_path($small_img1));
                     unlink(public_path($blog->post_image));
@@ -222,12 +233,12 @@ class BlogController extends Controller
             }
         } else {
             $blogs = Blog::find($request->id);
-              $image =public_path($blogs->post_image);
+            $image = public_path($blogs->post_image);
 
-           if (file_exists($image)) {
+            if (file_exists($image)) {
                 $img = explode('.', $blogs->post_image);
-                $small_img = $img[0] . "_" . $this->image_preset[0]->name . "." . $img[1];
-                $small_img1 = $img[0] . "_" . $this->image_preset[1]->name . "." . $img[1];
+                $small_img = $img[0].'_'.$this->image_preset[0]->name.'.'.$img[1];
+                $small_img1 = $img[0].'_'.$this->image_preset[1]->name.'.'.$img[1];
 
                 unlink(public_path($small_img));
                 unlink(public_path($small_img1));
@@ -235,11 +246,12 @@ class BlogController extends Controller
             }
         }
 
-          $blogs->delete();
-        $notification = array(
+        $blogs->delete();
+        $notification = [
             'message' => 'Blog Deleted successfully',
             'alert-type' => 'success',
-        );
+        ];
+
         return redirect()->back()->with($notification);
     }
 }

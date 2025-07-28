@@ -1,4 +1,5 @@
 <?php
+
 use App\Http\Controllers\CodeGeneratorController;
 use Illuminate\Support\Facades\Route;
 
