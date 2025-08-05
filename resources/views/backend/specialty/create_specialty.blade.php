@@ -3,8 +3,8 @@
 
 
     <div class="seperator-header layout-top-spacing">
-        <a href="{{ route('blog.index') }}">
-            <h4 class="">Show Blog</h4>
+        <a href="{{ route('specialties.index') }}">
+            <h4 class="">Show Specialty</h4>
         </a>
     </div>
     <div class="page-content">
@@ -13,10 +13,10 @@
             <div class="col-md-12 grid-margin stretch-card">
                 <div class="card">
                     <div class="card-body">
-                        <h6 class="card-title fw-bold">Add Post</h6>
-                        
-                        {{-- resources/views/components/backend/backend_component/blog-form.blade.php --}}
-                        <x-backend.backend_component.blog-form :$blogCategories :$postTags  :isEdit="false" />
+                        <h6 class="card-title fw-bold">Add Specialty</h6>
+
+                        {{-- resources/views/components/backend/backend_component/specialty-form.blade.php --}}
+                        <x-backend.backend_component.specialty-form  :isEdit="false" />
 
                     </div>
                 </div>

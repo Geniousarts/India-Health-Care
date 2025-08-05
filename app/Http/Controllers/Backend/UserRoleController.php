@@ -5,16 +5,17 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
+use App\Traits\CommonTrait;
 
 class UserRoleController extends Controller
 {
+    use CommonTrait;
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         $roles = Role::all();
-
         return view('backend.other.roles.all_roles', compact('roles'));
     }
 
@@ -31,53 +32,46 @@ class UserRoleController extends Controller
      */
     public function store(Request $request)
     {
-        Role::create([
-            'name' => $request->name,
+        $request->validate([
+            'name' => 'required|unique:roles|max:100',
         ]);
 
-        $notification = [
-            'message' => 'Role Create Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->route('roles.index')->with($notification);
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
+        return $this->executeWithNotification(
+            function () use ($request) {
+                Role::create(['name' => $request->name]);
+            },
+            'Role Created Successfully',
+            'Failed to create role.',
+            false
+        ) ?? redirect()->route('roles.index'); // ensure redirect if null
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
-        $roles = Role::findOrFail($id);
-
-        return view('backend.other.roles.edit_roles', compact('roles'));
+        $role = Role::findOrFail($id);
+        return view('backend.other.roles.edit_roles', compact('role'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
-        $role_id = $id;
-
-        Role::findOrFail($role_id)->update([
-            'name' => $request->name,
+        $request->validate([
+            'name' => 'required|max:100|unique:roles,name,' . $id,
         ]);
 
-        $notification = [
-            'message' => 'Role Updated Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->route('roles.index')->with($notification);
+        return $this->executeWithNotification(
+            function () use ($request, $id) {
+                Role::findOrFail($id)->update(['name' => $request->name]);
+            },
+            'Role Updated Successfully',
+            'Failed to update role.',
+            false
+        ) ?? redirect()->route('roles.index');
     }
 
     /**
@@ -85,13 +79,15 @@ class UserRoleController extends Controller
      */
     public function delete(Request $request)
     {
-        Role::findOrFail($request->id)->delete();
-
-        $notification = [
-            'message' => 'Role Deleted Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
+        return $this->executeWithNotification(
+            function () use ($request) {
+                Role::findOrFail($request->id)->delete();
+            },
+            'Role Deleted Successfully',
+            'Failed to delete role.'
+        );
     }
+
+
 }
+

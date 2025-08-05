@@ -1,8 +1,8 @@
 <x-dashboard-layout>
     @section('title', breadcrumb())
     <div class="seperator-header layout-top-spacing">
-        <a href="{{ route('blog.create') }}">
-            <h4 class="">Add Blog</h4>
+        <a href="{{ route('locations.create') }}">
+            <h4 class="">Add location</h4>
         </a>
     </div>
     <div class="page-content">
@@ -12,7 +12,7 @@
             <div class="col-md-12 grid-margin stretch-card">
                 <div class="card">
                     <div class="card-body">
-                        <h6 class="card-title fw-bold">All Blog</h6>
+                        <h6 class="card-title fw-bold">All Location</h6>
 
                         <div class="table-responsive">
                             <table id="html5-extension" class="table dt-table-hover">
@@ -20,57 +20,42 @@
                                     <tr>
                                         <th>-</th>
                                         <th>ID</th>
-                                        <th>Image</th>
-                                        <th>Popular</th>
-                                        <th>Post Category</th>
-                                        <th>Post Title</th>
+                                        <th>Name </th>
+                                        <th>Parent </th>
                                         <th>Status</th>
                                         <th>Created</th>
                                         <th class="text-center">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($blog as $post)
-                                        <tr class="blog-{{ $post->id }}">
+                                    @foreach ($locations as $location)
+                                        <tr class="location-{{ $location->id }}">
                                             <td style="width:1%"><span class="form-check form-check-primary"><input
                                                         class="form-check-input mixed_child "
-                                                        value="{{ $post->id }}" type="checkbox"></span></td>
-                                            <td>{{ $post->id }}</td>
-                                            <td>@php
-                                                if (!empty($post->post_image)) {
-                                                    $img = explode('.', $post->post_image);
-                                                    $small_img = ($img[0] ?? '') . '_thumb.' . ($img[1] ?? 'jpg');
-                                                } else {
-                                                    $small_img = '/upload/no_image.jpg'; # code...
-                                                }
-                                            @endphp
-                                                <img src="{{ asset($small_img) }}"
-                                                    class="img-thumbnail img-fluid img-responsive w-10">
-                                            </td>
-                                            <td> <span
-                                                    class="badge badge-light-{{ $post->popular == 1 ? 'secondary' : 'success' }}">{{ $post->popular == 1 ? 'Popular' : 'Normal' }}</span>
-                                            </td>
-                                            <td>{{ $post->category->category_name }}</td>
-                                            <td>{{ $post->post_title }}</td>
+                                                        value="{{ $location->id }}" type="checkbox"></span></td>
+                                            <td>{{ $location->id }}</td>
+
+                                            <td>{{ $location->name }}</td>
+                                            <td>{{ $location->parent?->name }}</td>
                                             <td class="text-center">
-                                                <button type="button" onClick="statusFunction( {{$blog->id}} ,'blog')"
-                                                    class="shadow-none badge badge-light-{{ $blog->status == 1 ? 'danger' : 'success' }} warning changestatus{{ $blog->id }}  bs-tooltip"
+                                                <button type="button" onClick="statusFunction( {{$location->id}} ,'Location')"
+                                                    class="shadow-none badge badge-light-{{ $location->status == 1 ? 'danger' : 'success' }} warning changestatus{{ $location->id }}  bs-tooltip"
                                                     data-toggle="tooltip" data-placement="top" title="Status"
-                                                    data-original-title="Status">{{ $blog->status == 1 ? 'Deactive' : 'Active' }}</button>
-        
+                                                    data-original-title="Status">{{ $location->status == 1 ? 'Deactive' : 'Active' }}</button>
+
                                             </td>
-                                            <td>{{ $post->created_at->format('l d M Y') }}</td>
+                                            <td>{{ $location->created_at->format('l d M Y') }}</td>
                                             <td class="text-center">
                                                 <div class="action-btns">
-                                                    <a href="{{ route('blog.edit', $post->id) }}"
+                                                    <a href="{{ route('locations.edit', $location->id) }}"
                                                         class="action-btn btn-edit bs-tooltip me-2"
                                                         data-toggle="tooltip" data-placement="top" title="Edit"
                                                         data-bs-original-title="Edit">
                                                         <i data-feather="edit"></i>
                                                     </a>
                                                     <a href="javascript:void(0)"
-                                                        onClick="deleteFunction({{ $post->id }},'Blog')"
-                                                        class="action-btn btn-edit bs-tooltip me-2 delete{{ $post->id }}"
+                                                        onClick="deleteFunction({{ $location->id }},'Location')"
+                                                        class="action-btn btn-edit bs-tooltip me-2 delete{{ $location->id }}"
                                                         data-toggle="tooltip" data-placement="top" title="Delete"
                                                         data-bs-original-title="Delete">
                                                         <i data-feather="trash-2"></i>
@@ -84,9 +69,9 @@
                                     @endforeach
                                 </tbody>
                             </table>
-                            @if ($blog->count() != 0)
+                            @if ($location->count() != 0)
                                 <div class="ms-3">
-                                    <button id="deleteall" onClick="deleteAllFunction('Blog')"
+                                    <button id="deleteall" onClick="deleteAllFunction('location')"
                                         class="btn btn-danger mb-2 me-4">
                                         <span class="btn-text-inner">Delete Selected</span>
                                     </button>
@@ -99,7 +84,7 @@
         </div>
 
     </div>
-    @if ($blog->count() != 0)
+    @if ($location->count() != 0)
         <script type="text/javascript">
             function deleteAllFunction(table) {
                 // Get all checkboxes with the specified class name
@@ -115,7 +100,7 @@
                     }
                 });
                 if (checkedValues.length === 0) {
-                    // Display an alert if none are checked               
+                    // Display an alert if none are checked
                     toastr.warning("Please check at least one checkbox.");
                 } else {
                     // Output the array to the console (you can do whatever you want with the array)
@@ -130,7 +115,7 @@
                     });
                     // console.log("Checked Checkbox Values: ", checkedValues);
                     var crf = '{{ csrf_token() }}';
-                    $.post("{{ route('blog.delete') }}", {
+                    $.post("{{ route('locations.delete') }}", {
                         _token: crf,
                         id: checkedValues,
                         table: table,
@@ -170,7 +155,7 @@
                             )
                             setTimeout(function() {
                                 var crf = '{{ csrf_token() }}';
-                                $.post("{{ route('blog.status') }}", {
+                                $.post("{{ route('locations.status') }}", {
                                     _token: crf,
                                     id: id,
                                     table: table
@@ -236,10 +221,10 @@
                                 'success'
                             )
                             setTimeout(function() {
-                                var elems = document.querySelector('.blog-' + id);
+                                var elems = document.querySelector('.location-' + id);
                                 elems.remove();
                                 var crf = '{{ csrf_token() }}';
-                                $.post("{{ route('blog.delete') }}", {
+                                $.post("{{ route('locations.delete') }}", {
                                     _token: crf,
                                     id: id,
                                     table: table

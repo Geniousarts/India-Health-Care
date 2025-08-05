@@ -7,16 +7,17 @@ use App\Models\MegaMenu;
 use App\Models\Menu;
 use App\Models\Service;
 use Illuminate\Http\Request;
+use App\Traits\CommonTrait;
 
 class MegaMenuController extends Controller
 {
+    use CommonTrait;
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         $megamenus = MegaMenu::all();
-
         return view('backend.megamenu.all_megamenu', compact('megamenus'));
     }
 
@@ -28,7 +29,6 @@ class MegaMenuController extends Controller
         $megamenu = MegaMenu::all();
         $menus = Menu::where('megamenu', 1)->pluck('title', 'id');
         $services = Service::pluck('name', 'id');
-
         return view('backend.megamenu.add_megamenu', compact('megamenu', 'menus', 'services'));
     }
 
@@ -37,31 +37,23 @@ class MegaMenuController extends Controller
      */
     public function store(Request $request)
     {
-        $links = implode(',', $request->links);
-        $validated = $request->validate([
+        $request->validate([
             'title' => 'required|unique:mega_menus|max:255',
-            'links' => 'required',
+            'links' => 'required|array|min:1',
         ]);
+        $links = isset($request->links) ? implode(',', $request->links) : '';
 
-        megamenu::insert([
-            'menu_id' => $request->menu_id,
-            'title' => $request->title,
-            'links' => $links,
-        ]);
-        $notification = [
-            'message' => 'Mega Menu Section Added Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(MegaMenu $megaMenu)
-    {
-        //
+        return $this->executeWithNotification(
+            function () use ($request, $links) {
+                MegaMenu::create([
+                    'menu_id' => $request->menu_id,
+                    'title'   => $request->title,
+                    'links'   => $links,
+                ]);
+            },
+            'Mega Menu Section Added Successfully',
+            'Failed to add mega menu section.'
+        );
     }
 
     /**
@@ -70,7 +62,6 @@ class MegaMenuController extends Controller
     public function edit(MegaMenu $megaMenu)
     {
         $menus = Menu::pluck('title', 'id');
-
         return view('backend.megamenu.edit_megamenu', compact('megaMenu', 'menus'));
     }
 
@@ -79,23 +70,23 @@ class MegaMenuController extends Controller
      */
     public function update(Request $request, MegaMenu $megaMenu)
     {
-        $links = implode(',', $request->links);
-        $validated = $request->validate([
-            'title' => 'required|unique:megamenus|max:255',
-            'links' => 'required',
+        $request->validate([
+            'title' => 'required|max:255|unique:mega_menus,title,' . $megaMenu->id,
+            'links' => 'required|array|min:1',
         ]);
+        $links = isset($request->links) ? implode(',', $request->links) : '';
 
-        $megaMenu->update([
-            'menu_id' => $request->menu_id,
-            'title' => $request->title,
-            'links' => $links,
-        ]);
-        $notification = [
-            'message' => 'Mega Menu Section Updated Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
+        return $this->executeWithNotification(
+            function () use ($request, $megaMenu, $links) {
+                $megaMenu->update([
+                    'menu_id' => $request->menu_id,
+                    'title'   => $request->title,
+                    'links'   => $links,
+                ]);
+            },
+            'Mega Menu Section Updated Successfully',
+            'Failed to update mega menu section.'
+        );
     }
 
     /**
@@ -103,6 +94,14 @@ class MegaMenuController extends Controller
      */
     public function destroy(MegaMenu $megaMenu)
     {
-        //
+        return $this->executeWithNotification(
+            function () use ($megaMenu) {
+                $megaMenu->delete();
+            },
+            'Mega Menu Section Deleted Successfully',
+            'Failed to delete mega menu section.'
+        );
     }
+
+
 }

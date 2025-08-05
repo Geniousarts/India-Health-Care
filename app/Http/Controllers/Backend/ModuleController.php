@@ -9,16 +9,14 @@ use App\Traits\CommonTrait;
 use App\Traits\ImageGenTrait;
 use Illuminate\Http\Request;
 
+
 class ModuleController extends Controller
 {
+    use CommonTrait, ImageGenTrait;
+
     public $path = 'upload/module/thumbnail/';
-
     public $image_preset;
-
     public $image_preset_main;
-
-    use CommonTrait;
-    use ImageGenTrait;
 
     public function __construct()
     {
@@ -32,7 +30,6 @@ class ModuleController extends Controller
     public function index()
     {
         $modules = Module::latest()->get();
-
         return view('backend.module.all_module', compact('modules'));
     }
 
@@ -41,7 +38,6 @@ class ModuleController extends Controller
      */
     public function create()
     {
-
         return view('backend.module.add_module');
     }
 
@@ -50,40 +46,35 @@ class ModuleController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|unique:modules|max:200',
-            'image' => 'mimes:jpeg,jpg,png|max:2048',
+        $request->validate([
+            'name'  => 'required|unique:modules|max:200',
+            'image' => 'nullable|mimes:jpeg,jpg,png|max:2048',
         ]);
-        if ($request->file('image') != null) {
-            $image = $request->file('image');
-            $save_url = $this->imageGenrator($image, $this->image_preset_main, $this->image_preset, $this->path);
-        } else {
-            $save_url = '';
-        }
 
-        Module::insert([
-            'name' => $request->name,
-            'heading' => $request->heading,
-            'link' => $request->link,
-            'image' => $save_url,
-            'small_text' => $request->small_text,
-            'text' => $request->text,
-            'status' => 0,
-        ]);
-        $notification = [
-            'message' => 'Module Added Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Module $module)
-    {
-        //
+        return $this->executeWithNotification(
+            function () use ($request) {
+                $save_url = '';
+                if ($request->hasFile('image')) {
+                    $save_url = $this->imageGenrator(
+                        $request->file('image'),
+                        $this->image_preset_main,
+                        $this->image_preset,
+                        $this->path
+                    );
+                }
+                Module::create([
+                    'name'       => $request->name,
+                    'heading'    => $request->heading,
+                    'link'       => $request->link,
+                    'image'      => $save_url,
+                    'small_text' => $request->small_text,
+                    'text'       => $request->text,
+                    'status'     => 0,
+                ]);
+            },
+            'Module Added Successfully',
+            'Failed to add module.'
+        );
     }
 
     /**
@@ -91,7 +82,6 @@ class ModuleController extends Controller
      */
     public function edit(Module $module)
     {
-
         return view('backend.module.edit_module', compact('module'));
     }
 
@@ -100,40 +90,51 @@ class ModuleController extends Controller
      */
     public function update(Request $request, Module $module)
     {
-        $validated = $request->validate([
-            'name' => 'required|max:200',
-            'image' => 'mimes:jpeg,jpg,png|max:2048',
+        $request->validate([
+            'name'  => 'required|max:200',
+            'image' => 'nullable|mimes:jpeg,jpg,png|max:2048',
         ]);
-        if ($request->file('image') != null) {
-            if (file_exists($module->image)) {
-                $img = explode('.', $module->image);
-                $small_img = $img[0].'_'.$this->image_preset[0]->name.'.'.$img[1];
-                unlink($small_img);
-                unlink($module->image);
-            }
-            $image = $request->file('image');
-            $save_url = $this->imageGenrator($image, $this->image_preset_main, $this->image_preset, $this->path);
-        } else {
-            if ($module->image != '') {
-                $save_url = $module->image;
-            } else {
-                $save_url = '';
-            }
 
-        }
-        $module->update([
-            'name' => $request->name,
-            'heading' => $request->heading,
-            'link' => $request->link,
-            'image' => $save_url,
-            'small_text' => $request->small_text,
-            'text' => $request->text,
-        ]);
-        $notification = [
-            'message' => 'Module Updated Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
+        return $this->executeWithNotification(
+            function () use ($request, $module) {
+                $save_url = $module->image ?? '';
+                if ($request->hasFile('image')) {
+                    // Delete old images safely
+                    if ($module->image && file_exists(public_path($module->image))) {
+                        $img = pathinfo($module->image);
+                        $basename = $img['dirname'] . '/' . $img['filename'];
+                        $extension = $img['extension'];
+                        foreach ($this->image_preset as $preset) {
+                            $thumbPath = public_path("{$basename}_{$preset->name}.{$extension}");
+                            if (file_exists($thumbPath)) {
+                                @unlink($thumbPath);
+                            }
+                        }
+                        @unlink(public_path($module->image));
+                    }
+                    $save_url = $this->imageGenrator(
+                        $request->file('image'),
+                        $this->image_preset_main,
+                        $this->image_preset,
+                        $this->path
+                    );
+                }
+                $module->update([
+                    'name'       => $request->name,
+                    'heading'    => $request->heading,
+                    'link'       => $request->link,
+                    'image'      => $save_url,
+                    'small_text' => $request->small_text,
+                    'text'       => $request->text,
+                ]);
+            },
+            'Module Updated Successfully',
+            'Failed to update module.'
+        );
     }
+
+    /**
+     * Reusable try/catch with notification and redirect.
+     */
+
 }

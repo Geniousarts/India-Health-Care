@@ -6,19 +6,18 @@ use App\Http\Controllers\Controller;
 use App\Models\ImagePresets;
 use App\Models\SiteSetting;
 use App\Models\SmtpSetting;
+use App\Traits\CommonTrait;
 use App\Traits\ImageGenTrait;
 use Illuminate\Http\Request;
 
+
 class SettingController extends Controller
 {
-    //
+    use CommonTrait, ImageGenTrait;
+
     public $path = 'upload/template/thumbnail/';
-
     public $image_preset;
-
     public $image_preset_main;
-
-    use ImageGenTrait;
 
     public function __construct()
     {
@@ -29,104 +28,109 @@ class SettingController extends Controller
     public function SmtpSetting()
     {
         $setting = SmtpSetting::find(1);
-
         return view('backend.setting.smpt_update', compact('setting'));
     }
 
-    // End Method
     public function UpdateSmtpSetting(Request $request, $id)
     {
-        SmtpSetting::findOrFail($id)->update([
-            'mailer' => $request->mailer,
-            'host' => $request->host,
-            'port' => $request->port,
-            'username' => $request->username,
-            'password' => $request->password,
-            'encryption' => $request->encryption,
-            'from_name' => $request->from_name,
-            'from_address' => $request->from_address,
+        $request->validate([
+            'mailer' => 'required|string',
+            'host' => 'required|string',
+            'port' => 'required|numeric',
+            'username' => 'required|string',
+            'password' => 'nullable|string',
+            'encryption' => 'nullable|string',
+            'from_name' => 'required|string',
+            'from_address' => 'required|email',
         ]);
 
-        $notification = [
-            'message' => 'Smtp Setting Updated Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
+        return $this->executeWithNotification(
+            function () use ($request, $id) {
+                SmtpSetting::findOrFail($id)->update([
+                    'mailer'       => $request->mailer,
+                    'host'         => $request->host,
+                    'port'         => $request->port,
+                    'username'     => $request->username,
+                    'password'     => $request->password,
+                    'encryption'   => $request->encryption,
+                    'from_name'    => $request->from_name,
+                    'from_address' => $request->from_address,
+                ]);
+            },
+            'SMTP Setting Updated Successfully',
+            'Failed to update SMTP setting.'
+        );
     }
 
-    // End Method
     public function SiteSetting()
     {
-
         $sitesetting = SiteSetting::find(1);
-
         return view('backend.setting.site_update', compact('sitesetting'));
     }
 
-    // End Method
     public function UpdateSiteSetting(Request $request, $id)
     {
-
-        $site_id = $id;
-
-        $validated = $request->validate([
-            'site_title' => 'required',
-            'app_name' => 'required',
-            'logo' => 'mimes:jpeg,jpg,png|max:2048',
-            'favicon' => 'mimes:jpeg,jpg,png|max:1048',
-        ]);
-        if ($request->file('logo')) {
-            $image = $request->file('logo');
-            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
-            $image = $request->file('logo');
-            $save_url = $this->imageGenrator($image, $this->image_preset_main, $this->image_preset, $this->path);
-        } else {
-            $save_url = SiteSetting::find($site_id)->logo;
-        }
-
-        if ($request->file('favicon')) {
-            $image = $request->file('favicon');
-            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
-            $image = $request->file('favicon');
-            $save_url2 = $this->imageGenrator($image, $this->image_preset_main, $this->image_preset, $this->path);
-        } else {
-            $save_url2 = SiteSetting::find($site_id)->favicon;
-        }
-
-        if ($request->file('map')) {
-            $image = $request->file('map');
-            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
-            $image = $request->file('map');
-            $save_url_map = $this->imageGenrator($image, $this->image_preset_main, $this->image_preset, $this->path);
-        } else {
-            $save_url_map = SiteSetting::find($site_id)->map;
-        }
-        SiteSetting::findOrFail($site_id)->update([
-            'site_title' => $request->site_title,
-            'meta_description' => $request->meta_description,
-            'meta_keywords' => $request->meta_keywords,
-            'about' => $request->about,
-            'support_phone' => $request->support_phone,
-            'company_address' => $request->company_address,
-            'app_name' => $request->app_name,
-            'email' => $request->email,
-            'facebook' => $request->facebook,
-            'twitter' => $request->twitter,
-            'gplus' => $request->gplus,
-            'linkdin' => $request->linkdin,
-            'copywrite' => $request->copywrite,
-            'paginate' => $request->paginate,
-            'map' => $save_url_map,
-            'logo' => $save_url,
-            'favicon' => $save_url2,
+        $request->validate([
+            'site_title' => 'required|string',
+            'app_name' => 'required|string',
+            'logo' => 'nullable|mimes:jpeg,jpg,png|max:2048',
+            'favicon' => 'nullable|mimes:jpeg,jpg,png|max:1048',
+            'map' => 'nullable|mimes:jpeg,jpg,png|max:2048',
         ]);
 
-        $notification = [
-            'message' => 'SiteSetting Updated  Successfully',
-            'alert-type' => 'success',
-        ];
+        return $this->executeWithNotification(
+            function () use ($request, $id) {
+                $siteSetting = SiteSetting::findOrFail($id);
 
-        return redirect()->back()->with($notification);
-    } // End Method
+                $logo_url = $this->processImageUpload($request, 'logo', $siteSetting->logo);
+                $favicon_url = $this->processImageUpload($request, 'favicon', $siteSetting->favicon);
+                $map_url = $this->processImageUpload($request, 'map', $siteSetting->map);
+
+                $siteSetting->update([
+                    'site_title'        => $request->site_title,
+                    'meta_description'  => $request->meta_description,
+                    'meta_keywords'     => $request->meta_keywords,
+                    'about'             => $request->about,
+                    'support_phone'     => $request->support_phone,
+                    'company_address'   => $request->company_address,
+                    'app_name'          => $request->app_name,
+                    'email'             => $request->email,
+                    'facebook'          => $request->facebook,
+                    'twitter'           => $request->twitter,
+                    'gplus'             => $request->gplus,
+                    'linkdin'           => $request->linkdin,
+                    'copywrite'         => $request->copywrite,
+                    'paginate'          => $request->paginate,
+                    'map'               => $map_url,
+                    'logo'              => $logo_url,
+                    'favicon'           => $favicon_url,
+                ]);
+            },
+            'Site Setting Updated Successfully',
+            'Failed to update site setting.'
+        );
+    }
+
+    /**
+     * Helper to handle image uploads with preservation of existing images.
+     *
+     * @param Request $request
+     * @param string $field
+     * @param string|null $existingPath
+     * @return string|null
+     */
+    protected function processImageUpload(Request $request, string $field, ?string $existingPath)
+    {
+        if ($request->hasFile($field)) {
+            return $this->imageGenrator(
+                $request->file($field),
+                $this->image_preset_main,
+                $this->image_preset,
+                $this->path
+            );
+        }
+        return $existingPath;
+    }
+
+
 }

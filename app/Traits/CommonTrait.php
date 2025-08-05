@@ -2,71 +2,121 @@
 
 namespace App\Traits;
 
+use Exception;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 
 trait CommonTrait
 {
+    /**
+     * Universal try/catch wrapper for database mutation with notification.
+     */
+    public function executeWithNotification(callable $callback, $successMsg = '', $errorMsg = '', $redirectBack = true)
+    {
+        try {
+            $result = $callback();
+
+            if ($successMsg) {
+                $notification = [
+                    'message' => $successMsg,
+                    'alert-type' => 'success',
+                ];
+                if ($redirectBack) {
+                    return redirect()->back()->with($notification);
+                }
+            }
+
+            return $result;
+        } catch (QueryException|Exception $e) {
+            $notification = [
+                'message' => $errorMsg.' '.$e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return redirect()->back()->with($notification);
+        }
+    }
+
     public function StatusUpdate(Request $request)
     {
-        $modelClass = 'App\\Models\\'.(($request->table));
-        $table = $modelClass::find($request->id);
-        $table->update([
-            'status' => ($table->status == 1) ? 0 : 1,
-        ]);
+        return $this->executeWithNotification(function () use ($request) {
+            $modelClass = 'App\\Models\\'.$request->table;
+            $record = $modelClass::find($request->id);
+            if (! $record) {
+                throw new Exception('Record not found');
+            }
+            $record->update([
+                'status' => ($record->status == 1) ? 0 : 1,
+            ]);
 
-        return ($table->status == 0) ? 'active' : 'deactive';
+            return ($record->status == 0) ? 'active' : 'deactive';
+        }, '', 'Status update failed');
     }
 
     public function delete(Request $request)
     {
-        $modelClass = 'App\\Models\\'.(($request->table));
-        if (is_array($request->id)) {
-            $table = $modelClass::whereIn('id', $request->id);
-        } else {
-            $table = $modelClass::find($request->id);
-        }
-        $table->delete();
-        $notification = [
-            'message' => ''.ucfirst($request->table).' Record Deleted successfully',
-            'alert-type' => 'success',
-        ];
+        return $this->executeWithNotification(function () use ($request) {
+            $modelClass = 'App\\Models\\'.$request->table;
+            $notificationMsg = ucfirst($request->table).' Record Deleted successfully';
 
-        return redirect()->back()->with($notification);
+            if (is_array($request->id)) {
+                $records = $modelClass::whereIn('id', $request->id)->get();
+                foreach ($records as $record) {
+                    $record->delete();
+                }
+            } else {
+                $record = $modelClass::find($request->id);
+                if ($record) {
+                    $record->delete();
+                } else {
+                    throw new Exception('Record not found');
+                }
+            }
+
+            return redirect()->back()->with([
+                'message' => $notificationMsg,
+                'alert-type' => 'success',
+            ]);
+        }, '', 'Deletion failed');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove the specified resource and its images from storage.
      */
     public function deletewithImage(Request $request)
     {
-        $modelClass = 'App\\Models\\'.(($request->table));
-        if (is_array($request->id)) {
-            $categories = $modelClass::whereIn('id', $request->id);
-            foreach ($categories as $categorie) {
-                if (file_exists($categorie->image)) {
-                    $img = explode('.', $categorie->image);
-                    $small_img = $img[0].'_'.$this->image_preset[0]->name.'.'.$img[1];
-                    unlink($small_img);
-                    unlink($categorie->image);
+        return $this->executeWithNotification(function () use ($request) {
+            $modelClass = 'App\\Models\\'.$request->table;
+            $presetName = isset($this->image_preset[0]) ? $this->image_preset[0]->name : null;
+
+            if (is_array($request->id)) {
+                $items = $modelClass::whereIn('id', $request->id)->get();
+            } else {
+                $items = collect([$modelClass::find($request->id)]);
+            }
+
+            foreach ($items as $item) {
+                if ($item && ! empty($item->image) && file_exists($item->image)) {
+                    $img = explode('.', $item->image);
+                    if (count($img) === 2 && $presetName) {
+                        $smallImg = $img[0].'_'.$presetName.'.'.$img[1];
+                        if (file_exists($smallImg)) {
+                            unlink($smallImg);
+                        }
+                    }
+                    unlink($item->image);
+                }
+                if ($item) {
+                    $item->delete();
                 }
             }
-        } else {
-            $categories = $modelClass::find($request->id);
-            if (file_exists($categories->image)) {
-                $img = explode('.', $categories->image);
-                $small_img = $img[0].'_'.$this->image_preset[0]->name.'.'.$img[1];
-                unlink($small_img);
-                unlink($categories->image);
-            }
-        }
 
-        $categories->delete();
-        $cat = ($categories->type == 1) ? 'Category' : 'Service';
-        $notification = [
-            'message' => ''.$cat.' Deleted successfully',
-            'alert-type' => 'success',
-        ];
+            $cat = (isset($item) && $item->type == 1) ? 'Category' : 'Service';
 
-        return redirect()->back()->with($notification);
+            return redirect()->back()->with([
+                'message' => $cat.' Deleted successfully',
+                'alert-type' => 'success',
+            ]);
+        }, '', 'Deletion with image failed');
     }
 }

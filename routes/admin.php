@@ -11,6 +11,7 @@ use App\Http\Controllers\Backend\BlogcategoryController;
 use App\Http\Controllers\Backend\BlogController;
 use App\Http\Controllers\Backend\BlogtagController;
 use App\Http\Controllers\Backend\ImagePresetsController;
+use App\Http\Controllers\Backend\LocationController;
 use App\Http\Controllers\Backend\MegaMenuController;
 use App\Http\Controllers\Backend\MenuController;
 use App\Http\Controllers\Backend\MenugroupController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\Backend\ModuleController;
 use App\Http\Controllers\Backend\PageController;
 use App\Http\Controllers\Backend\RoleController;
 use App\Http\Controllers\Backend\SettingController;
+use App\Http\Controllers\Backend\SpecialtyController;
 use App\Http\Controllers\Backend\UserRoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\RedirectIfAuthenticated;
@@ -55,6 +57,16 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::resource('pages', PageController::class)->middleware('can:pages.index, pages.create, pages.update');
     Route::post('/pages/status', [PageController::class, 'StatusUpdate'])->middleware('can:pages.status')->name('pages.status');
     Route::post('/pages/delete', [PageController::class, 'DeletewithImage'])->middleware('can:pages.delete')->name('pages.delete');
+
+    // Locations All Routes
+    Route::resource('locations', LocationController::class)->middleware('can:locations.index, locations.create, locations.update');
+    Route::post('/locations/status', [LocationController::class, 'StatusUpdate'])->middleware('can:locations.status')->name('locations.status');
+    Route::post('/locations/delete', [LocationController::class, 'DeletewithImage'])->middleware('can:locations.delete')->name('locations.delete');
+
+    // Specialty All Routes
+    Route::resource('specialties', SpecialtyController::class)->middleware('can:specialties.index, specialties.create, specialties.update');
+    Route::post('/specialties/status', [SpecialtyController::class, 'StatusUpdate'])->middleware('can:specialties.status')->name('specialties.status');
+    Route::post('/specialties/delete', [SpecialtyController::class, 'DeletewithImage'])->middleware('can:specialties.delete')->name('specialties.delete');
 
     // Module All Routes
     Route::resource('modules', ModuleController::class)->middleware('can:module.index, module.create, module.update');
