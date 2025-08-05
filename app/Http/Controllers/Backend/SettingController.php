@@ -10,13 +10,14 @@ use App\Traits\CommonTrait;
 use App\Traits\ImageGenTrait;
 use Illuminate\Http\Request;
 
-
 class SettingController extends Controller
 {
     use CommonTrait, ImageGenTrait;
 
     public $path = 'upload/template/thumbnail/';
+
     public $image_preset;
+
     public $image_preset_main;
 
     public function __construct()
@@ -28,6 +29,7 @@ class SettingController extends Controller
     public function SmtpSetting()
     {
         $setting = SmtpSetting::find(1);
+
         return view('backend.setting.smpt_update', compact('setting'));
     }
 
@@ -47,13 +49,13 @@ class SettingController extends Controller
         return $this->executeWithNotification(
             function () use ($request, $id) {
                 SmtpSetting::findOrFail($id)->update([
-                    'mailer'       => $request->mailer,
-                    'host'         => $request->host,
-                    'port'         => $request->port,
-                    'username'     => $request->username,
-                    'password'     => $request->password,
-                    'encryption'   => $request->encryption,
-                    'from_name'    => $request->from_name,
+                    'mailer' => $request->mailer,
+                    'host' => $request->host,
+                    'port' => $request->port,
+                    'username' => $request->username,
+                    'password' => $request->password,
+                    'encryption' => $request->encryption,
+                    'from_name' => $request->from_name,
                     'from_address' => $request->from_address,
                 ]);
             },
@@ -65,6 +67,7 @@ class SettingController extends Controller
     public function SiteSetting()
     {
         $sitesetting = SiteSetting::find(1);
+
         return view('backend.setting.site_update', compact('sitesetting'));
     }
 
@@ -87,23 +90,23 @@ class SettingController extends Controller
                 $map_url = $this->processImageUpload($request, 'map', $siteSetting->map);
 
                 $siteSetting->update([
-                    'site_title'        => $request->site_title,
-                    'meta_description'  => $request->meta_description,
-                    'meta_keywords'     => $request->meta_keywords,
-                    'about'             => $request->about,
-                    'support_phone'     => $request->support_phone,
-                    'company_address'   => $request->company_address,
-                    'app_name'          => $request->app_name,
-                    'email'             => $request->email,
-                    'facebook'          => $request->facebook,
-                    'twitter'           => $request->twitter,
-                    'gplus'             => $request->gplus,
-                    'linkdin'           => $request->linkdin,
-                    'copywrite'         => $request->copywrite,
-                    'paginate'          => $request->paginate,
-                    'map'               => $map_url,
-                    'logo'              => $logo_url,
-                    'favicon'           => $favicon_url,
+                    'site_title' => $request->site_title,
+                    'meta_description' => $request->meta_description,
+                    'meta_keywords' => $request->meta_keywords,
+                    'about' => $request->about,
+                    'support_phone' => $request->support_phone,
+                    'company_address' => $request->company_address,
+                    'app_name' => $request->app_name,
+                    'email' => $request->email,
+                    'facebook' => $request->facebook,
+                    'twitter' => $request->twitter,
+                    'gplus' => $request->gplus,
+                    'linkdin' => $request->linkdin,
+                    'copywrite' => $request->copywrite,
+                    'paginate' => $request->paginate,
+                    'map' => $map_url,
+                    'logo' => $logo_url,
+                    'favicon' => $favicon_url,
                 ]);
             },
             'Site Setting Updated Successfully',
@@ -114,9 +117,6 @@ class SettingController extends Controller
     /**
      * Helper to handle image uploads with preservation of existing images.
      *
-     * @param Request $request
-     * @param string $field
-     * @param string|null $existingPath
      * @return string|null
      */
     protected function processImageUpload(Request $request, string $field, ?string $existingPath)
@@ -129,8 +129,7 @@ class SettingController extends Controller
                 $this->path
             );
         }
+
         return $existingPath;
     }
-
-
 }

@@ -4,19 +4,21 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Blogtag;
+use App\Traits\CommonTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use App\Traits\CommonTrait;
 
 class BlogtagController extends Controller
 {
     use CommonTrait;
+
     /**
      * Show all tags.
      */
     public function index()
     {
         $tags = Blogtag::latest()->get(['id', 'tag_name', 'tag_slug']);
+
         return view('backend.blog_tag.all_tag', compact('tags'));
     }
 
@@ -101,7 +103,4 @@ class BlogtagController extends Controller
             'Failed to delete tag.'
         );
     }
-
-
 }
-

@@ -1,112 +1,172 @@
-{{-- resources/views/components/backend/backend_component/blog-form.blade.php --}}
+{{-- resources/views/components/backend/backend_component/doctor-form.blade.php --}}
 
+<x-form.form :route="$isEdit ? route('doctors.update', $doctor->id) : route('doctors.store')" :isEdit="$isEdit" hasFiles>
 
-{{ Form::open([
-    'route' => $isEdit ? ['blog.update', $blog->id] : 'blog.store',
-    'class' => 'forms-sample needs-validation',
-    'method' => $isEdit ? 'put' : 'post',
-    'novalidate' => 'novalidate',
-    'files' => true,    
-]) }}
+    {{-- Profile Image --}}
+    @php
+        $small_img = !empty($doctor->profile_image)
+            ? explode('.', $doctor->profile_image)[0] . '_thumb.' . explode('.', $doctor->profile_image)[1]
+            : '/upload/no_image.jpg';
+    @endphp
 
-<div class="mb-3">
-    {!! Form::label('blogcat_id', 'Blog Category', ['class' => 'form-label']) !!}
-    {!! Form::select('blogcat_id', $blogCategories, $blog->blogcat_id ?? null, [
-        'class' => 'form-control',
-        'placeholder' => 'Select Blog Category',
-    ]) !!}
-</div>
-
-
-<div class="row">
-    <div class="col-sm-10">
-        @php
-            if (!empty($blog->post_image)) {
-                $img = explode('.', $blog->post_image);
-                $small_img = $img[0] . '_thumb.' . $img[1];
-            } else {
-                $small_img = '/upload/no_image.jpg'; # code...
-            }
-        @endphp
-        {!! Form::label('post_image', 'Image', ['class' => 'form-label']) !!}
-        {!! Form::file('post_image', [
-            'class' => 'form-control',
-            'placeholder' => 'Main Thumbnail',
-            'onchange' => 'mainThamUrl(this)',
-        ]) !!}
-        @error('image')
-            <span class="text-danger pt-3">{{ $message }}</span>
-        @enderror
-        <img src="" class="img-thumbnail img-fluid img-responsive w-10 my-3" id="mainThmb">
+    <div class="row">
+        <div class="col-sm-10">
+            <x-form.input-label for="post_image" value="Image" />
+            <x-form.file-input name="post_image" onchange="mainThamUrl(this)" />
+            <x-form.input-error :messages="$errors->get('post_image')" class="mt-2" />
+            <img src="" class="img-thumbnail img-fluid w-10 my-3" id="mainThmb" />
+        </div>
+        <div class="col-sm-2 mt-3">
+            <img src="{{ asset($small_img) }}" class="img-thumbnail img-fluid w-10" />
+        </div>
     </div>
-    <div class="mt-3 col-sm-2">
-        <img src="{{ asset($small_img) }}" class="img-thumbnail img-fluid img-responsive w-10">
-
-
+    <div class="row">
+        <div class="col-4">{{-- First Name --}}
+            <div class="mb-3">
+                <x-form.input-label for="first_name" value="First Name" />
+                <x-form.text-input name="first_name" :value="$doctor->first_name ?? ''" required placeholder="First Name" />
+                <x-form.input-error :messages="$errors->get('first_name')" class="mt-2" />
+            </div>
+        </div>
+        <div class="col-4">{{-- Middle Name --}}
+            <div class="mb-3">
+                <x-form.input-label for="middle_name" value="Middle Name" />
+                <x-form.text-input name="middle_name" :value="$doctor->middle_name ?? ''" placeholder="Middle Name" />
+                <x-form.input-error :messages="$errors->get('middle_name')" class="mt-2" />
+            </div>
+        </div>
+        <div class="col-4"> {{-- Last Name --}}
+            <div class="mb-3">
+                <x-form.input-label for="last_name" value="Last Name" />
+                <x-form.text-input name="last_name" :value="$doctor->last_name ?? ''" required placeholder="Last Name" />
+                <x-form.input-error :messages="$errors->get('last_name')" class="mt-2" />
+            </div>
+        </div>
     </div>
 
 
-</div>
 
 
-<div class="mb-3">
-    {!! Form::label('post_title', 'Post Title', ['class' => 'form-label']) !!}
-    {!! Form::text('post_title', $blog->post_title ?? null, [
-        'class' => 'form-control',
-        'required' => 'required',
-        'placeholder' => 'Post Title',
-    ]) !!}
-    @error('post_title')
-        <span class="text-danger pt-3">{{ $message }}</span>
-    @enderror
-</div>
-<div class="mb-3">
-    {!! Form::label('popular', 'Popular', ['class' => 'form-label']) !!}
-    {!! Form::text('popular', $blog->post_title ?? null, [
-        'class' => 'form-control',
-        'required' => 'required',
-        'placeholder' => 'Post Title',
-    ]) !!}
-    @error('post_title')
-        <span class="text-danger pt-3">{{ $message }}</span>
-    @enderror
-</div>
-<div class="form-check form-check-primary form-check-inline">
-    {!! Form::checkbox('popular', 1, $blog->popular == 1, ['class' => 'form-check-input', 'id' => 'form-check-default']) !!}
-    {!! Form::label('form-check-default', 'Popular',($blog->popular==1 ?false: true), ['class' => 'form-check-label']) !!}
-</div>
-<div class="row">
+    <div class="row">
+        <div class="col-4"> {{-- Email --}}
+            <div class="mb-3">
+                <x-form.input-label for="email" value="Email" />
+                <x-form.text-input name="email" type="email" :value="$doctor->email ?? ''" required placeholder="Email" />
+                <x-form.input-error :messages="$errors->get('email')" class="mt-2" />
+            </div>
+        </div>
+        <div class="col-4"> {{-- Phone --}}
+            <div class="mb-3">
+                <x-form.input-label for="phone" value="Phone" />
+                <x-form.text-input name="phone" :value="$doctor->phone ?? ''" placeholder="Phone" />
+                <x-form.input-error :messages="$errors->get('phone')" class="mt-2" />
+            </div>
+        </div>
+        <div class="col-4"> {{-- Gender --}}
+            <div class="mb-3">
+                <x-form.input-label for="gender" value="Gender" />
+                <x-form.select name="gender" :options="['male' => 'Male', 'female' => 'Female', 'other' => 'Other']" :selected="$doctor->gender ?? ''" placeholder="Select Gender" />
+                <x-form.input-error :messages="$errors->get('gender')" class="mt-2" />
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-4"> {{-- Hospital --}}
+            <div class="mb-3">
+                <x-form.input-label for="hospital_id" value="Hospital" />
+                <x-form.select name="hospital_id" :options="$hospitals" :selected="$doctor->hospital_id ?? ''" required
+                    placeholder="Select Hospital" />
+                <x-form.input-error :messages="$errors->get('hospital_id')" class="mt-2" />
+            </div>
+        </div>
+        <div class="col-4">{{-- Specialties --}}
+            <div class="mb-3">
+                <x-form.input-label for="specialty_ids" value="Specialties" />
+                <x-form.select name="specialty_ids[]" :options="$specialties" :selected="isset($doctor) ? explode(',', $doctor->specialty_ids) : []" multiple
+                    class="taggings" /><x-form.input-error :messages="$errors->get('specialty_ids')" class="mt-2" />
+                <x-form.input-error :messages="$errors->get('specialty_ids')" class="mt-2" />
+            </div>
+        </div>
+        <div class="col-4"> {{-- Services --}}
+            <div class="mb-3">
+                <x-form.input-label for="service_ids" value="Services" />
+                <x-form.select name="service_ids[]" :options="$services" :selected="isset($doctor) ? explode(',', $doctor->service_ids) : []" multiple
+                    class="taggings" /><x-form.input-error :messages="$errors->get('service_ids')" class="mt-2" />
+                <x-form.input-error :messages="$errors->get('service_ids')" class="mt-2" />
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-6">
+            {{-- Consultation Price --}}
+            <div class="mb-3">
+                <x-form.input-label for="consultation_price" value="Consultation Price" />
+                <x-form.text-input name="consultation_price" type="number" step="0.01" :value="$doctor->consultation_price ?? ''"
+                    placeholder="Consultation Fee" />
+                <x-form.input-error :messages="$errors->get('consultation_price')" class="mt-2" />
+            </div>
+
+        </div>
+        <div class="col-6"> {{-- Rating --}}
+            <div class="mb-3">
+                <x-form.input-label for="rating" value="Rating" />
+                <x-form.text-input name="rating" type="number" step="0.01" :value="$doctor->rating ?? 0"
+                    placeholder="Rating (0-5)" min="0" max="5" />
+                <x-form.input-error :messages="$errors->get('rating')" class="mt-2" />
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-6"> {{-- Address --}}
+            <div class="mb-3">
+                <x-form.input-label for="address" value="Address" />
+                <x-form.textarea name="address" rows="3"
+                    placeholder="Address">{!! $doctor->address ?? '' !!}</x-form.textarea>
+                <x-form.input-error :messages="$errors->get('address')" class="mt-2" />
+            </div>
+        </div>
+        <div class="col-6">
+            {{-- Bio --}}
+            <div class="mb-3">
+                <x-form.input-label for="bio" value="Bio" />
+                <x-form.textarea name="bio" rows="3"
+                    placeholder="Doctor Bio">{!! $doctor->bio ?? '' !!}</x-form.textarea>
+                <x-form.input-error :messages="$errors->get('bio')" class="mt-2" />
+            </div>
+        </div>
+    </div>
+
+    {{-- Text --}}
     <div class="mb-3">
-        {!! Form::label('short_descp', 'Short Description', ['class' => 'form-label']) !!}
-        {!! Form::textarea('short_descp', $blog->short_descp ?? null, [
-            'class' => 'form-control',
-            'rows' => 2,
-            'placeholder' => 'Short Description',
-        ]) !!}
-        @error('short_descp')
-            <span class="text-danger pt-3">{{ $message }}</span>
-        @enderror
+        <x-form.input-label for="text" value="Text" />
+        <x-form.textarea name="text" rows="3" id="editor"
+            placeholder="Additional Info">{!! $doctor->text ?? '' !!}</x-form.textarea>
+        <x-form.input-error :messages="$errors->get('text')" class="mt-2" />
     </div>
-</div>
 
-<div class="row">
+    {{-- Short Description --}}
     <div class="mb-3">
-        {!! Form::label('long_descp', 'Long Description', ['class' => 'form-label']) !!}
-        {!! Form::textarea('long_descp', $blog->long_descp ?? null, [
-            'class' => 'form-control',
-            'rows' => 4,
-            'id' => 'editor',
-            'placeholder' => 'Long Description',
-        ]) !!}
-        @error('long_descp')
-            <span class="text-danger pt-3">{{ $message }}</span>
-        @enderror
+        <x-form.input-label for="short_description" value="Short Description" />
+        <x-form.textarea name="short_description" rows="3"
+            placeholder="Short Description">{!! $doctor->short_description ?? '' !!}</x-form.textarea>
+        <x-form.input-error :messages="$errors->get('short_description')" class="mt-2" />
     </div>
-</div>
+    {{-- Featured --}}
+    <div class="mb-3 form-check">
+        <x-form.checkbox name="featured" :checked="isset($doctor) ? (bool) $doctor->featured : false" value="1" />
+        <label for="featured" class="form-check-label">Feature</label>
+        <x-form.input-error :messages="$errors->get('featured')" class="mt-2" />
+    </div>
 
+    {{-- Submit Button --}}
+    <x-form.button type="submit">
+        {{ $isEdit ? 'Update Doctor' : 'Create Doctor' }}
+    </x-form.button>
 
-
-{!! Form::submit($isEdit ? 'Update' : 'Submit', [
-    'class' => 'btn btn-outline-primary btn-icon-text mb-2 mb-md-0',
-]) !!}
-{{ Form::close() }}
+</x-form.form>

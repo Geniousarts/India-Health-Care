@@ -20,6 +20,7 @@ return new class extends Migration
             $table->enum('status', ['scheduled', 'completed', 'cancelled'])->default('scheduled');
             $table->text('reason')->nullable();
             $table->text('notes')->nullable();
+             $table->boolean('status')->default(0);
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent();
         });

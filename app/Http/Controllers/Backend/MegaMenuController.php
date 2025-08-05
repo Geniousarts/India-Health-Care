@@ -6,18 +6,20 @@ use App\Http\Controllers\Controller;
 use App\Models\MegaMenu;
 use App\Models\Menu;
 use App\Models\Service;
-use Illuminate\Http\Request;
 use App\Traits\CommonTrait;
+use Illuminate\Http\Request;
 
 class MegaMenuController extends Controller
 {
     use CommonTrait;
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         $megamenus = MegaMenu::all();
+
         return view('backend.megamenu.all_megamenu', compact('megamenus'));
     }
 
@@ -29,6 +31,7 @@ class MegaMenuController extends Controller
         $megamenu = MegaMenu::all();
         $menus = Menu::where('megamenu', 1)->pluck('title', 'id');
         $services = Service::pluck('name', 'id');
+
         return view('backend.megamenu.add_megamenu', compact('megamenu', 'menus', 'services'));
     }
 
@@ -47,8 +50,8 @@ class MegaMenuController extends Controller
             function () use ($request, $links) {
                 MegaMenu::create([
                     'menu_id' => $request->menu_id,
-                    'title'   => $request->title,
-                    'links'   => $links,
+                    'title' => $request->title,
+                    'links' => $links,
                 ]);
             },
             'Mega Menu Section Added Successfully',
@@ -62,6 +65,7 @@ class MegaMenuController extends Controller
     public function edit(MegaMenu $megaMenu)
     {
         $menus = Menu::pluck('title', 'id');
+
         return view('backend.megamenu.edit_megamenu', compact('megaMenu', 'menus'));
     }
 
@@ -71,7 +75,7 @@ class MegaMenuController extends Controller
     public function update(Request $request, MegaMenu $megaMenu)
     {
         $request->validate([
-            'title' => 'required|max:255|unique:mega_menus,title,' . $megaMenu->id,
+            'title' => 'required|max:255|unique:mega_menus,title,'.$megaMenu->id,
             'links' => 'required|array|min:1',
         ]);
         $links = isset($request->links) ? implode(',', $request->links) : '';
@@ -80,8 +84,8 @@ class MegaMenuController extends Controller
             function () use ($request, $megaMenu, $links) {
                 $megaMenu->update([
                     'menu_id' => $request->menu_id,
-                    'title'   => $request->title,
-                    'links'   => $links,
+                    'title' => $request->title,
+                    'links' => $links,
                 ]);
             },
             'Mega Menu Section Updated Successfully',
@@ -102,6 +106,4 @@ class MegaMenuController extends Controller
             'Failed to delete mega menu section.'
         );
     }
-
-
 }

@@ -21,6 +21,8 @@ use App\Http\Controllers\Backend\RoleController;
 use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\Backend\SpecialtyController;
 use App\Http\Controllers\Backend\UserRoleController;
+use App\Http\Controllers\Backend\DoctorController;
+use App\Http\Controllers\Backend\ServicesController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use Illuminate\Support\Facades\Route;
@@ -61,12 +63,22 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     // Locations All Routes
     Route::resource('locations', LocationController::class)->middleware('can:locations.index, locations.create, locations.update');
     Route::post('/locations/status', [LocationController::class, 'StatusUpdate'])->middleware('can:locations.status')->name('locations.status');
-    Route::post('/locations/delete', [LocationController::class, 'DeletewithImage'])->middleware('can:locations.delete')->name('locations.delete');
+    Route::post('/locations/delete', [LocationController::class, 'Delete'])->middleware('can:locations.delete')->name('locations.delete');
 
     // Specialty All Routes
     Route::resource('specialties', SpecialtyController::class)->middleware('can:specialties.index, specialties.create, specialties.update');
     Route::post('/specialties/status', [SpecialtyController::class, 'StatusUpdate'])->middleware('can:specialties.status')->name('specialties.status');
-    Route::post('/specialties/delete', [SpecialtyController::class, 'DeletewithImage'])->middleware('can:specialties.delete')->name('specialties.delete');
+    Route::post('/specialties/delete', [SpecialtyController::class, 'Delete'])->middleware('can:specialties.delete')->name('specialties.delete');
+
+    // Specialty All Routes
+    Route::resource('doctors', DoctorController::class)->middleware('can:doctors.index, doctors.create, doctors.update');
+    Route::post('/doctors/status', [DoctorController::class, 'StatusUpdate'])->middleware('can:doctors.status')->name('doctors.status');
+    Route::post('/doctors/delete', [DoctorController::class, 'DeletewithImage'])->middleware('can:doctors.delete')->name('doctors.delete');
+
+    // Services All Routes
+    Route::resource('services', ServicesController::class)->middleware('can:services.index, services.create, services.update');
+    Route::post('/services/status', [ServicesController::class, 'StatusUpdate'])->middleware('can:services.status')->name('services.status');
+    Route::post('/services/delete', [ServicesController::class, 'Delete'])->middleware('can:services.delete')->name('services.delete');
 
     // Module All Routes
     Route::resource('modules', ModuleController::class)->middleware('can:module.index, module.create, module.update');

@@ -3,19 +3,21 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
+use App\Traits\CommonTrait;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
-use App\Traits\CommonTrait;
 
 class UserRoleController extends Controller
 {
     use CommonTrait;
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         $roles = Role::all();
+
         return view('backend.other.roles.all_roles', compact('roles'));
     }
 
@@ -52,6 +54,7 @@ class UserRoleController extends Controller
     public function edit($id)
     {
         $role = Role::findOrFail($id);
+
         return view('backend.other.roles.edit_roles', compact('role'));
     }
 
@@ -61,7 +64,7 @@ class UserRoleController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'name' => 'required|max:100|unique:roles,name,' . $id,
+            'name' => 'required|max:100|unique:roles,name,'.$id,
         ]);
 
         return $this->executeWithNotification(
@@ -87,7 +90,4 @@ class UserRoleController extends Controller
             'Failed to delete role.'
         );
     }
-
-
 }
-

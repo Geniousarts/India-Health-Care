@@ -28,7 +28,7 @@ return new class extends Migration
             $table->text('text')->nullable();
             $table->decimal('rating')->default(0);
             $table->boolean('featured')->default(0);
-            $table->boolean('status')->default(1);
+            $table->boolean('status')->default(0);
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent();
         });

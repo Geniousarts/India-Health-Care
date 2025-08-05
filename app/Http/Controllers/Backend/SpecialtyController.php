@@ -8,7 +8,6 @@ use App\Traits\CommonTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-
 class SpecialtyController extends Controller
 {
     use CommonTrait;
@@ -19,6 +18,7 @@ class SpecialtyController extends Controller
     public function index()
     {
         $specialtys = Specialty::all();
+
         return view('backend.specialty.show_specialty', compact('specialtys'));
     }
 
@@ -42,11 +42,11 @@ class SpecialtyController extends Controller
         return $this->executeWithNotification(
             function () use ($request) {
                 Specialty::create([
-                    'name'  => $request->name,
-                    'slug'  => Str::slug($request->name),
-                    'icon'  => $request->icon,
+                    'name' => $request->name,
+                    'slug' => Str::slug($request->name),
+                    'icon' => $request->icon,
                     'color' => $request->color,
-                    'text'  => $request->text,
+                    'text' => $request->text,
                 ]);
             },
             'Specialty Added Successfully',
@@ -68,22 +68,21 @@ class SpecialtyController extends Controller
     public function update(Request $request, Specialty $specialty)
     {
         $request->validate([
-            'name' => 'required|unique:specialties,name,' . $specialty->id . '|max:255',
+            'name' => 'required|unique:specialties,name,'.$specialty->id.'|max:255',
         ]);
 
         return $this->executeWithNotification(
             function () use ($request, $specialty) {
                 $specialty->update([
-                    'name'  => $request->name,
-                    'slug'  => Str::slug($request->name),
-                    'icon'  => $request->icon,
+                    'name' => $request->name,
+                    'slug' => Str::slug($request->name),
+                    'icon' => $request->icon,
                     'color' => $request->color,
-                    'text'  => $request->text,
+                    'text' => $request->text,
                 ]);
             },
             'Specialty Updated Successfully',
             'Failed to update specialty.'
         );
     }
-
 }

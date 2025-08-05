@@ -5,22 +5,20 @@
     {{-- Name --}}
     <div class="mb-3">
         <x-form.input-label for="name" value="Specialty Name" />
-        <x-form.text-input name="name" :value="$specialty->name ?? ''" required placeholder="Enter Specialty Name" />
+        <x-form.text-input name="name" :value="$specialty->name ?? ''" required placeholder="Specialty Name" />
         <x-form.input-error :messages="$errors->get('name')" class="mt-2" />
     </div>
 
-
-
     {{-- Icon --}}
     <div class="mb-3">
-        <x-form.input-label for="icon" value="Icon (CSS Class or Image Path)" />
-        <x-form.text-input name="icon" :value="$specialty->icon ?? ''" placeholder="e.g., fa fa-heartbeat or /images/..." />
+        <x-form.input-label for="icon" value="Icon " />
+        <x-form.text-input name="icon" :value="$specialty->icon ?? ''" placeholder="Icon " />
         <x-form.input-error :messages="$errors->get('icon')" class="mt-2" />
     </div>
 
     {{-- Color --}}
     <div class="mb-3">
-        <x-form.input-label for="color" value="Color" />
+        <x-form.input-label for="color" value="Color Code" />
         <x-form.text-input name="color" :value="$specialty->color ?? ''" placeholder="Hex code or color name (e.g., #ff0000)" />
         <x-form.input-error :messages="$errors->get('color')" class="mt-2" />
     </div>

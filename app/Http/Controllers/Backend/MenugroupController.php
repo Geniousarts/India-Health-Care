@@ -4,18 +4,20 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Menugroup;
-use Illuminate\Http\Request;
 use App\Traits\CommonTrait;
+use Illuminate\Http\Request;
 
 class MenugroupController extends Controller
 {
     use CommonTrait;
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         $menugroup = Menugroup::all();
+
         return view('backend.menugroup.all_menugroup', compact('menugroup'));
     }
 
@@ -25,6 +27,7 @@ class MenugroupController extends Controller
     public function create()
     {
         $menugroup = Menugroup::all();
+
         return view('backend.menugroup.add_menugroup', compact('menugroup'));
     }
 
@@ -62,7 +65,7 @@ class MenugroupController extends Controller
     public function update(Request $request, Menugroup $menugroup)
     {
         $request->validate([
-            'title' => 'required|unique:menugroups,title,' . $menugroup->id . '|max:255',
+            'title' => 'required|unique:menugroups,title,'.$menugroup->id.'|max:255',
         ]);
 
         return $this->executeWithNotification(
@@ -89,6 +92,4 @@ class MenugroupController extends Controller
             'Failed to delete menu group.'
         );
     }
-
-
 }

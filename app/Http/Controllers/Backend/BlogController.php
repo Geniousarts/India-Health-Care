@@ -13,13 +13,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
-
 class BlogController extends Controller
 {
     use CommonTrait, ImageGenTrait;
 
     public $path = 'upload/blog/thumbnail/';
+
     public $image_preset;
+
     public $image_preset_main;
 
     public function __construct()
@@ -32,7 +33,8 @@ class BlogController extends Controller
     {
         // Viewing is safe, doesn't need try/catch
         $blog = Blog::latest()->with(['category:id,category_name'])
-                   ->get(['id', 'blogcat_id', 'popular', 'post_title', 'post_image', 'status', 'created_at']);
+            ->get(['id', 'blogcat_id', 'popular', 'post_title', 'post_image', 'status', 'created_at']);
+
         return view('backend.blog.all_blog', compact('blog'));
     }
 
@@ -40,6 +42,7 @@ class BlogController extends Controller
     {
         $blogCategories = Blogcategory::pluck('category_name', 'id');
         $postTags = Blogtag::pluck('tag_name', 'id');
+
         return view('backend.blog.add_blog', compact('blogCategories', 'postTags'));
     }
 
@@ -64,24 +67,25 @@ class BlogController extends Controller
 
             Blog::create([
                 'blogcat_id' => $request->blogcat_id,
-                'popular'    => $request->popular,
-                'user_id'    => Auth::user()->id,
+                'popular' => $request->popular,
+                'user_id' => Auth::user()->id,
                 'post_title' => $request->post_title,
-                'post_slug'  => Str::slug($request->post_title),
+                'post_slug' => Str::slug($request->post_title),
                 'post_image' => $save_url,
-                'short_descp'=> $request->short_descp,
+                'short_descp' => $request->short_descp,
                 'long_descp' => $request->long_descp,
-                'post_tags'  => $post_tags,
+                'post_tags' => $post_tags,
             ]);
         },
-        'Blog Added Successfully',
-        'Failed to add blog.');
+            'Blog Added Successfully',
+            'Failed to add blog.');
     }
 
     public function edit(Blog $blog)
     {
         $blogCategories = Blogcategory::pluck('category_name', 'id');
         $postTags = Blogtag::pluck('tag_name', 'id');
+
         return view('backend.blog.edit_blog', compact('blog', 'blogCategories', 'postTags'));
     }
 
@@ -106,22 +110,22 @@ class BlogController extends Controller
             }
 
             $blog->update([
-                'blogcat_id'  => $request->blogcat_id,
-                'popular'     => $request->popular,
-                'post_title'  => $request->post_title,
-                'post_slug'   => Str::slug($request->post_title),
-                'post_image'  => $save_url,
+                'blogcat_id' => $request->blogcat_id,
+                'popular' => $request->popular,
+                'post_title' => $request->post_title,
+                'post_slug' => Str::slug($request->post_title),
+                'post_image' => $save_url,
                 'short_descp' => $request->short_descp,
-                'long_descp'  => $request->long_descp,
-                'post_tags'   => $post_tags,
+                'long_descp' => $request->long_descp,
+                'post_tags' => $post_tags,
             ]);
             $blog->meta()->updateOrCreate([], [
                 'meta_description' => $request->meta_description,
-                'meta_keywords'    => $request->meta_keywords,
+                'meta_keywords' => $request->meta_keywords,
             ]);
         },
-        'Blog Updated Successfully',
-        'Failed to update blog.');
+            'Blog Updated Successfully',
+            'Failed to update blog.');
     }
 
     public function BlogDelete(Request $request)
@@ -138,8 +142,8 @@ class BlogController extends Controller
                 }
             }
         },
-        'Blog Deleted successfully',
-        'Failed to delete blog.');
+            'Blog Deleted successfully',
+            'Failed to delete blog.');
     }
 
     /* ----- Helpers & public (frontend) methods ----- */
@@ -151,9 +155,13 @@ class BlogController extends Controller
 
     protected function deleteBlogImages($imagePath)
     {
-        if (!$imagePath) return;
+        if (! $imagePath) {
+            return;
+        }
         $img = explode('.', $imagePath);
-        if (count($img) < 2) return;
+        if (count($img) < 2) {
+            return;
+        }
         $presets = $this->image_preset;
         $paths = [
             public_path($imagePath),
@@ -177,6 +185,7 @@ class BlogController extends Controller
         $tags_all = $blog ? explode(',', $blog->post_tags) : [];
         $bcategory = Blogcategory::latest()->get();
         $dpost = Blog::latest()->limit(3)->get();
+
         return view('frontend.blog.blog_details', compact('blog', 'tags_all', 'bcategory', 'dpost'));
     }
 
@@ -186,6 +195,7 @@ class BlogController extends Controller
         $breadcat = Blogcategory::find($id);
         $bcategory = Blogcategory::latest()->get();
         $dpost = Blog::latest()->limit(3)->get();
+
         return view('frontend.blog.blog_cat_list', compact('blog', 'breadcat', 'bcategory', 'dpost'));
     }
 
@@ -194,6 +204,7 @@ class BlogController extends Controller
         $blog = Blog::latest()->get();
         $bcategory = Blogcategory::latest()->get();
         $dpost = Blog::latest()->limit(3)->get();
+
         return view('frontend.blog.blog_list', compact('blog', 'bcategory', 'dpost'));
     }
 }

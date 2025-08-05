@@ -24,19 +24,12 @@ class GenerateModelsWithMigration extends Command
     {
         // Define the models and their fields with types and options
         $models = [
-            'appointment' => [
+            'services' => [
                 'id' => ['type' => 'id', 'options' => []],
-                'doctor_id' => ['type' => 'unsignedBigInteger', 'options' => ['nullable' => false]],
-                'patient_id' => ['type' => 'unsignedBigInteger', 'options' => ['nullable' => false]],
-                'scheduled_at' => ['type' => 'timestamp', 'options' => ['nullable' => false]],
-                'status' => [
-                    'type' => 'enum',
-                    'options' => ['values' => ['scheduled', 'completed', 'cancelled'], 'default' => "'scheduled'"],
-                ],
-                'reason' => ['type' => 'text', 'options' => ['nullable' => true]],
-                'notes' => ['type' => 'text', 'options' => ['nullable' => true]],
-                'created_at' => ['type' => 'timestamp', 'options' => ['useCurrent' => true]],
-                'updated_at' => ['type' => 'timestamp', 'options' => ['useCurrent' => true]],
+                'name' => ['type' => 'string', 'options' => ['maxLength' => 255]],
+                'text' => ['type' => 'text', 'options' => ['nullable' => true]],
+                'status' => ['type' => 'boolean', 'options' => ['default' => 0]]
+
             ],
         ];
 
@@ -71,78 +64,48 @@ class GenerateModelsWithMigration extends Command
 
     protected function addFieldsToMigration($model, $fields)
     {
-        // Get latest migration file
-        $migrationFile = $this->getLastMigrationFile($model);
-        if (! $migrationFile || ! File::exists($migrationFile)) {
-            $this->error("❌ Migration file not found for $model.");
+        // Get the last migration file created
+        $migrationFile = $this->getLastMigrationFile();
 
-            return;
-        }
-
-        // Build migration code for the fields
+        // Prepare the fields to be added to the migration
         $fieldLines = '';
         foreach ($fields as $field => $properties) {
-            if ($field === 'id' || in_array($field, ['created_at', 'updated_at'])) {
-                // Laravel includes these by default
-                continue;
+            $line = "\$table->{$properties['type']}('{$field}'"; // Start line
+
+            // Add maxLength if it exists
+            if (isset($properties['options']['maxLength'])) {
+                $maxLength = $properties['options']['maxLength'];
+                $line .= ", {$maxLength}"; // Append maxLength
             }
-            // ENUM fields
-            if ($properties['type'] === 'enum') {
-                $values = $properties['options']['values'];
-                $valuesStr = implode(', ', array_map(function ($v) {
-                    return "'$v'";
-                }, $values));
-                $line = "\$table->enum('$field', [$valuesStr])";
-            } else {
-                $line = "\$table->{$properties['type']}('$field'";
-                if (isset($properties['options']['maxLength'])) {
-                    $line .= ", {$properties['options']['maxLength']}";
-                }
-                $line .= ')';
-            }
-            // Options (nullable, default, useCurrent, etc.)
-            if (! empty($properties['options'])) {
+            // Add options
+            if (isset($properties['options'])) {
                 foreach ($properties['options'] as $option => $value) {
-                    if ($option === 'nullable' && $value) {
-                        $line .= '->nullable()';
-                    }
                     if ($option === 'default') {
-                        // Wrap string default in quotes, otherwise use as-is
-                        $defaultVal = is_string($value) && $properties['type'] !== 'enum' ? "'$value'" : $value;
-                        $line .= "->default($defaultVal)";
-                    }
-                    if ($option === 'useCurrent' && $value) {
-                        $line .= '->useCurrent()';
+                        $line .= ")->default({$value}"; // Default value
+                    } elseif ($option === 'nullable' && $value) {
+                        $line .= ')->nullable('; // Nullable
+                    } elseif ($option === 'useCurrent' && $value) {
+                        $line .= ')->useCurrent('; // Use current timestamp
                     }
                 }
             }
-            $fieldLines .= "\n            $line;";
+
+            $line .= ');'; // Close the line with a semicolon
+            $fieldLines .= "\n" . $line; // Append to field lines
         }
 
-        // Now update the migration file
+        // Read the migration file content
         $migrationContent = file_get_contents($migrationFile);
+        $model = Str::lower(Str::plural($model));
+        // Prepare the new content with fields, excluding the default id and timestamps
+        $newMigrationContent = preg_replace(
+            '/Schema::create\(\s*\'(.*?)\'\s*,\s*function\s*\(Blueprint\s*\$table\)\s*{[^}]*?}/',
+            "Schema::create('$model', function (Blueprint \$table) {\n$fieldLines\n}",
+            $migrationContent
+        );
 
-        // Replace inside Schema::create for this table only
-        $tableName = Str::plural($model);
-
-        $pattern = "/(Schema::create\(['\"]{$tableName}['\"],\s*function\s*\(Blueprint\s*\$table\)\s*{)([\s\S]*?)(}\);)/";
-        if (! preg_match($pattern, $migrationContent)) {
-            $this->error('Could not find Schema::create for '.$tableName.' in migration.');
-
-            return;
-        }
-
-        $replacement = "\$1\n$fieldLines\n        \$3";
-        $newMigrationContent = preg_replace($pattern, $replacement, $migrationContent);
-
-        if ($newMigrationContent === null) {
-            $this->error("Regex error updating migration for $model.");
-
-            return;
-        }
-
+        // Write the updated content back to the migration file
         file_put_contents($migrationFile, $newMigrationContent);
-        $this->info('Fields added to migration: '.basename($migrationFile));
     }
 
     protected function getLastMigrationFile()
