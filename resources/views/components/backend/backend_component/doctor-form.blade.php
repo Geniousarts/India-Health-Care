@@ -21,21 +21,24 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-4">{{-- First Name --}}
+        <div class="col-4">
+            {{-- First Name --}}
             <div class="mb-3">
                 <x-form.input-label for="first_name" value="First Name" />
                 <x-form.text-input name="first_name" :value="$doctor->first_name ?? ''" required placeholder="First Name" />
                 <x-form.input-error :messages="$errors->get('first_name')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4">{{-- Middle Name --}}
+        <div class="col-4">
+            {{-- Middle Name --}}
             <div class="mb-3">
                 <x-form.input-label for="middle_name" value="Middle Name" />
                 <x-form.text-input name="middle_name" :value="$doctor->middle_name ?? ''" placeholder="Middle Name" />
                 <x-form.input-error :messages="$errors->get('middle_name')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4"> {{-- Last Name --}}
+        <div class="col-4">
+            {{-- Last Name --}}
             <div class="mb-3">
                 <x-form.input-label for="last_name" value="Last Name" />
                 <x-form.text-input name="last_name" :value="$doctor->last_name ?? ''" required placeholder="Last Name" />
@@ -48,21 +51,24 @@
 
 
     <div class="row">
-        <div class="col-4"> {{-- Email --}}
+        <div class="col-4">
+            {{-- Email --}}
             <div class="mb-3">
                 <x-form.input-label for="email" value="Email" />
                 <x-form.text-input name="email" type="email" :value="$doctor->email ?? ''" required placeholder="Email" />
                 <x-form.input-error :messages="$errors->get('email')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4"> {{-- Phone --}}
+        <div class="col-4">
+             {{-- Phone --}}
             <div class="mb-3">
                 <x-form.input-label for="phone" value="Phone" />
                 <x-form.text-input name="phone" :value="$doctor->phone ?? ''" placeholder="Phone" />
                 <x-form.input-error :messages="$errors->get('phone')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4"> {{-- Gender --}}
+        <div class="col-4">
+            {{-- Gender --}}
             <div class="mb-3">
                 <x-form.input-label for="gender" value="Gender" />
                 <x-form.select name="gender" :options="['male' => 'Male', 'female' => 'Female', 'other' => 'Other']" :selected="$doctor->gender ?? ''" placeholder="Select Gender" />
@@ -73,7 +79,8 @@
     </div>
 
     <div class="row">
-        <div class="col-4"> {{-- Hospital --}}
+        <div class="col-4">
+            {{-- Hospital --}}
             <div class="mb-3">
                 <x-form.input-label for="hospital_id" value="Hospital" />
                 <x-form.select name="hospital_id" :options="$hospitals" :selected="$doctor->hospital_id ?? ''" required
@@ -81,7 +88,8 @@
                 <x-form.input-error :messages="$errors->get('hospital_id')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4">{{-- Specialties --}}
+        <div class="col-4">
+            {{-- Specialties --}}
             <div class="mb-3">
                 <x-form.input-label for="specialty_ids" value="Specialties" />
                 <x-form.select name="specialty_ids[]" :options="$specialties" :selected="isset($doctor) ? explode(',', $doctor->specialty_ids) : []" multiple
@@ -89,7 +97,8 @@
                 <x-form.input-error :messages="$errors->get('specialty_ids')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4"> {{-- Services --}}
+        <div class="col-4">
+            {{-- Services --}}
             <div class="mb-3">
                 <x-form.input-label for="service_ids" value="Services" />
                 <x-form.select name="service_ids[]" :options="$services" :selected="isset($doctor) ? explode(',', $doctor->service_ids) : []" multiple
@@ -111,7 +120,8 @@
             </div>
 
         </div>
-        <div class="col-6"> {{-- Rating --}}
+        <div class="col-6">
+            {{-- Rating --}}
             <div class="mb-3">
                 <x-form.input-label for="rating" value="Rating" />
                 <x-form.text-input name="rating" type="number" step="0.01" :value="$doctor->rating ?? 0"
@@ -123,7 +133,8 @@
     </div>
 
     <div class="row">
-        <div class="col-6"> {{-- Address --}}
+        <div class="col-6">
+            {{-- Address --}}
             <div class="mb-3">
                 <x-form.input-label for="address" value="Address" />
                 <x-form.textarea name="address" rows="3"
@@ -160,7 +171,7 @@
     {{-- Featured --}}
     <div class="mb-3 form-check">
         <x-form.checkbox name="featured" :checked="isset($doctor) ? (bool) $doctor->featured : false" value="1" />
-        <label for="featured" class="form-check-label">Feature</label>
+        <label for="featured" class="form-check-label">Featured</label>
         <x-form.input-error :messages="$errors->get('featured')" class="mt-2" />
     </div>
 

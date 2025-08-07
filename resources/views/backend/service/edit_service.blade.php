@@ -1,8 +1,8 @@
 <x-main-layout>
     @section('title', breadcrumb())
     <div class="seperator-header layout-top-spacing">
-        <a href="{{ route('blog.index') }}">
-            <h4 class="">Show Blog</h4>
+        <a href="{{ route('services.index') }}">
+            <h4 class="">Show Service</h4>
         </a>
     </div>
     <div class="page-content">
@@ -11,11 +11,10 @@
             <div class="col-md-12 grid-margin stretch-card">
                 <div class="card">
                     <div class="card-body">
-                        <h6 class="card-title fw-bold">Edit Blog </h6>
-                        {{-- resources/views/components/backend/backend_component/blog-form.blade.php --}}
-                        <x-backend.backend_component.blog-form :$blogCategories :$postTags :$blog
-                            :isEdit="true" />
-                        
+                        <h6 class="card-title fw-bold">Edit Service </h6>
+                        {{-- resources/views/components/backend/backend_component/service-form.blade.php --}}
+                        <x-backend.backend_component.service-form :$service   :isEdit="true" />
+
                         </div>
                 </div>
             </div>
@@ -216,24 +215,6 @@
             ]
         });
     </script>
-    <script type="text/javascript">
-        function mainThamUrl(input) {
-            if (input.files && input.files[0]) {
-                var reader = new FileReader();
-                reader.onload = function(e) {
-                    $('#mainThmb').attr('src', e.target.result).width(80).height(80);
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-    </script>
-    <script>
-        $(".taggings").select2({
-            placeholder: $(this).data('placeholder'),
-            closeOnSelect: false,
-            tags: true,
-            allowClear: true,
-        });
-    </script>
+
 @stop
     </x-dashboard-layout>

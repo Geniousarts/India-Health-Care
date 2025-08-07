@@ -17,9 +17,9 @@ class SpecialtyController extends Controller
      */
     public function index()
     {
-        $specialtys = Specialty::all();
+        $specialties = Specialty::all();
 
-        return view('backend.specialty.show_specialty', compact('specialtys'));
+        return view('backend.specialty.show_specialty', compact('specialties'));
     }
 
     /**

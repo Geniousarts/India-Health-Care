@@ -20,57 +20,44 @@
                                     <tr>
                                         <th>-</th>
                                         <th>ID</th>
-                                        <th>Image</th>
-                                        <th>Popular</th>
-                                        <th>Post Category</th>
-                                        <th>Post Title</th>
+                                        <th>Name</th>
+                                        <th>Icon</th>
                                         <th>Status</th>
-                                        <th>Created</th>
                                         <th class="text-center">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($blog as $post)
-                                        <tr class="blog-{{ $post->id }}">
+                                    @foreach ($specialties as $item)
+                                        <tr class="specilty-{{ $item->id }}">
                                             <td style="width:1%"><span class="form-check form-check-primary"><input
                                                         class="form-check-input mixed_child "
-                                                        value="{{ $post->id }}" type="checkbox"></span></td>
-                                            <td>{{ $post->id }}</td>
-                                            <td>@php
-                                                if (!empty($post->post_image)) {
-                                                    $img = explode('.', $post->post_image);
-                                                    $small_img = ($img[0] ?? '') . '_thumb.' . ($img[1] ?? 'jpg');
-                                                } else {
-                                                    $small_img = '/upload/no_image.jpg'; # code...
-                                                }
-                                            @endphp
-                                                <img src="{{ asset($small_img) }}"
-                                                    class="img-thumbnail img-fluid img-responsive w-10">
-                                            </td>
+                                                        value="{{ $item->id }}" type="checkbox"></span></td>
+                                            <td>{{ $item->id }}</td>
+
                                             <td> <span
-                                                    class="badge badge-light-{{ $post->popular == 1 ? 'secondary' : 'success' }}">{{ $post->popular == 1 ? 'Popular' : 'Normal' }}</span>
+                                                    class="badge badge-light-{{ $item->popular == 1 ? 'secondary' : 'success' }}">{{ $item->popular == 1 ? 'Popular' : 'Normal' }}</span>
                                             </td>
-                                            <td>{{ $post->category->category_name }}</td>
-                                            <td>{{ $post->post_title }}</td>
+                                            <td>{{ $item->name }}</td>
+                                            <td>{{ $item->icon }}</td>
                                             <td class="text-center">
-                                                <button type="button" onClick="statusFunction( {{$blog->id}} ,'blog')"
-                                                    class="shadow-none badge badge-light-{{ $blog->status == 1 ? 'danger' : 'success' }} warning changestatus{{ $blog->id }}  bs-tooltip"
+                                                <button type="button" onClick="statusFunction( {{$item->id}} ,'Specialty')"
+                                                    class="shadow-none badge badge-light-{{ $item->status == 1 ? 'danger' : 'success' }} warning changestatus{{ $item->id }}  bs-tooltip"
                                                     data-toggle="tooltip" data-placement="top" title="Status"
-                                                    data-original-title="Status">{{ $blog->status == 1 ? 'Deactive' : 'Active' }}</button>
+                                                    data-original-title="Status">{{ $item->status == 1 ? 'Deactive' : 'Active' }}</button>
 
                                             </td>
-                                            <td>{{ $post->created_at->format('l d M Y') }}</td>
+
                                             <td class="text-center">
                                                 <div class="action-btns">
-                                                    <a href="{{ route('blog.edit', $post->id) }}"
+                                                    <a href="{{ route('blog.edit', $item->id) }}"
                                                         class="action-btn btn-edit bs-tooltip me-2"
                                                         data-toggle="tooltip" data-placement="top" title="Edit"
                                                         data-bs-original-title="Edit">
                                                         <i data-feather="edit"></i>
                                                     </a>
                                                     <a href="javascript:void(0)"
-                                                        onClick="deleteFunction({{ $post->id }},'Blog')"
-                                                        class="action-btn btn-edit bs-tooltip me-2 delete{{ $post->id }}"
+                                                        onClick="deleteFunction({{ $item->id }},'Specialty')"
+                                                        class="action-btn btn-edit bs-tooltip me-2 delete{{ $item->id }}"
                                                         data-toggle="tooltip" data-placement="top" title="Delete"
                                                         data-bs-original-title="Delete">
                                                         <i data-feather="trash-2"></i>
@@ -84,9 +71,9 @@
                                     @endforeach
                                 </tbody>
                             </table>
-                            @if ($blog->count() != 0)
+                            @if ($specialties->count() != 0)
                                 <div class="ms-3">
-                                    <button id="deleteall" onClick="deleteAllFunction('Blog')"
+                                    <button id="deleteall" onClick="deleteAllFunction('Specialty')"
                                         class="btn btn-danger mb-2 me-4">
                                         <span class="btn-text-inner">Delete Selected</span>
                                     </button>
@@ -99,7 +86,7 @@
         </div>
 
     </div>
-    @if ($blog->count() != 0)
+    @if ($specialties->count() != 0)
         <script type="text/javascript">
             function deleteAllFunction(table) {
                 // Get all checkboxes with the specified class name
@@ -236,7 +223,7 @@
                                 'success'
                             )
                             setTimeout(function() {
-                                var elems = document.querySelector('.blog-' + id);
+                                var elems = document.querySelector('.specilty-' + id);
                                 elems.remove();
                                 var crf = '{{ csrf_token() }}';
                                 $.post("{{ route('blog.delete') }}", {
