@@ -28,7 +28,7 @@ class GenerateModelsWithMigration extends Command
                 'id' => ['type' => 'id', 'options' => []],
                 'name' => ['type' => 'string', 'options' => ['maxLength' => 255]],
                 'text' => ['type' => 'text', 'options' => ['nullable' => true]],
-                'status' => ['type' => 'boolean', 'options' => ['default' => 0]]
+                'status' => ['type' => 'boolean', 'options' => ['default' => 0]],
 
             ],
         ];
@@ -91,7 +91,7 @@ class GenerateModelsWithMigration extends Command
             }
 
             $line .= ');'; // Close the line with a semicolon
-            $fieldLines .= "\n" . $line; // Append to field lines
+            $fieldLines .= "\n".$line; // Append to field lines
         }
 
         // Read the migration file content
@@ -173,7 +173,7 @@ class GenerateModelsWithMigration extends Command
     protected function createComponentWithDummyData($form_name, $model)
     {
         try {
-            $this->call('make:component', ['name' => "backend/backend_component/{$form_name}"]);
+            $this->call('make:component', ['name' => "backend_component/".ucfirst($form_name)]);
             $slug = $model.'-form';
             $componentPath = resource_path("views/components/backend/backend_component/{$slug}.blade.php");
             $dummyTemplatePath = resource_path('views/templates/component-form.blade.php'); // Adjust path if needed

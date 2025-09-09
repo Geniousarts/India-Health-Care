@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components\backend\backend_component;
+namespace App\View\Components\backend_component;
 
 use Closure;
 use Illuminate\Contracts\View\View;

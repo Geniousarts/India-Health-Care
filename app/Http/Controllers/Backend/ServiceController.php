@@ -5,18 +5,20 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use App\Models\Services;
-use Illuminate\Http\Request;
 use App\Traits\CommonTrait;
+use Illuminate\Http\Request;
 
 class ServiceController extends Controller
 {
-      use CommonTrait;
+    use CommonTrait;
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-         $services = Services::all();
+        $services = Services::all();
+
         return view('backend.service.show_service', compact('services'));
     }
 
@@ -64,7 +66,7 @@ class ServiceController extends Controller
      */
     public function edit(Services $services)
     {
-       return view('backend.service.edit_service', compact('services'));
+        return view('backend.service.edit_service', compact('services'));
     }
 
     /**
@@ -72,7 +74,7 @@ class ServiceController extends Controller
      */
     public function update(Request $request, Services $services)
     {
-       $request->validate([
+        $request->validate([
             'name' => 'required|max:255',
         ]);
 
@@ -87,6 +89,4 @@ class ServiceController extends Controller
             'Failed to update service.'
         );
     }
-
-
 }

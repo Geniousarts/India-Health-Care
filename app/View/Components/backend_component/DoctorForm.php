@@ -1,12 +1,12 @@
 <?php
 
-namespace App\View\Components\backend\backend_component;
+namespace App\View\Components\backend_component;
 
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
-class doctorForm extends Component
+class DoctorForm extends Component
 {
     /**
      * Create a new component instance.

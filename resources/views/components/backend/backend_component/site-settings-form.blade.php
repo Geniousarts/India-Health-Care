@@ -77,9 +77,9 @@
     </div>
 
     <div class="col-sm-12 mb-3">
-        <x-form.input-label for="paginate" value="Paginate" />
-        <x-form.text-input  name="paginate" :value="$sitesetting->paginate" max="50" placeholder="Paginate" />
-        <x-form.input-error :messages="$errors->get('paginate')" class="pt-3" />
+        <x-form.input-label for="pagination" value="Pagination" />
+        <x-form.text-input  name="pagination" :value="$sitesetting->pagination" max="50" placeholder="Pagination" />
+
     </div>
 
     <h2 class="mt-3">Footer Section</h2>
@@ -87,8 +87,8 @@
 
     <div class="row mb-3">
         <div class="col-sm-4">
-            <x-form.input-label for="company_address" value="Company Address" />
-            <x-form.textarea name="company_address" :value="$sitesetting->company_address" maxlength="100" rows="3" placeholder="About" />
+            <x-form.input-label for="address" value="Company Address" />
+            <x-form.textarea name="address" :value="$sitesetting->address" maxlength="100" rows="3" placeholder="About" />
         </div>
 
         <div class="col-sm-4">
@@ -97,30 +97,12 @@
         </div>
 
         <div class="col-sm-4">
-            <x-form.input-label for="support_phone" value="Phone" />
-            <x-form.text-input name="support_phone" :value="$sitesetting->support_phone" placeholder="Phone" />
+            <x-form.input-label for="phone" value="Phone" />
+            <x-form.text-input name="phone" :value="$sitesetting->phone" placeholder="Phone" />
         </div>
     </div>
 
-    <div class="row mb-3">
-        @php
-            $small_img = $sitesetting->map ?? '';
-            $wsize = $small_img ? 10 : 12;
-        @endphp
-        <div class="col-sm-{{ $wsize }}">
-            <x-form.input-label for="map" value="Map Image" />
-            <x-form.file-input name="map" :value="$small_img" placeholder="Map Thumbnail" onchange="mainThamUrl(this)" />
-            <x-form.input-error :messages="$errors->get('map')" class="pt-3" />
-            <div class="mt-3">
-                <img src="" id="mainThmb" class="img-responsive border border-1">
-            </div>
-        </div>
-        @if ($small_img)
-            <div class="mt-3 col-sm-2">
-                <img src="{{ asset($small_img) }}" class="img-thumbnail img-fluid img-responsive w-10">
-            </div>
-        @endif
-    </div>
+
 
     <div class="col-sm-12 mb-3">
         <x-form.input-label for="copywrite" value="Copywrite" />
@@ -141,14 +123,18 @@
     </div>
 
     <div class="row mb-3">
-        <div class="col-sm-6">
-            <x-form.input-label for="gplus" value="Google Plus" />
-            <x-form.text-input name="gplus" :value="$sitesetting->gplus" placeholder="Google Plus" />
+        <div class="col-sm-4">
+            <x-form.input-label for="pinterest" value="Pinterest" />
+            <x-form.text-input name="pinterest" :value="$sitesetting->pinterest" placeholder="Pinterest" />
         </div>
 
-        <div class="col-sm-6">
-            <x-form.input-label for="linkdin" value="LinkedIn" />
-            <x-form.text-input name="linkdin" :value="$sitesetting->linkdin" placeholder="LinkedIn" />
+        <div class="col-sm-4">
+            <x-form.input-label for="instagram" value="Instagram" />
+            <x-form.text-input name="instagram" :value="$sitesetting->instagram" placeholder="Instagram" />
+        </div>
+          <div class="col-sm-4">
+            <x-form.input-label for="youtube" value="Youtube" />
+            <x-form.text-input name="youtube" :value="$sitesetting->youtube" placeholder="Youtube" />
         </div>
     </div>
 

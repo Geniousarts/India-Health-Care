@@ -13,8 +13,7 @@
                     <div class="card-body">
                         <h6 class="card-title fw-bold">Edit Specialty </h6>
                         {{-- resources/views/components/backend/backend_component/specialty-form.blade.php --}}
-                        <x-backend.backend_component.specialty-form :$specialty
-                            :isEdit="true" />
+                        <x-backend.backend_component.specialty-form :$specialty  :isEdit="true" />
 
                         </div>
                 </div>

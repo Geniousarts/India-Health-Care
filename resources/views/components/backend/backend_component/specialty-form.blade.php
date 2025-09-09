@@ -2,6 +2,12 @@
 
 <x-form.form :route="$isEdit ? route('specialties.update', $specialty->id) : route('specialties.store')" :isEdit="$isEdit" hasFiles>
 
+     {{--  Category --}}
+    <div class="mb-3">
+        <x-form.input-label for="category_id" value="Blog Category" />
+        <x-form.select name="category_id" :options="STYPE" :selected="$specialty->category_id ?? null" placeholder="Select Category" />
+        <x-form.input-error :messages="$errors->get('category_id')" class="mt-2" />
+    </div>
     <div class="row">
         <div class="col-4">
             {{-- Name --}}

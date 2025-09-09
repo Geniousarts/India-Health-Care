@@ -2,7 +2,7 @@
     @section('title', breadcrumb())
     <div class="seperator-header layout-top-spacing">
         <a href="{{ route('blog.create') }}">
-            <h4 class="">Add Blog</h4>
+            <h4 class="">Add Doctor Education</h4>
         </a>
     </div>
     <div class="page-content">
@@ -12,8 +12,7 @@
             <div class="col-md-12 grid-margin stretch-card">
                 <div class="card">
                     <div class="card-body">
-                        <h6 class="card-title fw-bold">All Blog</h6>
-
+                        <h6 class="card-title fw-bold">All Doctor Education</h6>
                         <div class="table-responsive">
                             <table id="html5-extension" class="table dt-table-hover">
                                 <thead>
@@ -57,7 +56,7 @@
                                                     class="shadow-none badge badge-light-{{ $blog->status == 1 ? 'danger' : 'success' }} warning changestatus{{ $blog->id }}  bs-tooltip"
                                                     data-toggle="tooltip" data-placement="top" title="Status"
                                                     data-original-title="Status">{{ $blog->status == 1 ? 'Deactive' : 'Active' }}</button>
-        
+
                                             </td>
                                             <td>{{ $post->created_at->format('l d M Y') }}</td>
                                             <td class="text-center">
@@ -115,7 +114,7 @@
                     }
                 });
                 if (checkedValues.length === 0) {
-                    // Display an alert if none are checked               
+                    // Display an alert if none are checked
                     toastr.warning("Please check at least one checkbox.");
                 } else {
                     // Output the array to the console (you can do whatever you want with the array)

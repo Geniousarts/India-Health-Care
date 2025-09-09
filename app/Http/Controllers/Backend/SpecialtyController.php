@@ -42,6 +42,7 @@ class SpecialtyController extends Controller
         return $this->executeWithNotification(
             function () use ($request) {
                 Specialty::create([
+                    'category_id' => $request->category_id,
                     'name' => $request->name,
                     'slug' => Str::slug($request->name),
                     'icon' => $request->icon,
@@ -74,6 +75,7 @@ class SpecialtyController extends Controller
         return $this->executeWithNotification(
             function () use ($request, $specialty) {
                 $specialty->update([
+                    'category_id' => $request->category_id,
                     'name' => $request->name,
                     'slug' => Str::slug($request->name),
                     'icon' => $request->icon,

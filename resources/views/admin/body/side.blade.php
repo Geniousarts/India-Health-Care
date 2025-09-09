@@ -84,7 +84,20 @@
                      ],
                  ]" :activeRoutes="['admin/specialties']" />
 
-                 <x-backend.backend_component.side-menu-item permission="doctors.menu" routeId="doctors" icon="menu"
+             <x-backend.backend_component.side-menu-item permission="hospitals.menu" routeId="hospitals" icon="menu"
+                 label="Hospitals" :submenu="[
+                     [
+                         'route' => 'hospitals.create',
+                         'label' => 'Add Hospitals',
+                         'permission' => 'hospitals.create',
+                     ],
+                     [
+                         'route' => 'hospitals.index',
+                         'label' => 'Show Hospitals',
+                         'permission' => 'hospitals.index',
+                     ],
+                 ]" :activeRoutes="['admin/hospitals']" />
+             <x-backend.backend_component.side-menu-item permission="doctors.menu" routeId="doctors" icon="menu"
                  label="Doctors" :submenu="[
                      [
                          'route' => 'doctors.create',
@@ -97,7 +110,7 @@
                          'permission' => 'doctors.index',
                      ],
                  ]" :activeRoutes="['admin/doctors']" />
-                  <x-backend.backend_component.side-menu-item permission="services.menu" routeId="services" icon="menu"
+             <x-backend.backend_component.side-menu-item permission="services.menu" routeId="services" icon="menu"
                  label="Services" :submenu="[
                      [
                          'route' => 'services.create',
