@@ -53,9 +53,7 @@
                      ['route' => 'menugroup.create', 'label' => 'Add Menu Group', 'permission' => 'menugroup.create'],
                      ['route' => 'menugroup.index', 'label' => 'Show Menu Group', 'permission' => 'menugroup.index'],
 
-                     ['route' => 'megamenu.create', 'label' => 'Add Menu Group', 'permission' => 'megamenu.create'],
-                     ['route' => 'megamenu.index', 'label' => 'Show Menu Group', 'permission' => 'megamenu.index'],
-                 ]" :activeRoutes="['admin/menus', 'admin/menugroup', 'admin/megamenu']" />
+                 ]" :activeRoutes="['admin/menus', 'admin/menugroup']" />
 
              <x-backend.backend_component.side-menu-item permission="pages.menu" routeId="pages" icon="menu"
                  label="CMS Pages" :submenu="[
@@ -69,6 +67,7 @@
                      ['route' => 'locations.create', 'label' => 'Add Locations', 'permission' => 'locations.create'],
                      ['route' => 'locations.index', 'label' => 'Show Locations', 'permission' => 'locations.index'],
                  ]" :activeRoutes="['admin/locations']" />
+
 
              <x-backend.backend_component.side-menu-item permission="specialties.menu" routeId="specialties"
                  icon="menu" label="Specialties" :submenu="[
@@ -84,6 +83,19 @@
                      ],
                  ]" :activeRoutes="['admin/specialties']" />
 
+             <x-backend.backend_component.side-menu-item permission="facility.menu" routeId="facilities" icon="menu"
+                 label="Facility" :submenu="[
+                     [
+                         'route' => 'facility.create',
+                         'label' => 'Add Facility',
+                         'permission' => 'facility.create',
+                     ],
+                     [
+                         'route' => 'facility.index',
+                         'label' => 'Show Facility',
+                         'permission' => 'facility.index',
+                     ],
+                 ]" :activeRoutes="['admin/facility']" />
              <x-backend.backend_component.side-menu-item permission="hospitals.menu" routeId="hospitals" icon="menu"
                  label="Hospitals" :submenu="[
                      [
@@ -123,27 +135,6 @@
                          'permission' => 'services.index',
                      ],
                  ]" :activeRoutes="['admin/services']" />
-             <x-backend.backend_component.side-menu-item permission="image_preset.menu" routeId="image" icon="menu"
-                 label="Image Preset" :submenu="[
-                     [
-                         'route' => 'image_preset.create',
-                         'label' => 'Add Image Preset',
-                         'permission' => 'image_preset.create',
-                     ],
-                     [
-                         'route' => 'image_preset.index',
-                         'label' => 'Show Image Preset',
-                         'permission' => 'image_preset.index',
-                     ],
-                 ]" :activeRoutes="['admin/image_preset']" />
-
-             <x-backend.backend_component.side-menu-item permission="module.menu" routeId="module" icon="menu"
-                 label="Module" :submenu="[
-                     ['route' => 'modules.create', 'label' => 'Add Module', 'permission' => 'module.create'],
-                     ['route' => 'modules.index', 'label' => 'Show Module', 'permission' => 'module.index'],
-                 ]" :activeRoutes="['admin/module']" />
-
-
              <x-backend.backend_component.side-menu-item permission="blog.menu" routeId="blog" icon="menu"
                  label="Blog" :submenu="[
                      ['route' => 'blog.create', 'label' => 'Add Blog', 'permission' => 'blog.create'],

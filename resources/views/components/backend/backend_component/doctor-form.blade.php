@@ -4,8 +4,9 @@
 
     {{-- Profile Image --}}
     @php
-        $small_img = !empty($doctor->profile_image)
-            ? explode('.', $doctor->profile_image)[0] . '_thumb.' . explode('.', $doctor->profile_image)[1]
+        $profileImage = is_array($doctor->profile_image ?? null) ? ($doctor->profile_image[0] ?? '') : ($doctor->profile_image ?? '');
+        $small_img = !empty($profileImage)
+            ? explode('.', $profileImage)[0] . '_thumb.' . explode('.', $profileImage)[1]
             : '/upload/no_image.jpg';
     @endphp
 
@@ -92,7 +93,7 @@
             {{-- Specialties --}}
             <div class="mb-3">
                 <x-form.input-label for="specialty_ids" value="Specialties" />
-                <x-form.select name="specialty_ids[]" :options="$specialties" :selected="isset($doctor) ? explode(',', $doctor->specialty_ids) : []" multiple
+                <x-form.select name="specialty_ids[]" :options="$specialties" :selected="isset($doctor) ? ($doctor->specialty_ids ?? []) : []" multiple
                     class="taggings" /><x-form.input-error :messages="$errors->get('specialty_ids')" class="mt-2" />
                 <x-form.input-error :messages="$errors->get('specialty_ids')" class="mt-2" />
             </div>
@@ -101,7 +102,7 @@
             {{-- Services --}}
             <div class="mb-3">
                 <x-form.input-label for="service_ids" value="Services" />
-                <x-form.select name="service_ids[]" :options="$services" :selected="isset($doctor) ? explode(',', $doctor->service_ids) : []" multiple
+                <x-form.select name="service_ids[]" :options="$services" :selected="isset($doctor) ? ($doctor->service_ids ?? []) : []" multiple
                     class="taggings" /><x-form.input-error :messages="$errors->get('service_ids')" class="mt-2" />
                 <x-form.input-error :messages="$errors->get('service_ids')" class="mt-2" />
             </div>

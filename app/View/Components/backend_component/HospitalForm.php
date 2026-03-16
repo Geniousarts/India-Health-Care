@@ -2,30 +2,29 @@
 
 namespace App\View\Components\backend_component;
 
-use Closure;
-use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 class HospitalForm extends Component
 {
+    public $specialties;
+    public $facilities;
+    public $locations;
     public $hospital;
-
+    public $doctors;
     public $isEdit;
-    /**
-     * Create a new component instance.
-     */
-    public function __construct($hospital = null, $isEdit = false)
+
+    public function __construct($specialties = [], $facilities = [], $locations = [],$doctors=[], $hospital = null, $isEdit = false)
     {
+        $this->specialties = $specialties;
+        $this->facilities = $facilities;
+        $this->locations = $locations;
         $this->hospital = $hospital;
+        $this->doctors = $doctors;
         $this->isEdit = $isEdit;
     }
 
-    /**
-     * Get the view / contents that represent the component.
-     */
-    public function render(): View|Closure|string
+    public function render()
     {
-
         return view('components.backend.backend_component.hospital-form');
     }
 }

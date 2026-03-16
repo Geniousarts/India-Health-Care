@@ -15,12 +15,8 @@
                         <h6 class="card-title fw-bold">Add Hospital</h6>
 
                         {{-- resources/views/components/backend/backend_component/hospital-form.blade.php --}}
-                        <x-backend.backend_component.hospital-form
-                            :specialties="$specialties"
-                            :facilities="$facilities"
-                            :locations="$locations"
-                            :isEdit="false"
-                        />
+                        <x-backend.backend_component.hospital-form :specialties="$specialties" :facilities="$facilities" :locations="$locations"
+                            :doctors="$doctors" :isEdit="false" />
 
                     </div>
                 </div>

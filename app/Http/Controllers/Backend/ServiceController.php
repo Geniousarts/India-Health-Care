@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\ServiceDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use App\Models\Services;
@@ -15,11 +16,9 @@ class ServiceController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(ServiceDataTable $dataTable)
     {
-        $services = Services::all();
-
-        return view('backend.service.show_service', compact('services'));
+        return $dataTable->render('backend.service.show_service');
     }
 
     /**

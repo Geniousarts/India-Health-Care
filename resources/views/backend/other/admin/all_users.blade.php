@@ -4,7 +4,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
 
     <link href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
- <div class="seperator-header layout-top-spacing">
+    <div class="seperator-header layout-top-spacing">
         <a href="{{ route('add.admin') }}">
             <h4 class="">Add User</h4>
         </a>
@@ -32,7 +32,7 @@
                                         <th class="text-center">Action </th>
                                     </tr>
                                 </thead>
-                                
+
                             </table>
                         </div>
                     </div>
@@ -41,10 +41,8 @@
         </div>
 
     </div>
-     @if ($users->count() != 0)
-       
-           
-  <script type="text/javascript">
+    @if ($users->count() != 0)
+        <script type="text/javascript">
             $(document).ready(function() {
                 $('#user_ajax').DataTable({
                     "processing": true,
@@ -110,10 +108,10 @@
                             "data": "action"
                         },
                     ],
-                    "drawCallback": function( settings ) {
-        feather.replace();
-        
-    },
+                    "drawCallback": function(settings) {
+                        feather.replace();
+
+                    },
                     "lengthMenu": [
                         [10, 25, 50, 100, 1000, 2000, 3000, 10000, -1],
                         [10, 25, 50, 100, 1000, 2000, 3000, 10000]
@@ -122,7 +120,7 @@
                 });
             })
         </script>
-         <script type="text/javascript">
+        <script type="text/javascript">
             function deleteFunction(id) {
 
                 // event.preventDefault(); // prevent form submit
@@ -158,7 +156,7 @@
                                 _token: crf,
                                 id: id
                             }, function(data) {
-                              toastr.success("Entry no " + id + " Deleted");
+                                toastr.success("Entry no " + id + " Deleted");
                             });
 
 
@@ -180,4 +178,4 @@
             }
         </script>
     @endif
-</x-backend-layout>
+    </x-backend-layout>

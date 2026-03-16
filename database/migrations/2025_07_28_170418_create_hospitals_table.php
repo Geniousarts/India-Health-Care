@@ -19,11 +19,14 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->string('address')->nullable();
             $table->string('location_ids')->nullable();
+            $table->string('doctor_ids')->nullable();
             $table->year('year_established')->nullable();
             $table->integer('number_of_beds')->nullable();
             $table->text('facilities_ids')->nullable();
             $table->string('specialty_ids')->nullable();
             $table->string('short_description')->nullable();
+            $table->string('small_image')->nullable();
+            $table->string('image')->nullable();
             $table->string('logo')->nullable();
             $table->text('text')->nullable();
             $table->decimal('rating')->default(0);

@@ -17,9 +17,7 @@
                         <div class="table-responsive">
                             <table id="html5-extension" class="table dt-table-hover">
                                 <thead>
-                                    <tr>
-                                        <th>-</th>
-                                        <th>ID</th>
+                                    <tr><th>ID</th>
                                         <th>Name</th>
                                         <th>Icon</th>
                                         <th>Status</th>
@@ -29,14 +27,10 @@
                                 <tbody>
                                     @foreach ($specialties as $item)
                                         <tr class="specilty-{{ $item->id }}">
-                                            <td style="width:1%"><span class="form-check form-check-primary"><input
-                                                        class="form-check-input mixed_child "
-                                                        value="{{ $item->id }}" type="checkbox"></span></td>
+
                                             <td>{{ $item->id }}</td>
 
-                                            <td> <span
-                                                    class="badge badge-light-{{ $item->popular == 1 ? 'secondary' : 'success' }}">{{ $item->popular == 1 ? 'Popular' : 'Normal' }}</span>
-                                            </td>
+
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->icon }}</td>
                                             <td class="text-center">

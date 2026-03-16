@@ -1,12 +1,11 @@
 {{-- resources/views/components/backend/backend_component/hospital-form.blade.php --}}
-<x-form.form :route="$isEdit ? route('hospitals.update', $hospital->id) : route('hospitals.store')"
-             :isEdit="$isEdit" hasFiles>
+<x-form.form :route="$isEdit ? route('hospitals.update', $hospital->id) : route('hospitals.store')" :isEdit="$isEdit" hasFiles>
 
     {{-- Logo --}}
     @php
-        $logo_img = !empty($hospital->logo)
-            ? $hospital->logo
-            : '/upload/no_image.jpg';
+        $image = !empty($hospital->image) ? $hospital->image : '/upload/no_image.jpg';
+        $small_image = !empty($hospital->small_image) ? $hospital->small_image : '/upload/no_image.jpg';
+        $logo_img = !empty($hospital->logo) ? $hospital->logo : '/upload/no_image.jpg';
     @endphp
 
     <div class="row">
@@ -18,6 +17,29 @@
         </div>
         <div class="col-sm-2 mt-3">
             <img src="{{ asset($logo_img) }}" class="img-thumbnail img-fluid w-10" />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-10">
+            <x-form.input-label for="small_image" value="Hospital Small Image" />
+            <x-form.file-input name="small_image" onchange="mainThamUrl(this)" />
+            <x-form.input-error :messages="$errors->get('small_image')" class="mt-2" />
+            <img src="" class="img-thumbnail img-fluid w-10 my-3" id="mainThmb" />
+        </div>
+        <div class="col-sm-2 mt-3">
+            <img src="{{ asset($small_image) }}" class="img-thumbnail img-fluid w-10" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-10">
+            <x-form.input-label for="image" value="Hospital Large Image" />
+            <x-form.file-input name="image" onchange="mainThamUrl(this)" />
+            <x-form.input-error :messages="$errors->get('image')" class="mt-2" />
+            <img src="" class="img-thumbnail img-fluid w-10 my-3" id="mainThmb" />
+        </div>
+        <div class="col-sm-2 mt-3">
+            <img src="{{ asset($image) }}" class="img-thumbnail img-fluid w-10" />
         </div>
     </div>
 
@@ -79,7 +101,8 @@
             {{-- Number of Beds --}}
             <div class="mb-3">
                 <x-form.input-label for="number_of_beds" value="Number of Beds" />
-                <x-form.text-input type="number" name="number_of_beds" :value="$hospital->number_of_beds ?? ''" placeholder="Number of Beds" />
+                <x-form.text-input type="number" name="number_of_beds" :value="$hospital->number_of_beds ?? ''"
+                    placeholder="Number of Beds" />
                 <x-form.input-error :messages="$errors->get('number_of_beds')" class="mt-2" />
             </div>
         </div>
@@ -90,9 +113,8 @@
             {{-- Specialties --}}
             <div class="mb-3">
                 <x-form.input-label for="specialty_ids" value="Specialties" />
-                <x-form.select name="specialty_ids[]" :options="$specialties"
-                    :selected="isset($hospital) ? explode(',', $hospital->specialty_ids) : []"
-                    multiple class="taggings" />
+                <x-form.select name="specialty_ids[]" :options="$specialties" :selected="isset($hospital) ? explode(',', $hospital->specialty_ids) : []" multiple
+                    class="taggings" />
                 <x-form.input-error :messages="$errors->get('specialty_ids')" class="mt-2" />
             </div>
         </div>
@@ -100,9 +122,8 @@
             {{-- Facilities --}}
             <div class="mb-3">
                 <x-form.input-label for="facilities_ids" value="Facilities" />
-                <x-form.select name="facilities_ids[]" :options="$facilities"
-                    :selected="isset($hospital) ? explode(',', $hospital->facilities_ids) : []"
-                    multiple class="taggings" />
+                <x-form.select name="facilities_ids[]" :options="$facilities" :selected="isset($hospital) ? explode(',', $hospital->facilities_ids) : []" multiple
+                    class="taggings" />
                 <x-form.input-error :messages="$errors->get('facilities_ids')" class="mt-2" />
             </div>
         </div>
@@ -125,23 +146,30 @@
     </div>
 
     <div class="row">
-        <div class="col-6">
+        <div class="col-4">
             {{-- Rating --}}
             <div class="mb-3">
                 <x-form.input-label for="rating" value="Rating" />
-                <x-form.text-input type="number" step="0.1" name="rating"
-                    :value="$hospital->rating ?? 0" min="0" max="5" placeholder="Rating (0-5)" />
-                <x-form.input-error :messages="$errors->get('rating')" class="mt-2" />
+                <x-form.text-input type="number" step="0.1" name="rating" :value="$hospital->rating ?? 0" min="0"
+                    max="5" placeholder="Rating (0-5)" />
+
             </div>
         </div>
-        <div class="col-6">
+        <div class="col-4">
             {{-- Location --}}
             <div class="mb-3">
-                <x-form.input-label for="location_ids" value="Location(s)" />
-                <x-form.select name="location_ids[]" :options="$locations"
-                    :selected="isset($hospital) ? explode(',', $hospital->location_ids) : []"
-                    multiple class="taggings" />
-                <x-form.input-error :messages="$errors->get('location_ids')" class="mt-2" />
+                <x-form.input-label for="location_ids" value="Locations" />
+                <x-form.select name="location_ids[]" :options="$locations" :selected="isset($hospital) ? explode(',', $hospital->location_ids) : []" multiple
+                    class="taggings" />
+
+            </div>
+        </div>
+        <div class="col-4">
+            {{-- Location --}}
+            <div class="mb-3">
+                <x-form.input-label for="doctor_ids" value="Doctors" />
+                <x-form.select name="doctor_ids[]" :options="$doctors" :selected="isset($hospital) ? explode(',', $hospital->doctor_ids) : []" multiple class="taggings" />
+
             </div>
         </div>
     </div>

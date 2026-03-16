@@ -1,5 +1,6 @@
 <?php
 
+use App\DataTables\HospitalDataTable;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\Backend\BlogcategoryController;
 use App\Http\Controllers\Backend\BlogController;
 use App\Http\Controllers\Backend\BlogtagController;
 use App\Http\Controllers\Backend\DoctorController;
+use App\Http\Controllers\Backend\FacilityController;
 use App\Http\Controllers\Backend\HospitalController;
 use App\Http\Controllers\Backend\ImagePresetsController;
 use App\Http\Controllers\Backend\LocationController;
@@ -66,18 +68,30 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::post('/locations/status', [LocationController::class, 'StatusUpdate'])->middleware('can:locations.status')->name('locations.status');
     Route::post('/locations/delete', [LocationController::class, 'Delete'])->middleware('can:locations.delete')->name('locations.delete');
 
+    // Facilities All Routes
+    Route::resource('facility', FacilityController::class)->middleware('can:facility.index, facility.create, facility.update');
+    Route::post('/facility/status', [FacilityController::class, 'StatusUpdate'])->middleware('can:facility.status')->name('facility.status');
+    Route::post('/facility/delete', [FacilityController::class, 'DeletewithImage'])->middleware('can:facility.delete')->name('facility.delete');
+
     // Specialty All Routes
     Route::resource('specialties', SpecialtyController::class)->middleware('can:specialties.index, specialties.create, specialties.update');
     Route::post('/specialties/status', [SpecialtyController::class, 'StatusUpdate'])->middleware('can:specialties.status')->name('specialties.status');
     Route::post('/specialties/delete', [SpecialtyController::class, 'Delete'])->middleware('can:specialties.delete')->name('specialties.delete');
 
-    // Specialty All Routes
+    // Doctors All Routes
     Route::resource('doctors', DoctorController::class)->middleware('can:doctors.index, doctors.create, doctors.update');
     Route::post('/doctors/status', [DoctorController::class, 'StatusUpdate'])->middleware('can:doctors.status')->name('doctors.status');
     Route::post('/doctors/delete', [DoctorController::class, 'DeletewithImage'])->middleware('can:doctors.delete')->name('doctors.delete');
 
     // Hospital All Routes
-    Route::resource('hospitals', HospitalController::class)->middleware('can:hospitals.index, hospitals.create, hospitals.update');
+    Route::resource('hospitals', HospitalController::class)
+        ->except(['index'])
+        ->middleware('can:hospitals.create,hospitals.update,hospitals.destroy');
+    // Custom DataTable route for index
+    Route::get('/hospitals', function (HospitalDataTable $dataTable) {
+        return $dataTable->render('backend.hospital.index');
+    })->name('hospitals.index')
+        ->middleware('can:hospitals.index');
     Route::post('/hospitals/status', [HospitalController::class, 'StatusUpdate'])->middleware('can:hospitals.status')->name('hospitals.status');
     Route::post('/hospitals/delete', [HospitalController::class, 'Delete'])->middleware('can:hospitals.delete')->name('hospitals.delete');
 
@@ -170,3 +184,5 @@ Route::get('/admin/login', [AdminController::class, 'AdminLogin'])->name('login'
 Route::post('admin/login', [AuthenticatedSessionController::class, 'store']);
 Route::get('/admin/logout', [AdminController::class, 'AdminLogout'])->name('admin.logout');
 // End Group Admin Middleware
+
+Route::resource('facilities', \App\Http\Controllers\Backend\FacilityController::class);
