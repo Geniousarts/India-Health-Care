@@ -25,14 +25,12 @@ class MenuDataTable extends DataTable
                             data-toggle="tooltip" data-placement="top" title="Status">'.$statusText.'</button>';
             })
             ->addColumn('type', function ($row) {
-                return MENUTYPE ? ucfirst(MENUTYPE[$row->type]) : 'N/A';
+                return    MENUTYPE ?  '<span class="badge badge-light-'.BADGE[$row->type].' mb-2 me-4">'.MENUTYPE[$row->type] .'</span>' : 'N/A';
             })
              ->addColumn('group', function ($row) {
                 return $row->group ? ucfirst($row->group->title) : 'N/A';
             })
-            ->addColumn('parent', function ($row) {
-                return $row->parent ? ucfirst($row->parent->title) : 'N/A';
-            })
+
             ->addColumn('action', function ($row) {
                 $name = 'menus';
                 $edit = route('menus.edit', $row->id);
@@ -89,12 +87,11 @@ class MenuDataTable extends DataTable
     {
         return [
             Column::make('id')->title('Id'),
-            Column::make('parent_id')->title('Parent Id'),
-            Column::make('title')->title('Title'),
-            Column::make('url')->title('Url'),
+            Column::make('group')->title('Group Name'),
             Column::make('type')->title('Type'),
             Column::make('position')->title('Position'),
-            Column::make('group')->title('Group'),
+            Column::make('title')->title('Title'),
+            Column::make('url')->title('Url'),
             Column::computed('status'),
             Column::computed('action')->exportable(false)->printable(false)->width(60)->addClass('text-center'),
         ];
