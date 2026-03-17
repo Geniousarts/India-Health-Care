@@ -6,7 +6,19 @@ use Illuminate\Database\Eloquent\Model;
 
 class Location extends Model
 {
-    protected $guarded = [];
+    // ✅ FIX: Use fillable (not guarded)
+    protected $fillable = [
+        'name',
+        'slug',
+        'parent_id',
+        'text',
+        'status',
+    ];
+
+    protected $casts = [
+        'parent_id' => 'integer',
+        'status'    => 'boolean',
+    ];
 
     public function parent()
     {

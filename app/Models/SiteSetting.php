@@ -6,5 +6,29 @@ use Illuminate\Database\Eloquent\Model;
 
 class SiteSetting extends Model
 {
-    protected $guarded = [];
+    // ✅ FIX: Use fillable (not guarded)
+    protected $fillable = [
+        'logo',
+        'favicon',
+        'site_title',
+        'app_name',
+        'meta_description',
+        'meta_keywords',
+        'about',
+        'phone',
+        'address',
+        'email',
+        'facebook',
+        'twitter',
+        'pinterest',
+        'instagram',
+        'youtube',
+        'copywrite',
+        'pagination',
+        'script',
+    ];
+
+    protected $casts = [
+        'pagination' => 'integer',
+    ];
 }

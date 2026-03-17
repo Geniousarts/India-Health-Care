@@ -6,5 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Specialty extends Model
 {
-    protected $guarded = [];
+    // ✅ FIX: Use fillable (not guarded)
+    protected $fillable = [
+        'name',
+        'slug',
+        'icon',
+        'color',
+        'text',
+        'status',
+    ];
+
+    protected $casts = [
+        'status' => 'boolean',
+    ];
 }

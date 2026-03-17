@@ -6,7 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Services extends Model
 {
-    protected $guarded = [];
+    // ✅ FIX: Use fillable (not guarded)
+    protected $fillable = [
+        'name',
+        'text',
+        'status',
+    ];
+
+    protected $casts = [
+        'status' => 'boolean',
+    ];
 
     public $timestamps = false;
 }

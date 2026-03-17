@@ -6,5 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class SmtpSetting extends Model
 {
-    protected $guarded = [];
+    // ✅ FIX: Use fillable (not guarded)
+    protected $fillable = [
+        'mailer',
+        'host',
+        'port',
+        'username',
+        'password',
+        'encryption',
+        'from_name',
+        'from_email',
+    ];
+
+    protected $casts = [];
 }

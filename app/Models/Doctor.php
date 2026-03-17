@@ -1,25 +1,46 @@
 <?php
-
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Doctor extends Model
 {
     use HasFactory;
 
-    protected $guarded = [];
+      // ✅ Fillable (complete + secure)
+    protected $fillable = [
+        'hospital_id',
+        'first_name',
+        'middle_name',
+        'last_name',
+        'slug',
+        'email',
+        'phone',
+        'gender',
+        'specialty_ids',
+        'service_ids',
+        'education_ids',
+        'consultation_price',
+        'address',
+        'short_description',
+        'text',
+        'bio',
+        'rating',
+        'featured',
+        'profile_image',
+        'status',
+    ];
 
-    /**
-     * Cast JSON fields
-     */
+    // ✅ Casts (important for JSON + booleans)
     protected $casts = [
         'specialty_ids' => 'array',
-        'service_ids' => 'array',
+        'service_ids'   => 'array',
         'education_ids' => 'array',
-        'featured' => 'boolean',
-        'status' => 'boolean',
+        'consultation_price' => 'decimal:2',
+        'rating'        => 'decimal:2',
+        'featured'      => 'boolean',
+        'status'        => 'boolean',
     ];
 
     /**

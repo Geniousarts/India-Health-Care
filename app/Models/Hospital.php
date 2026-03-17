@@ -9,7 +9,30 @@ class Hospital extends Model
 {
     use HasFactory;
 
-    protected $guarded = [];
+   // ✅ FIX: Use fillable (not guarded)
+    protected $fillable = [
+        'name',
+        'slug',
+        'phone',
+        'email',
+        'address',
+        'year_established',
+        'number_of_beds',
+        'short_description',
+        'small_image',
+        'image',
+        'logo',
+        'text',
+        'rating',
+        'featured',
+        'status',
+    ];
+
+    protected $casts = [
+        'rating'   => 'decimal:2',
+        'featured' => 'boolean',
+        'status'   => 'boolean',
+    ];
 
     /**
      * Doctors working in this hospital

@@ -9,7 +9,16 @@ class MegaMenu extends Model
 {
     protected $table = 'mega_menus';
 
-    protected $guarded = [];
+    // ✅ FIX: Use fillable (not guarded)
+    protected $fillable = [
+        'menu_id',
+        'title',
+        'links',
+    ];
+
+    protected $casts = [
+        'menu_id' => 'integer',
+    ];
 
     public $timestamps = false;
 

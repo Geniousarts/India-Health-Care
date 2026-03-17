@@ -8,7 +8,19 @@ class ImagePresets extends Model
 {
     public $timestamps = false;
 
-    protected $guarded = [];
+    // ✅ FIX: Use fillable (not guarded)
+    protected $fillable = [
+        'name',
+        'width',
+        'height',
+        'status',
+    ];
+
+    protected $casts = [
+        'width'  => 'integer',
+        'height' => 'integer',
+        'status' => 'boolean',
+    ];
 
     public function scopeActive($query, $status)
     {
