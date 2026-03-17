@@ -1,5 +1,5 @@
 <x-other-layout>
-
+ @section('title', 'Login')
     <!-- Session Status -->
 
     <div class="col-6 d-lg-flex d-none h-100 my-auto top-0 start-0 text-center justify-content-center flex-column">

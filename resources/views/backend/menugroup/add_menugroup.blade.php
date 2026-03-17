@@ -1,26 +1,33 @@
 <x-main-layout>
     @section('title', breadcrumb())
+
+    @php
+        // Dynamic model name passed from generation command
+        $name = 'menugroup';
+        $routeName = 'menugroups';
+        $title = Str::headline($name);
+    @endphp
+
     <div class="seperator-header layout-top-spacing">
-        <a href="{{ route('menugroup.index') }}">
-            <h4 class="">Show Menu Group</h4>
+        <a href="{{ route($routeName . '.index') }}">
+            <h4 class="">Show {{ $title }}</h4>
         </a>
     </div>
-    <div class="page-content">
 
+    <div class="page-content">
         <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
                 <div class="card">
                     <div class="card-body">
-                        <h6 class="card-title fw-bold">Add Menu Group</h6>
-
-                          {{-- resources/views/components/backend/backend_component/menu-group-form.blade.php --}}
-                          <x-backend.backend_component.menu-group-form  :isEdit="false" />
-
-
+                        <h6 class="card-title fw-bold">Add {{ $title }}</h6>
+                         {{-- Located at: resources/views/components/backend/backend_component/menugroup-form.blade.php --}}
+                        <x-backend.backend_component.menugroup-form :isEdit="false" />
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
+     @section('script')
+
+    @stop
 </x-main-layout>

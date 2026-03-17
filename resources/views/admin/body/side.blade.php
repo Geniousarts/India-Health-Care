@@ -61,7 +61,11 @@
                      ['route' => 'pages.index', 'label' => 'Show Pages', 'permission' => 'pages.index'],
                  ]" :activeRoutes="['admin/pages']" />
 
-
+              <x-backend.backend_component.side-menu-item permission="module.menu" routeId="module" icon="menu"
+                 label="Module" :submenu="[
+                     ['route' => 'modules.create', 'label' => 'Add Module', 'permission' => 'module.create'],
+                     ['route' => 'modules.index', 'label' => 'Show Module', 'permission' => 'module.index'],
+                 ]" :activeRoutes="['admin/module']" />
              <x-backend.backend_component.side-menu-item permission="locations.menu" routeId="locations" icon="menu"
                  label="Locations" :submenu="[
                      ['route' => 'locations.create', 'label' => 'Add Locations', 'permission' => 'locations.create'],

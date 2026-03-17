@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\ImagePresetsDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\ImagePresets;
 use App\Traits\CommonTrait;
@@ -12,17 +13,15 @@ class ImagePresetsController extends Controller
     use CommonTrait;
 
     /**
-     * Show all image presets.
+     * Display a listing of the resource.
      */
-    public function index()
+    public function index(ImagePresetsDataTable $dataTable)
     {
-        $image_preset = ImagePresets::all(['id', 'name', 'width', 'height', 'status']);
-
-        return view('backend.image_preset.all_image_pre', compact('image_preset'));
+        return $dataTable->render('backend.image_preset.all_image_pre');
     }
 
     /**
-     * Show form for creating an image preset.
+     * Show the form for creating a new resource.
      */
     public function create()
     {
@@ -30,32 +29,40 @@ class ImagePresetsController extends Controller
     }
 
     /**
-     * Store a new image preset.
+     * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|unique:image_presets|max:200',
             'width' => 'required',
             'height' => 'required',
         ]);
 
-        return $this->executeWithNotification(
-            function () use ($request) {
-                ImagePresets::create([
-                    'name' => $request->name,
-                    'width' => $request->width,
-                    'height' => $request->height,
-                    'status' => 1,
-                ]);
-            },
-            'Image Preset Added Successfully',
-            'Failed to add image preset.'
-        );
+        ImagePresets::insert([
+            'name' => $request->name,
+            'width' => $request->width,
+            'height' => $request->height,
+            'status' => 1,
+        ]);
+        $notification = [
+            'message' => 'Image Preset Added Successfully',
+            'alert-type' => 'success',
+        ];
+
+        return redirect()->back()->with($notification);
     }
 
     /**
-     * Edit image preset form.
+     * Display the specified resource.
+     */
+    public function show(ImagePresets $imagePreset)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
      */
     public function edit(ImagePresets $imagePreset)
     {
@@ -65,26 +72,27 @@ class ImagePresetsController extends Controller
     }
 
     /**
-     * Update the specified image preset.
+     * Update the specified resource in storage.
      */
     public function update(Request $request, ImagePresets $imagePreset)
     {
-        $request->validate([
+        // dd($request);
+        $validated = $request->validate([
             'name' => 'required|max:200|unique:image_presets,name,'.$imagePreset->id.',id',
             'width' => 'required',
             'height' => 'required',
         ]);
 
-        return $this->executeWithNotification(
-            function () use ($request, $imagePreset) {
-                $imagePreset->update([
-                    'name' => $request->name,
-                    'width' => $request->width,
-                    'height' => $request->height,
-                ]);
-            },
-            'Image Preset Updated Successfully',
-            'Failed to update image preset.'
-        );
+        $imagePreset->update([
+            'name' => $request->name,
+            'width' => $request->width,
+            'height' => $request->height,
+        ]);
+        $notification = [
+            'message' => 'Image Preset Updated Successfully',
+            'alert-type' => 'success',
+        ];
+
+        return redirect()->back()->with($notification);
     }
 }

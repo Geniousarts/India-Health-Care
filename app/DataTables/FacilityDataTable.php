@@ -15,16 +15,17 @@ class FacilityDataTable extends DataTable
             ->setRowClass(function ($row) {
                 return 'facility-' . $row->id;
             })
-            ->addColumn('status', function ($row) {
-                $name       = 'facility';
-                $badge      = $row->status == 1 ? 'success' : 'danger';
-                $statusText = $row->status == 1 ? 'Active' : 'Deactive';
+             ->addColumn('status', function ($row) {
+                $name = "facility";
+                $badge = $row->status == 1 ? 'danger' : 'success';
+                $status = $row->status == 0 ? 'Active' : 'Deactive';
 
                 return '<button type="button"
-                            onClick="statusFunction(' . $row->id . ', \'' . $name . '\')"
-                            class="shadow-none badge badge-light-' . $badge . ' warning changestatus' . $row->id . ' bs-tooltip"
-                            data-toggle="tooltip" data-placement="top" title="Status">' . $statusText . '</button>';
+                        onClick="statusFunction(' . $row->id . ', \'' . $name . '\')"
+                        class="shadow-none badge badge-light-' . $badge . ' warning changestatus' . $row->id . ' bs-tooltip"
+                        data-toggle="tooltip" data-placement="top" title="Status">' . $status . '</button>';
             })
+
             ->addColumn('action', function ($row) {
                 $name = 'facility';
                 $edit = route('facility.edit', $row->id);

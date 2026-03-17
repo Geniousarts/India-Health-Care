@@ -5,6 +5,7 @@ namespace App\DataTables;
 use App\Models\Doctor;
 use Yajra\DataTables\Services\DataTable;
 use Yajra\DataTables\EloquentDataTable;
+use Yajra\DataTables\Html\Column;
 
 class DoctorDataTable extends DataTable
 {
@@ -27,6 +28,9 @@ class DoctorDataTable extends DataTable
                 return optional($row->hospital)->name ?? '-';
             })
 
+            ->addColumn('info', function ($row) {
+                return "E: " . $row->email . '<br> P: ' . $row->phone;
+            })
             // Status button
             ->addColumn('status', function ($row) {
                 $name = "Doctor";
@@ -59,7 +63,7 @@ class DoctorDataTable extends DataTable
                         </a>';
             })
 
-            ->rawColumns(['status','action']);
+            ->rawColumns(['status','action','info']);
     }
 
     public function query(Doctor $model)
@@ -109,28 +113,20 @@ class DoctorDataTable extends DataTable
             ]);
     }
 
-    protected function getColumns()
-    {
-        return [
-            ['data'=>'id','name'=>'id','title'=>'ID'],
+  public function getColumns(): array
+{
+    return [
+        Column::make('id')->title('ID'),
+        Column::make('name')->name('first_name')->title('Doctor Name'),
+        Column::make('hospital')->name('hospital.name')->title('Hospital'),
+        Column::make('info')->name('email')->title('Info'),
 
-            ['data'=>'name','name'=>'first_name','title'=>'Doctor Name'],
-
-            ['data'=>'hospital','name'=>'hospital.name','title'=>'Hospital'],
-
-            ['data'=>'email','name'=>'email','title'=>'Email'],
-
-            ['data'=>'phone','name'=>'phone','title'=>'Phone'],
-
-            ['data'=>'consultation_price','name'=>'consultation_price','title'=>'Consultation Fee'],
-
-            ['data'=>'rating','name'=>'rating','title'=>'Rating'],
-
-            ['data'=>'status','name'=>'status','title'=>'Status','orderable'=>false,'searchable'=>false],
-
-            ['data'=>'action','name'=>'action','title'=>'Actions','orderable'=>false,'searchable'=>false],
-        ];
-    }
+        Column::make('consultation_price')->title('Consultation Fee'),
+        Column::make('rating')->title('Rating'),
+        Column::computed('status')->title('Status')->orderable(false)->searchable(false),
+        Column::computed('action')->title('Actions')->exportable(false)->printable(false)->orderable(false)->searchable(false)->width(60)->addClass('text-center'),
+    ];
+}
 
     protected function filename(): string
     {

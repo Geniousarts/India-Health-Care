@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\MenugroupDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Menugroup;
 use App\Traits\CommonTrait;
@@ -14,11 +15,11 @@ class MenugroupController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(MenugroupDataTable $dataTable)
     {
-        $menugroup = Menugroup::all();
+        $data = Menugroup::get();
 
-        return view('backend.menugroup.all_menugroup', compact('menugroup'));
+        return $dataTable->render('backend.menugroup.all_menugroup');
     }
 
     /**
@@ -26,9 +27,7 @@ class MenugroupController extends Controller
      */
     public function create()
     {
-        $menugroup = Menugroup::all();
-
-        return view('backend.menugroup.add_menugroup', compact('menugroup'));
+        return view('backend.menugroup.add_menugroup');
     }
 
     /**
@@ -36,19 +35,20 @@ class MenugroupController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'title' => 'required|unique:menugroups|max:255',
+        $validated = $request->validate([
+            'name' => 'required',
         ]);
 
-        return $this->executeWithNotification(
-            function () use ($request) {
-                Menugroup::create([
-                    'title' => $request->title,
-                ]);
-            },
-            'Menu Group Title Added Successfully',
-            'Failed to add menu group title.'
-        );
+        Menugroup::create([
+            'name' => $request->name,
+        ]);
+
+        $notification = [
+            'message' => 'Menugroup Added Successfully',
+            'alert-type' => 'success',
+        ];
+
+        return redirect()->back()->with($notification);
     }
 
     /**
@@ -64,19 +64,16 @@ class MenugroupController extends Controller
      */
     public function update(Request $request, Menugroup $menugroup)
     {
-        $request->validate([
-            'title' => 'required|unique:menugroups,title,'.$menugroup->id.'|max:255',
+        $menugroup->update([
+            'name' => $request->name,
         ]);
 
-        return $this->executeWithNotification(
-            function () use ($request, $menugroup) {
-                $menugroup->update([
-                    'title' => $request->title,
-                ]);
-            },
-            'Menu Group Title Updated Successfully',
-            'Failed to update menu group title.'
-        );
+        $notification = [
+            'message' => 'Menugroup Updated Successfully',
+            'alert-type' => 'success',
+        ];
+
+        return redirect()->back()->with($notification);
     }
 
     /**
@@ -84,12 +81,13 @@ class MenugroupController extends Controller
      */
     public function destroy(Menugroup $menugroup)
     {
-        return $this->executeWithNotification(
-            function () use ($menugroup) {
-                $menugroup->delete();
-            },
-            'Menu Group Deleted Successfully',
-            'Failed to delete menu group.'
-        );
+        $menugroup->delete();
+
+        $notification = [
+            'message' => 'Menugroup Deleted Successfully',
+            'alert-type' => 'success',
+        ];
+
+        return redirect()->back()->with($notification);
     }
 }

@@ -18,7 +18,14 @@ class FacilityController extends Controller
     public function index(FacilityDataTable $dataTable)
     {
 
-        return $dataTable->render('backend.facility.all_facility');
+          return $this->executeWithNotification(
+            function () use ($dataTable) {
+
+                $dataTable->render('backend.facility.all_facility');
+            },
+            '', // No success message on index page
+            'Failed to retrieve facilities.'
+        );
     }
 
     /**

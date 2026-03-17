@@ -38,6 +38,30 @@ class Menu extends Model
         return $this->belongsTo(Menugroup::class);
     }
 
+    /**
+     * Parent menu (self-referential)
+     */
+    public function menu(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    /**
+     * Alias relation named `parent` for clarity in views/controllers
+     */
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    /**
+     * Child menus
+     */
+    public function children()
+    {
+        return $this->hasMany(self::class, 'parent_id');
+    }
+
     public function title(): Attribute
     {
         return Attribute::make(

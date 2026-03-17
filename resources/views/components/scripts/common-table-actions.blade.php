@@ -99,7 +99,7 @@
                     id: id,
                     table: table
                 }, function(data) {
-                    console.log(`.${table}-${id}`);
+                    //console.log(`.${table}-${id}`);
                     document.querySelector(`.${table}-${id}`).remove();
                     toastr.success(table + " " + id + " Deleted");
                 });

@@ -5,6 +5,7 @@ namespace App\DataTables;
 use App\Models\Service;
 use Yajra\DataTables\Services\DataTable;
 use Yajra\DataTables\EloquentDataTable;
+use Yajra\DataTables\Html\Column;
 
 class ServiceDataTable extends DataTable
 {
@@ -69,65 +70,92 @@ class ServiceDataTable extends DataTable
             ->minifiedAjax()
             ->orderBy(0)
             ->parameters([
-                'processing' => true,
-                'serverSide' => true,
-                'pageLength' => 25,
-                'lengthMenu' => [10,25,50,100],
+                'processing'   => true,
+                'serverSide'   => true,
+                'pageLength'   => 25,
+                'lengthMenu'   => [10, 25, 50, 100],
                 'drawCallback' => 'function() { feather.replace(); }',
 
-                'dom' =>
-                    "<'dt--top-section'<'row' ".
-                        "<'col-sm-12 col-md-6 d-flex justify-content-md-start justify-content-center'lB>".
-                        "<'col-sm-12 col-md-6 d-flex justify-content-md-end justify-content-center mt-md-0 mt-3'f>".
-                    ">>".
-                    "<'table-responsive'tr>".
-                    "<'dt--bottom-section d-sm-flex justify-content-sm-between text-center' ".
-                        "<'dt--pages-count mb-sm-0 mb-3'i>".
-                        "<'dt--pagination'p>".
-                    ">",
+                // Custom DOM layout
+                'dom'          =>
+                // Top section
+                "<'dt--top-section'<'row' " .
+                "<'col-sm-12 col-md-6 d-flex justify-content-md-start justify-content-center'lB>" .
+                "<'col-sm-12 col-md-6 d-flex justify-content-md-end justify-content-center mt-md-0 mt-3'f>" .
+                ">>" .
 
-                'buttons' => [
-                    ['extend'=>'copy','className'=>'btn btn-sm btn-light'],
-                    ['extend'=>'csv','className'=>'btn btn-sm btn-light'],
-                    ['extend'=>'excel','className'=>'btn btn-sm btn-light'],
-                    ['extend'=>'print','className'=>'btn btn-sm btn-light'],
+                // Table
+                "<'table-responsive' tr>" .
+
+                // Bottom section
+                "<'dt--bottom-section d-sm-flex justify-content-sm-between text-center' " .
+                "<'dt--pages-count mb-sm-0 mb-3'i>" .
+                "<'dt--pagination'p>" .
+                ">",
+
+                // Export Buttons
+                'buttons'      => [
+                    [
+                        'extend'    => 'copy',
+                        'className' => 'btn btn-sm btn-light',
+                    ],
+                    [
+                        'extend'    => 'csv',
+                        'className' => 'btn btn-sm btn-light',
+                    ],
+                    [
+                        'extend'    => 'excel',
+                        'className' => 'btn btn-sm btn-light',
+                    ],
+                    [
+                        'extend'    => 'print',
+                        'className' => 'btn btn-sm btn-light',
+                    ],
                 ],
 
-                'oLanguage' => [
-                    'sInfo' => 'Showing page _PAGE_ of _PAGES_',
+                // Custom language options
+                'oLanguage'    => [
+                    'oPaginate'          => [
+                        'sPrevious' => '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        class="feather feather-arrow-left">
+                                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                                        <polyline points="12 19 5 12 12 5"></polyline>
+                                    </svg>',
+                        'sNext'     => '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    class="feather feather-arrow-right">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>',
+                    ],
+                    'sInfo'              => 'Showing page _PAGE_ of _PAGES_',
+                    'sSearch'            => '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    class="feather feather-search">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>',
                     'sSearchPlaceholder' => 'Search...',
-                    'sLengthMenu' => 'Results : _MENU_',
+                    'sLengthMenu'        => 'Results : _MENU_',
                 ],
+                'pageLength'   => 10,
             ]);
     }
 
-    protected function getColumns()
-    {
-        return [
-
-            ['data'=>'id','name'=>'id','title'=>'ID'],
-
-            ['data'=>'name','name'=>'name','title'=>'Service Name'],
-
-            ['data'=>'text','name'=>'text','title'=>'Description'],
-
-            [
-                'data'=>'status',
-                'name'=>'status',
-                'title'=>'Status',
-                'orderable'=>false,
-                'searchable'=>false
-            ],
-
-            [
-                'data'=>'action',
-                'name'=>'action',
-                'title'=>'Actions',
-                'orderable'=>false,
-                'searchable'=>false
-            ],
-        ];
-    }
+   public function getColumns(): array
+{
+    return [
+        Column::make('id')->title('ID'),
+        Column::make('name')->title('Service Name'),
+        Column::make('text')->title('Description'),
+        Column::computed('status')->title('Status')->orderable(false)->searchable(false),
+        Column::computed('action')->title('Actions')->exportable(false)->printable(false)->orderable(false)->searchable(false)->width(60)->addClass('text-center'),
+    ];
+}
 
     protected function filename(): string
     {

@@ -26,11 +26,6 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.css" rel="stylesheet">
     <!-- End layout styles -->
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM STYLES -->
-    <link href="{{ asset('backend/assets/src/plugins/src/apex/apexcharts.css') }}" rel="stylesheet" type="text/css">
-    <link href="{{ asset('backend/assets/src/assets/css/light/dashboard/dash_1.css') }}" rel="stylesheet"
-        type="text/css" />
-    <link href="{{ asset('backend/assets/src/assets/css/dark/dashboard/dash_1.css') }}" rel="stylesheet"
-        type="text/css" />
     <link href="{{ asset('backend/assets/src/assets/color.css') }}" rel="stylesheet" type="text/css">
     <!-- END PAGE LEVEL PLUGINS/CUSTOM STYLES -->
     <link href="{{ asset('backend/assets/src/assets/css/light/components/font-icons.css') }}" rel="stylesheet"
@@ -38,8 +33,6 @@
     <link href="{{ asset('backend/assets/src/assets/css/dark/components/font-icons.css') }}" rel="stylesheet"
         type="text/css">
 
-    <link href="{{ asset('backend/assets/src/assets/css/light/scrollspyNav.css') }}" rel="stylesheet"
-        type="text/css" />
     <link href="{{ asset('backend/assets/src/assets/css/light/scrollspyNav.css') }}" rel="stylesheet"
         type="text/css" />
     <link href="{{ asset('backend/assets/src/plugins/src/sweetalerts2/sweetalerts2.css') }}" rel="stylesheet"
@@ -66,6 +59,7 @@
     <link href="{{ asset('backend/assets/src/plugins/src/font-icons/fontawesome/css/fontawesome.css') }}"
         rel="stylesheet" type="text/css">
     <!-- Scripts -->
+    @yield('style')
     @vite(['resources/js/app.js'])
 </head>
 
@@ -159,8 +153,6 @@
     </script>
 
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
-    <script src="{{ asset('backend/assets/src/plugins/src/apex/apexcharts.min.js') }}"></script>
-    <script src="{{ asset('backend/assets/src/assets/js/dashboard/dash_1.js') }}"></script>
     <script src="{{ asset('backend/assets/src/assets/js/forms/bootstrap_validation/bs_validation_script.js') }}"></script>
     <script src="{{ asset('backend/assets/src/plugins/src/sweetalerts2/sweetalerts2.min.js') }}"></script>
     {{-- <script src="{{ asset('backend/assets/src/plugins/src/sweetalerts2/custom-sweetalert.js')}}"></script> --}}
@@ -177,7 +169,7 @@
     <script src="{{ asset('backend/assets/src/plugins/src/table/datatable/button-ext/buttons.print.min.js') }}"></script>
     <script src="{{ asset('backend/assets/src/plugins/src/table/datatable/custom_miscellaneous.js') }}"></script>
 
-@yield('script') 
+@yield('script')
     <!-- END PAGE LEVEL SCRIPTS -->
 
 </body>

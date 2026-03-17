@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\LocationDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Location;
 use App\Traits\CommonTrait;
@@ -15,13 +16,12 @@ class LocationController extends Controller
     /**
      * Reusable try-catch wrapper for controller actions
      */
-    public function index()
+    public function index(LocationDataTable $dataTable)
     {
         return $this->executeWithNotification(
-            function () {
-                $locations = Location::all();
+            function () use ($dataTable) {
 
-                return view('backend.location.show_location', compact('locations'));
+              return   $dataTable->render('backend.location.show_location');
             },
             '', // No success message on index page
             'Failed to retrieve locations.'

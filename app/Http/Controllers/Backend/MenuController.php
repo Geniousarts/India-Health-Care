@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\MenuDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Menu;
 use App\Models\Menugroup;
@@ -16,11 +17,11 @@ class MenuController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(MenuDataTable $dataTable)
     {
-        $menus = Menu::all();
+        $data = Menu::get();
 
-        return view('backend.menu.all_menu', compact('menus'));
+        return $dataTable->render('backend.menu.all_menu');
     }
 
     /**
@@ -40,32 +41,31 @@ class MenuController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'title' => 'required|unique:menus|max:255',
-            'type' => 'required',
-            'group_id' => 'nullable|exists:menugroups,id',
+        $validated = $request->validate([
+            'title' => 'required|max:255',
         ]);
+        try {
+            Menu::insert([
+                'parent_id' => ($request->parent_id != null) ? $request->parent_id : 0,
+                'title' => $request->title,
+                'url' => Str::slug($request->title),
+                'type' => $request->type,
+                'position' => count(Menu::all()) + 1,
+                'group_id' => $request->group_id,
 
-        return $this->executeWithNotification(
-            function () use ($request) {
-                $position = Menu::max('position') + 1;
-                $menu = Menu::create([
-                    'parent_id' => $request->parent_id ?? 0,
-                    'title' => $request->title,
-                    'url' => Str::slug($request->title),
-                    'type' => $request->type,
-                    'position' => $position,
-                    'group_id' => $request->group_id,
-                    'megamenu' => $request->megamenu ? 1 : 0,
-                ]);
-                $menu->meta()->create([
-                    'meta_description' => $request->meta_description,
-                    'meta_keywords' => $request->meta_keywords,
-                ]);
-            },
-            'Menu Added Successfully',
-            'Failed to add menu.'
-        );
+            ]);
+            $notification = [
+                'message' => 'Menu Added Successfully',
+                'alert-type' => 'success',
+            ];
+        } catch (\Exception $e) {
+            $notification = [
+                'message' => 'Error occurred: '.$e->getMessage(),
+                'alert-type' => 'error',
+            ];
+        }
+
+        return redirect()->back()->with($notification);
     }
 
     /**
@@ -85,30 +85,53 @@ class MenuController extends Controller
      */
     public function update(Request $request, Menu $menu)
     {
-        $request->validate([
-            'title' => 'required|max:255|unique:menus,title,'.$menu->id,
-            'type' => 'required',
-            'group_id' => 'nullable|exists:menugroups,id',
+        $validated = $request->validate([
+            'title' => 'required|unique:menus,title,'.$menu->id,
         ]);
 
-        return $this->executeWithNotification(
-            function () use ($request, $menu) {
-                $menu->update([
-                    'parent_id' => $request->parent_id ?? 0,
-                    'title' => $request->title,
-                    'url' => $request->url ?? Str::slug($request->title),
-                    'type' => $request->type,
-                    'position' => $request->position ?? $menu->position,
-                    'group_id' => $request->group_id,
-                    'megamenu' => $request->megamenu ? 1 : 0,
-                ]);
-                $menu->meta()->updateOrCreate([], [
-                    'meta_description' => $request->meta_description,
-                    'meta_keywords' => $request->meta_keywords,
-                ]);
-            },
-            'Menu Updated Successfully',
-            'Failed to update menu.'
-        );
+        try {
+            $updatd = $menu->update([
+                'parent_id' => ($request->parent_id != null) ? $request->parent_id : 0,
+                'title' => $request->title,
+                'url' => $request->url,
+                'type' => $request->type,
+                'position' => $request->position,
+                'group_id' => $request->group_id,
+
+            ]);
+            if ($updatd) {
+                $notification = [
+                    'message' => 'Menu Updated Successfully',
+                    'alert-type' => 'success',
+                ];
+            } else {
+                $notification = [
+                    'message' => 'Failed to Update Menu',
+                    'alert-type' => 'error',
+                ];
+            }
+        } catch (\Exception $e) {
+            $notification = [
+                'message' => 'Error occurred: '.$e->getMessage(),
+                'alert-type' => 'error',
+            ];
+        }
+
+        return redirect()->back()->with($notification);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Menu $menu)
+    {
+        $menu->delete();
+
+        $notification = [
+            'message' => 'Menu Deleted Successfully',
+            'alert-type' => 'success',
+        ];
+
+        return redirect()->back()->with($notification);
     }
 }
