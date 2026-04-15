@@ -4,9 +4,9 @@
 
     <div class="col-sm-12">
         <div class="mb-3">
-            <x-form.input-label for="category_name" value="Name" />
-            <x-form.text-input name="category_name" :value="$blogcategory->category_name ?? ''" required placeholder="Name" />
-            <x-form.input-error :messages="$errors->get('category_name')" class="mt-2" />
+            <x-form.input-label for="name" value="Name" />
+            <x-form.text-input name="name" :value="$blogcategory->name ?? ''" required placeholder="Name" />
+            <x-form.input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
     </div>
 

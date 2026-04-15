@@ -1,16 +1,17 @@
 <x-dashboard-layout>
-
+    @section('title', breadcrumb())
     @php
         $name = '{{ModelLower}}';
         $routeName = '{{RouteResource}}';
     @endphp
-      @section('title','All'. Str::headline($name))
     <div class="seperator-header layout-top-spacing">
         <a href="{{ route($routeName.'.create') }}">
             <h4 class="">Add {{ Str::headline($name) }}</h4>
         </a>
     </div>
     <div class="page-content">
+
+
         <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
                 <div class="card">

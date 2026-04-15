@@ -16,7 +16,7 @@ class BlogCategorySeeder extends Seeder
             'Patient Care',
             'Nutrition & Diet',
             'Mental Health',
-            'Disease Awareness'
+            'Disease Awareness',
         ];
 
         foreach ($categories as $category) {

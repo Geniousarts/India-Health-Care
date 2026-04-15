@@ -17,7 +17,6 @@ class ModuleController extends Controller
      */
     public function index(ModuleDataTable $dataTable)
     {
-        $data = Module::get();
 
         return $dataTable->render('backend.module.all_module');
     }

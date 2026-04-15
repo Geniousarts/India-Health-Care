@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\BlogTagDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Blogtag;
 use App\Traits\CommonTrait;
@@ -15,11 +16,15 @@ class BlogtagController extends Controller
     /**
      * Show all tags.
      */
-    public function index()
+    public function index(BlogTagDataTable $dataTable)
     {
-        $tags = Blogtag::latest()->get(['id', 'tag_name', 'tag_slug']);
-
-        return view('backend.blog_tag.all_tag', compact('tags'));
+        return $this->executeWithNotification(
+            function () use ($dataTable) {
+                return $dataTable->render('backend.blog_tag.all_tag');
+            },
+            '', // No success message needed
+            'Failed to load blog categories.'
+        );
     }
 
     /**
@@ -36,14 +41,14 @@ class BlogtagController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'tag_name' => 'required|unique:blogtags|max:200',
+            'name' => 'required|unique:blogtags|max:200',
         ]);
 
         return $this->executeWithNotification(
             function () use ($request) {
                 Blogtag::create([
-                    'tag_name' => $request->tag_name,
-                    'tag_slug' => Str::slug($request->tag_name),
+                    'name' => $request->name,
+                    'slug' => Str::slug($request->name),
                 ]);
             },
             'Tag Added Successfully',
@@ -65,14 +70,14 @@ class BlogtagController extends Controller
     public function update(Request $request, Blogtag $tag)
     {
         $request->validate([
-            'tag_name' => 'required|max:200',
+            'name' => 'required|max:200',
         ]);
 
         return $this->executeWithNotification(
             function () use ($request, $tag) {
                 $tag->update([
-                    'tag_name' => $request->tag_name,
-                    'tag_slug' => Str::slug($request->tag_name),
+                    'name' => $request->name,
+                    'slug' => Str::slug($request->name),
                 ]);
             },
             'Tag Updated Successfully',

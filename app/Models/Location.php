@@ -17,7 +17,7 @@ class Location extends Model
 
     protected $casts = [
         'parent_id' => 'integer',
-        'status'    => 'boolean',
+        'status' => 'boolean',
     ];
 
     public function parent()

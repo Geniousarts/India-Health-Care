@@ -19,7 +19,7 @@ class BlogTagSeeder extends Seeder
             'mental wellness',
             'exercise',
             'hospital care',
-            'preventive health'
+            'preventive health',
         ];
 
         foreach ($tags as $tag) {

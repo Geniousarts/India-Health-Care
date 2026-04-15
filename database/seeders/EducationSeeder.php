@@ -18,7 +18,7 @@ class EducationSeeder extends Seeder
                 'field_of_study' => 'Medicine',
                 'year_completed' => 2008,
                 'text' => 'Completed undergraduate medical training with distinction.',
-                'status' => 1
+                'status' => 1,
             ],
 
             [
@@ -28,7 +28,7 @@ class EducationSeeder extends Seeder
                 'field_of_study' => 'Cardiology',
                 'year_completed' => 2012,
                 'text' => 'Specialized training in cardiovascular diseases.',
-                'status' => 1
+                'status' => 1,
             ],
 
             [
@@ -38,7 +38,7 @@ class EducationSeeder extends Seeder
                 'field_of_study' => 'Medicine',
                 'year_completed' => 2010,
                 'text' => 'Medical education with focus on pediatrics.',
-                'status' => 1
+                'status' => 1,
             ],
 
             [
@@ -48,7 +48,7 @@ class EducationSeeder extends Seeder
                 'field_of_study' => 'Pediatrics',
                 'year_completed' => 2014,
                 'text' => 'Advanced specialization in child healthcare.',
-                'status' => 1
+                'status' => 1,
             ],
 
             [
@@ -58,7 +58,7 @@ class EducationSeeder extends Seeder
                 'field_of_study' => 'Medicine',
                 'year_completed' => 2009,
                 'text' => 'Undergraduate medical training.',
-                'status' => 1
+                'status' => 1,
             ],
 
             [
@@ -68,7 +68,7 @@ class EducationSeeder extends Seeder
                 'field_of_study' => 'Orthopedics',
                 'year_completed' => 2013,
                 'text' => 'Specialized training in orthopedic surgery.',
-                'status' => 1
+                'status' => 1,
             ],
 
         ];

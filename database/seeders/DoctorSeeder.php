@@ -21,8 +21,8 @@ class DoctorSeeder extends Seeder
                 'phone' => '9876543210',
                 'gender' => 'male',
                 'hospital_id' => 1,
-                'specialty_ids' => json_encode([1,2]),
-                'service_ids' => json_encode([1,3]),
+                'specialty_ids' => json_encode([1, 2]),
+                'service_ids' => json_encode([1, 3]),
                 'education_ids' => json_encode([1]),
                 'consultation_price' => 800,
                 'address' => 'New Delhi, India',
@@ -32,7 +32,7 @@ class DoctorSeeder extends Seeder
                 'rating' => 4.8,
                 'featured' => 1,
                 'profile_image' => 'upload/doctors/doctor1.jpg',
-                'status' => 1
+                'status' => 1,
             ],
 
             [
@@ -54,7 +54,7 @@ class DoctorSeeder extends Seeder
                 'rating' => 4.7,
                 'featured' => 0,
                 'profile_image' => 'upload/doctors/doctor2.jpg',
-                'status' => 1
+                'status' => 1,
             ],
 
             [
@@ -76,8 +76,8 @@ class DoctorSeeder extends Seeder
                 'rating' => 4.6,
                 'featured' => 1,
                 'profile_image' => 'upload/doctors/doctor3.jpg',
-                'status' => 1
-            ]
+                'status' => 1,
+            ],
 
         ];
 

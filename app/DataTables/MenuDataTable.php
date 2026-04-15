@@ -25,9 +25,9 @@ class MenuDataTable extends DataTable
                             data-toggle="tooltip" data-placement="top" title="Status">'.$statusText.'</button>';
             })
             ->addColumn('type', function ($row) {
-                return    MENUTYPE ?  '<span class="badge badge-light-'.BADGE[$row->type].' mb-2 me-4">'.MENUTYPE[$row->type] .'</span>' : 'N/A';
+                return MENUTYPE ? '<span class="badge badge-light-'.BADGE[$row->type].' mb-2 me-4">'.MENUTYPE[$row->type].'</span>' : 'N/A';
             })
-             ->addColumn('group', function ($row) {
+            ->addColumn('group', function ($row) {
                 return $row->group ? ucfirst($row->group->title) : 'N/A';
             })
 
@@ -43,14 +43,14 @@ class MenuDataTable extends DataTable
                             <i data-feather="trash-2"></i>
                         </a>';
             })
-            ->rawColumns(['action', 'status','type','group','parent'])
+            ->rawColumns(['action', 'status', 'type', 'group', 'parent'])
             ->setRowId('id');
     }
 
     public function query(Menu $model): QueryBuilder
     {
         // Eager-load related group and parent menu (include id in selected columns)
-        return $model->newQuery()->with(['group:id,title','parent:id,title', 'menu:id,title']);
+        return $model->newQuery()->with(['group:id,title', 'parent:id,title', 'menu:id,title']);
     }
 
     public function html()

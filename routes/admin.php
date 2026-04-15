@@ -107,11 +107,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
 
     // Blog All Routes
     Route::resource('blog', BlogController::class)->middleware('can:blog.index, blog.create, blog.update');
-    Route::post('/blog/status', [BlogController::class, 'StatusUpdate'])->middleware('can:blog.index')->name('blog.status');
+    Route::post('/blog/status', [BlogController::class, 'StatusUpdate'])->middleware('can:blog.status')->name('blog.status');
     Route::post('/blog/delete', [BlogController::class, 'BlogDelete'])->middleware('can:blog.delete')->name('blog.delete');
 
     // Blog Categories All Routes
     Route::resource('post/blogcategory', BlogcategoryController::class)->middleware('can:blogcategory.index, blogcategory.create, blogcategory.update');
+     Route::post('/blogcategory/status', [BlogcategoryController::class, 'StatusUpdate'])->middleware('can:blogcategory.status')->name('blogcategory.status');
     Route::post('post/blogcategory/delete', [BlogcategoryController::class, 'Delete'])->middleware('can:blogcategory.delete')->name('blogcategory.delete');
     Route::resource('post/tag', BlogtagController::class)->middleware('can:tag.index, tag.create, tag.update');
     Route::post('post/tag/delete', [BlogtagController::class, 'Delete'])->middleware('can:tag.delete')->name('tag.delete');
@@ -185,4 +186,4 @@ Route::post('admin/login', [AuthenticatedSessionController::class, 'store']);
 Route::get('/admin/logout', [AdminController::class, 'AdminLogout'])->name('admin.logout');
 // End Group Admin Middleware
 
-Route::resource('facilities', \App\Http\Controllers\Backend\FacilityController::class);
+Route::resource('facilities', FacilityController::class);

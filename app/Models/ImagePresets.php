@@ -17,7 +17,7 @@ class ImagePresets extends Model
     ];
 
     protected $casts = [
-        'width'  => 'integer',
+        'width' => 'integer',
         'height' => 'integer',
         'status' => 'boolean',
     ];

@@ -66,6 +66,19 @@
                      ['route' => 'modules.create', 'label' => 'Add Module', 'permission' => 'module.create'],
                      ['route' => 'modules.index', 'label' => 'Show Module', 'permission' => 'module.index'],
                  ]" :activeRoutes="['admin/module']" />
+                 <x-backend.backend_component.side-menu-item permission="image_preset.menu" routeId="image" icon="menu"
+                 label="Image Preset" :submenu="[
+                     [
+                         'route' => 'image_preset.create',
+                         'label' => 'Add Image Preset',
+                         'permission' => 'image_preset.create',
+                     ],
+                     [
+                         'route' => 'image_preset.index',
+                         'label' => 'Show Image Preset',
+                         'permission' => 'image_preset.index',
+                     ],
+                 ]" :activeRoutes="['admin/image_preset']" />
              <x-backend.backend_component.side-menu-item permission="locations.menu" routeId="locations" icon="menu"
                  label="Locations" :submenu="[
                      ['route' => 'locations.create', 'label' => 'Add Locations', 'permission' => 'locations.create'],

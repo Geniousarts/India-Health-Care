@@ -1,7 +1,7 @@
 <x-main-layout>
     @section('title', breadcrumb())
     <div class="seperator-header layout-top-spacing">
-        <a href="{{ route('category.index') }}">
+        <a href="{{ route('blogcategory.index') }}">
             <h4 class="">Show Blog Category</h4>
         </a>
     </div>
@@ -24,5 +24,5 @@
         </div>
 
     </div>
-    
+
 </x-main-layout>

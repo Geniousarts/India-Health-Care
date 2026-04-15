@@ -27,10 +27,10 @@ class Menu extends Model
 
     protected $casts = [
         'parent_id' => 'integer',
-        'type'      => 'integer',
-        'position'  => 'integer',
-        'group_id'  => 'integer',
-        'status'    => 'boolean',
+        'type' => 'integer',
+        'position' => 'integer',
+        'group_id' => 'integer',
+        'status' => 'boolean',
     ];
 
     public function group(): BelongsTo

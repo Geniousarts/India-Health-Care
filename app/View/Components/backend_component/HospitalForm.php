@@ -7,13 +7,18 @@ use Illuminate\View\Component;
 class HospitalForm extends Component
 {
     public $specialties;
+
     public $facilities;
+
     public $locations;
+
     public $hospital;
+
     public $doctors;
+
     public $isEdit;
 
-    public function __construct($specialties = [], $facilities = [], $locations = [],$doctors=[], $hospital = null, $isEdit = false)
+    public function __construct($specialties = [], $facilities = [], $locations = [], $doctors = [], $hospital = null, $isEdit = false)
     {
         $this->specialties = $specialties;
         $this->facilities = $facilities;

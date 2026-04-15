@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('blogtags', function (Blueprint $table) {
             $table->id();
-            $table->string('tag_name');
-            $table->string('tag_slug');
+            $table->string('name');
+            $table->string('slug');
+            $table->boolean('status')->default(0);
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent();
         });

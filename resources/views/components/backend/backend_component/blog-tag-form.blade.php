@@ -4,9 +4,9 @@
 
     {{-- Tag Name --}}
     <div class="mb-3">
-        <x-form.input-label for="tag_name" value="Name" />
-        <x-form.text-input name="tag_name" :value="$tag->tag_name ?? ''" required placeholder="Name" />
-        <x-form.input-error :messages="$errors->get('tag_name')" class="mt-2" />
+        <x-form.input-label for="name" value="Name" />
+        <x-form.text-input name="name" :value="$tag->name ?? ''" required placeholder="Name" />
+        <x-form.input-error :messages="$errors->get('name')" class="mt-2" />
     </div>
 
     {{-- Submit --}}

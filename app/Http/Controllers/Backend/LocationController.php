@@ -21,7 +21,7 @@ class LocationController extends Controller
         return $this->executeWithNotification(
             function () use ($dataTable) {
 
-              return   $dataTable->render('backend.location.show_location');
+                return $dataTable->render('backend.location.show_location');
             },
             '', // No success message on index page
             'Failed to retrieve locations.'

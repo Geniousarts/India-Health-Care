@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Hospital extends Model
 {
     use HasFactory;
 
-   // ✅ FIX: Use fillable (not guarded)
+    // ✅ FIX: Use fillable (not guarded)
     protected $fillable = [
         'name',
         'slug',
@@ -29,9 +29,9 @@ class Hospital extends Model
     ];
 
     protected $casts = [
-        'rating'   => 'decimal:2',
+        'rating' => 'decimal:2',
         'featured' => 'boolean',
-        'status'   => 'boolean',
+        'status' => 'boolean',
     ];
 
     /**

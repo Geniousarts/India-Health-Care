@@ -1,12 +1,12 @@
 <x-main-layout>
-      @php
+    @section('title', breadcrumb())
+
+    @php
         // Dynamic model name passed from generation command
         $name = '{{ModelLower}}';
         $routeName = '{{RouteResource}}';
         $title = Str::headline($name);
     @endphp
-    @section('title', 'Add ' . $title)
-
 
     <div class="seperator-header layout-top-spacing">
         <a href="{{ route($routeName . '.index') }}">

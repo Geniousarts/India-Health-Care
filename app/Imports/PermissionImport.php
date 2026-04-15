@@ -2,13 +2,14 @@
 
 namespace App\Imports;
 
+use Illuminate\Database\Eloquent\Model;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Spatie\Permission\Models\Permission;
 
 class PermissionImport implements ToModel
 {
     /**
-     * @return \Illuminate\Database\Eloquent\Model|null
+     * @return Model|null
      */
     public function model(array $row)
     {

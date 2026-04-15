@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 
-
 const STYPE = ['Specialty', 'Facility'];
 const BADGE = ['success', 'secondary', 'warning', 'primary'];
 const MENUTYPE = ['Page', 'Url', 'External Page', 'Category'];

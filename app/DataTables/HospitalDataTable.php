@@ -34,7 +34,7 @@ class HospitalDataTable extends DataTable
                 $name = "Hospital";
                 $edit = route('hospitals.edit', $row->id);
 
-                return;
+                return
                 '<a href="' . $edit . '"
                         class="action-btn btn-edit bs-tooltip me-2"
                         data-toggle="tooltip" data-placement="top" title="Edit"
@@ -149,7 +149,7 @@ class HospitalDataTable extends DataTable
         Column::make('phone')->title('Phone'),
         Column::make('email')->title('Email'),
         Column::computed('status')->title('Status')->orderable(false)->searchable(false),
-        Column::computed('action')->title('Actions')->exportable(false)->printable(false)->orderable(false)->searchable(false)->width(60)->addClass('text-center'),
+         Column::computed('action')->exportable(false)->printable(false)->width(60)->addClass('text-center'),
     ];
 }
 

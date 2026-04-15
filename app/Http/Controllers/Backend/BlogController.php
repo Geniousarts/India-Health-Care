@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\BlogDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Models\Blogcategory;
@@ -29,19 +30,21 @@ class BlogController extends Controller
         $this->image_preset_main = ImagePresets::find(14);
     }
 
-    public function index()
+    public function index(BlogDataTable $dataTable)
     {
-        // Viewing is safe, doesn't need try/catch
-        $blog = Blog::latest()->with(['category:id,category_name'])
-            ->get(['id', 'blogcat_id', 'popular', 'post_title', 'post_image', 'status', 'created_at']);
-
-        return view('backend.blog.all_blog', compact('blog'));
+        return $this->executeWithNotification(
+            function () use ($dataTable) {
+                return $dataTable->render('backend.blog.all_blog');
+            },
+            '', // No success message
+            'Failed to load blog categories.'
+        );
     }
 
     public function create()
     {
-        $blogCategories = Blogcategory::pluck('category_name', 'id');
-        $postTags = Blogtag::pluck('tag_name', 'id');
+        $blogCategories = Blogcategory::pluck('name', 'id');
+        $postTags = Blogtag::pluck('name', 'id');
 
         return view('backend.blog.add_blog', compact('blogCategories', 'postTags'));
     }
@@ -53,38 +56,40 @@ class BlogController extends Controller
             'post_image' => 'mimes:jpeg,jpg,png|max:5048',
         ]);
 
-        return $this->executeWithNotification(function () use ($request) {
-            $post_tags = $this->postTagsToString($request->post_tags ?? []);
-            $save_url = '';
-            if ($request->hasFile('post_image')) {
-                $save_url = $this->imageGenrator(
-                    $request->file('post_image'),
-                    $this->image_preset_main,
-                    $this->image_preset,
-                    $this->path
-                );
-            }
+        return $this->executeWithNotification(
+            function () use ($request) {
+                $post_tags = $this->postTagsToString($request->post_tags ?? []);
+                $save_url = '';
+                if ($request->hasFile('post_image')) {
+                    $save_url = $this->imageGenrator(
+                        $request->file('post_image'),
+                        $this->image_preset_main,
+                        $this->image_preset,
+                        $this->path
+                    );
+                }
 
-            Blog::create([
-                'blogcat_id' => $request->blogcat_id,
-                'popular' => $request->popular,
-                'user_id' => Auth::user()->id,
-                'post_title' => $request->post_title,
-                'post_slug' => Str::slug($request->post_title),
-                'post_image' => $save_url,
-                'short_descp' => $request->short_descp,
-                'long_descp' => $request->long_descp,
-                'post_tags' => $post_tags,
-            ]);
-        },
+                Blog::create([
+                    'blogcat_id' => $request->blogcat_id,
+                    'popular' => $request->popular,
+                    'user_id' => Auth::user()->id,
+                    'post_title' => $request->post_title,
+                    'post_slug' => Str::slug($request->post_title),
+                    'post_image' => $save_url,
+                    'short_descp' => $request->short_descp,
+                    'long_descp' => $request->long_descp,
+                    'post_tags' => $post_tags,
+                ]);
+            },
             'Blog Added Successfully',
-            'Failed to add blog.');
+            'Failed to add blog.'
+        );
     }
 
     public function edit(Blog $blog)
     {
-        $blogCategories = Blogcategory::pluck('category_name', 'id');
-        $postTags = Blogtag::pluck('tag_name', 'id');
+        $blogCategories = Blogcategory::pluck('name', 'id');
+        $postTags = Blogtag::pluck('name', 'id');
 
         return view('backend.blog.edit_blog', compact('blog', 'blogCategories', 'postTags'));
     }
@@ -95,55 +100,59 @@ class BlogController extends Controller
             'post_image' => 'mimes:jpeg,jpg,png|max:5048',
         ]);
 
-        return $this->executeWithNotification(function () use ($request, $blog) {
-            $post_tags = $this->postTagsToString($request->post_tags ?? []);
-            $save_url = $blog->post_image;
+        return $this->executeWithNotification(
+            function () use ($request, $blog) {
+                $post_tags = $this->postTagsToString($request->post_tags ?? []);
+                $save_url = $blog->post_image;
 
-            if ($request->hasFile('post_image')) {
-                $this->deleteBlogImages($blog->post_image);
-                $save_url = $this->imageGenrator(
-                    $request->file('post_image'),
-                    $this->image_preset_main,
-                    $this->image_preset,
-                    $this->path
-                );
-            }
+                if ($request->hasFile('post_image')) {
+                    $this->deleteBlogImages($blog->post_image);
+                    $save_url = $this->imageGenrator(
+                        $request->file('post_image'),
+                        $this->image_preset_main,
+                        $this->image_preset,
+                        $this->path
+                    );
+                }
 
-            $blog->update([
-                'blogcat_id' => $request->blogcat_id,
-                'popular' => $request->popular,
-                'post_title' => $request->post_title,
-                'post_slug' => Str::slug($request->post_title),
-                'post_image' => $save_url,
-                'short_descp' => $request->short_descp,
-                'long_descp' => $request->long_descp,
-                'post_tags' => $post_tags,
-            ]);
-            $blog->meta()->updateOrCreate([], [
-                'meta_description' => $request->meta_description,
-                'meta_keywords' => $request->meta_keywords,
-            ]);
-        },
+                $blog->update([
+                    'blogcat_id' => $request->blogcat_id,
+                    'popular' => $request->popular,
+                    'post_title' => $request->post_title,
+                    'post_slug' => Str::slug($request->post_title),
+                    'post_image' => $save_url,
+                    'short_descp' => $request->short_descp,
+                    'long_descp' => $request->long_descp,
+                    'post_tags' => $post_tags,
+                ]);
+                $blog->meta()->updateOrCreate([], [
+                    'meta_description' => $request->meta_description,
+                    'meta_keywords' => $request->meta_keywords,
+                ]);
+            },
             'Blog Updated Successfully',
-            'Failed to update blog.');
+            'Failed to update blog.'
+        );
     }
 
     public function BlogDelete(Request $request)
     {
-        return $this->executeWithNotification(function () use ($request) {
-            $blogs = is_array($request->id)
-                ? Blog::whereIn('id', $request->id)->get()
-                : collect([Blog::find($request->id)]);
+        return $this->executeWithNotification(
+            function () use ($request) {
+                $blogs = is_array($request->id)
+                    ? Blog::whereIn('id', $request->id)->get()
+                    : collect([Blog::find($request->id)]);
 
-            foreach ($blogs as $blog) {
-                if ($blog) {
-                    $this->deleteBlogImages($blog->post_image);
-                    $blog->delete();
+                foreach ($blogs as $blog) {
+                    if ($blog) {
+                        $this->deleteBlogImages($blog->post_image);
+                        $blog->delete();
+                    }
                 }
-            }
-        },
+            },
             'Blog Deleted successfully',
-            'Failed to delete blog.');
+            'Failed to delete blog.'
+        );
     }
 
     /* ----- Helpers & public (frontend) methods ----- */

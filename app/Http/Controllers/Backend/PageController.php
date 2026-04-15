@@ -2,34 +2,44 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\PageDataTable;
 use App\Http\Controllers\Controller;
-
-use App\Models\Page;
-use App\Models\Menu;
 use App\Models\ImagePresets;
+use App\Models\Menu;
+use App\Models\Page;
 use App\Traits\CommonTrait;
-use Illuminate\Http\Request;
 use App\Traits\ImageGenTrait;
+use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
-    public $path = "upload/page/thumbnail/";
+    public $path = 'upload/page/thumbnail/';
+
     public $image_preset;
+
     public $image_preset_main;
-    use ImageGenTrait;
+
     use CommonTrait;
+    use ImageGenTrait;
+
     public function __construct()
     {
         $this->image_preset = ImagePresets::whereIn('id', [4])->get();
         $this->image_preset_main = ImagePresets::find(14);
     }
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(PageDataTable $dataTable)
     {
-        $pages = Page::latest()->get();
-        return view('backend.pages.all_pages', compact('pages'));
+         return $this->executeWithNotification(
+            function () use ($dataTable) {
+                 return $dataTable->render('backend.pages.all_pages');
+            },
+            '', // No success message needed
+            'Failed to load blog categories.'
+        );
     }
 
     /**
@@ -40,6 +50,7 @@ class PageController extends Controller
         $menus = Menu::join('pages', 'pages.id', '!=', 'menus.id')
             ->where('menus.type', '=', 0)
             ->pluck('menus.title', 'menus.id');
+
         return view('backend.pages.add_pages', compact('menus'));
     }
 
@@ -64,20 +75,21 @@ class PageController extends Controller
                 'name' => $request->name,
                 'link' => $request->link,
                 'small_text' => $request->small_text,
-                'image' =>  $save_url,
+                'image' => $save_url,
                 'text' => $request->text,
                 'status' => 0,
             ]);
-            $notification = array(
+            $notification = [
                 'message' => 'Page Added Successfully',
                 'alert-type' => 'success',
-            );
+            ];
         } catch (\Exception $e) {
-            $notification = array(
-                'message' => 'Error occurred: ' . $e->getMessage(),
-               'alert-type' => 'error',
-            );
+            $notification = [
+                'message' => 'Error occurred: '.$e->getMessage(),
+                'alert-type' => 'error',
+            ];
         }
+
         return redirect()->back()->with($notification);
     }
 
@@ -95,6 +107,7 @@ class PageController extends Controller
     public function edit(Page $page)
     {
         $menus = Menu::with('page')->where('menus.type', 0)->pluck('menus.title', 'menus.id');
+
         return view('backend.pages.edit_pages', compact('page', 'menus'));
     }
 
@@ -109,7 +122,7 @@ class PageController extends Controller
         if ($request->file('image') != null) {
             if (file_exists($page->image)) {
                 $img = explode('.', $page->image);
-                $small_img = $img[0] . "_" . $this->image_preset[0]->name . "." . $img[1];
+                $small_img = $img[0].'_'.$this->image_preset[0]->name.'.'.$img[1];
                 unlink($small_img);
                 unlink($page->image);
             }
@@ -128,26 +141,27 @@ class PageController extends Controller
                 'name' => $request->name,
                 'link' => $request->link,
                 'small_text' => $request->small_text,
-                'image' =>  $save_url,
-                'text' => $request->text
+                'image' => $save_url,
+                'text' => $request->text,
             ]);
             if ($updated) {
-                $notification = array(
+                $notification = [
                     'message' => 'Page Updated Successfully',
                     'alert-type' => 'success',
-                );
+                ];
             } else {
-                $notification = array(
+                $notification = [
                     'message' => 'Failed to Update Page',
-                   'alert-type' => 'error',
-                );
+                    'alert-type' => 'error',
+                ];
             }
         } catch (\Exception $e) {
-            $notification = array(
-                'message' => 'Error occurred: ' . $e->getMessage(),
-               'alert-type' => 'error',
-            );
+            $notification = [
+                'message' => 'Error occurred: '.$e->getMessage(),
+                'alert-type' => 'error',
+            ];
         }
+
         return redirect()->back()->with($notification);
     }
 }

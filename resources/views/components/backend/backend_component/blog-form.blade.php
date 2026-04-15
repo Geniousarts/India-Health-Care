@@ -56,7 +56,7 @@
     {{-- Popular Checkbox --}}
     <div class="form-check form-check-primary form-check-inline">
         <input type="checkbox" name="popular" id="form-check-default" value="1" class="form-check-input"
-            {{ $blog->popular == 1 ? 'checked' : '' }}>
+            {{ isset($blog) && $blog->popular == 1 ? 'checked' : '' }}>
         <label for="form-check-default" class="form-check-label">Popular</label>
     </div>
 

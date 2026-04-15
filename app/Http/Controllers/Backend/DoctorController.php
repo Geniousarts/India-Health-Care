@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Backend;
 
 use App\DataTables\DoctorDataTable;
@@ -25,7 +26,7 @@ class DoctorController extends Controller
 
     public function __construct()
     {
-        $this->image_preset      = ImagePresets::whereIn('id', [4, 12])->get();
+        $this->image_preset = ImagePresets::whereIn('id', [4, 12])->get();
         $this->image_preset_main = ImagePresets::find(14);
     }
 
@@ -49,9 +50,9 @@ class DoctorController extends Controller
         // Prepare any select options (e.g. hospitals, specialties, etc.) if needed
         return $this->executeWithNotification(
             function () {
-                $hospitals   = Hospital::pluck('name', 'id');
+                $hospitals = Hospital::pluck('name', 'id');
                 $specialties = Specialty::pluck('name', 'id');
-                $services    = Service::pluck('name', 'id');
+                $services = Service::pluck('name', 'id');
 
                 // Example: $hospitals = Hospital::pluck('name', 'id');
                 return view('backend.doctor.create_doctor', compact('hospitals', 'specialties', 'services'));
@@ -67,23 +68,23 @@ class DoctorController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'first_name'    => 'required|string|max:255',
-            'last_name'     => 'required|string|max:255',
-            'email'         => 'required|email|unique:doctors,email',
-            'hospital_id'   => 'required|numeric|exists:hospitals,id',
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'email' => 'required|email|unique:doctors,email',
+            'hospital_id' => 'required|numeric|exists:hospitals,id',
             'profile_image' => 'nullable|mimes:jpeg,jpg,png|max:4096',
             // ... other fields/validation as relevant
         ]);
 
         return $this->executeWithNotification(
             function () use ($request) {
-                $data         = $request->all();
-                $data['slug'] = Str::slug($request->first_name . ' ' . $request->last_name);
+                $data = $request->all();
+                $data['slug'] = Str::slug($request->first_name.' '.$request->last_name);
                 if ($request->hasFile('profile_image')) {
                     $data['profile_image'] = $request->file('profile_image')->store('doctors/images', 'public');
                 }
                 $data['specialty_ids'] = json_encode($request->input('specialty_ids', []));
-                $data['service_ids']   = json_encode($request->input('service_ids', []));
+                $data['service_ids'] = json_encode($request->input('service_ids', []));
                 $data['education_ids'] = json_encode($request->input('education_ids', []));
                 Doctor::create($data);
             },
@@ -95,8 +96,7 @@ class DoctorController extends Controller
     /**
      * Show a doctor.
      */
-    public function show(Doctor $doctor)
-    {}
+    public function show(Doctor $doctor) {}
 
     /**
      * Show form to edit doctor.
@@ -105,9 +105,9 @@ class DoctorController extends Controller
     {
         return $this->executeWithNotification(
             function () use ($doctor) {
-                $hospitals   = Hospital::pluck('name', 'id');
+                $hospitals = Hospital::pluck('name', 'id');
                 $specialties = Specialty::pluck('name', 'id');
-                $services    = Service::pluck('name', 'id');
+                $services = Service::pluck('name', 'id');
 
                 // Example: $hospitals = Hospital::pluck('name', 'id');
                 return view('backend.doctor.edit_doctor', compact('doctor', 'hospitals', 'specialties', 'services'));
@@ -123,25 +123,25 @@ class DoctorController extends Controller
     public function update(Request $request, Doctor $doctor)
     {
         $request->validate([
-            'first_name'    => 'required|string|max:255',
-            'last_name'     => 'required|string|max:255',
-            'email'         => 'required|email|unique:doctors,email,' . $doctor->id,
-            'hospital_id'   => 'required|numeric|exists:hospitals,id',
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'email' => 'required|email|unique:doctors,email,'.$doctor->id,
+            'hospital_id' => 'required|numeric|exists:hospitals,id',
             'profile_image' => 'nullable|mimes:jpeg,jpg,png|max:4096',
             // ... other fields/validation as relevant
         ]);
 
         return $this->executeWithNotification(
             function () use ($request, $doctor) {
-                $data         = $request->all();
-                $data['slug'] = Str::slug($request->first_name . ' ' . $request->last_name);
+                $data = $request->all();
+                $data['slug'] = Str::slug($request->first_name.' '.$request->last_name);
                 if ($request->hasFile('profile_image')) {
                     $data['profile_image'] = $request->file('profile_image')->store('doctors/images', 'public');
                 } else {
                     $data['profile_image'] = $doctor->profile_image;
                 }
                 $data['specialty_ids'] = json_encode($request->input('specialty_ids', []));
-                $data['service_ids']   = json_encode($request->input('service_ids', []));
+                $data['service_ids'] = json_encode($request->input('service_ids', []));
                 $data['education_ids'] = json_encode($request->input('education_ids', []));
                 $doctor->update($data);
             },

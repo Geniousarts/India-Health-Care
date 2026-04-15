@@ -2,7 +2,7 @@
 
     @php
         $name = 'facility';
-        $routeName = 'facilities';
+        $routeName = 'facility';
     @endphp
       @section('title','All'. Str::headline($name))
     <div class="seperator-header layout-top-spacing">

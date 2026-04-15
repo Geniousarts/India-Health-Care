@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\BlogCategoryDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Blogcategory;
 use App\Traits\CommonTrait;
@@ -12,13 +13,11 @@ class BlogcategoryController extends Controller
 {
     use CommonTrait;
 
-    public function index()
+    public function index(BlogCategoryDataTable $dataTable)
     {
         return $this->executeWithNotification(
-            function () {
-                $category = Blogcategory::latest()->get(['id', 'category_name', 'category_slug']);
-
-                return view('backend.blogcategory.all_blogcategory', compact('category'));
+            function () use ($dataTable) {
+                return $dataTable->render('backend.blogcategory.all_blogcategory');
             },
             '', // No success message needed
             'Failed to load blog categories.'
@@ -39,14 +38,14 @@ class BlogcategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'category_name' => 'required|unique:blogcategories|max:200',
+            'name' => 'required|unique:blogcategories|max:200',
         ]);
 
         return $this->executeWithNotification(
             function () use ($request) {
                 Blogcategory::create([
-                    'category_name' => $request->category_name,
-                    'category_slug' => Str::slug($request->category_name),
+                    'name' => $request->name,
+                    'slug' => Str::slug($request->name),
                 ]);
             },
             'Blog Category Added Successfully',
@@ -68,14 +67,14 @@ class BlogcategoryController extends Controller
     public function update(Request $request, Blogcategory $blogcategory)
     {
         $request->validate([
-            'category_name' => 'required|max:200',
+            'name' => 'required|max:200',
         ]);
 
         return $this->executeWithNotification(
             function () use ($request, $blogcategory) {
                 $blogcategory->update([
-                    'category_name' => $request->category_name,
-                    'category_slug' => Str::slug($request->category_name),
+                    'name' => $request->name,
+                    'slug' => Str::slug($request->name),
                 ]);
             },
             'Blog Category Updated Successfully',

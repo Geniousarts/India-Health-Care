@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Models\Hospital;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class HospitalFactory extends Factory
@@ -18,17 +17,17 @@ class HospitalFactory extends Factory
     {
         $name = fake()->unique()->company().' Hospital';
         $specialties = fake()->randomElements([
-            'Cardiology','Neurology','Orthopedics','Oncology','Pediatrics',
-            'Dermatology','Gynecology','ENT','Urology','Gastroenterology'
-        ], fake()->numberBetween(2,5));
+            'Cardiology', 'Neurology', 'Orthopedics', 'Oncology', 'Pediatrics',
+            'Dermatology', 'Gynecology', 'ENT', 'Urology', 'Gastroenterology',
+        ], fake()->numberBetween(2, 5));
         $facilities = fake()->randomElements([
-            'ICU','NICU','PICU','Emergency','Dialysis','MRI','CT Scan',
-            'Pathology','Pharmacy','Ambulance','Blood Bank'
-        ], fake()->numberBetween(3,7));
+            'ICU', 'NICU', 'PICU', 'Emergency', 'Dialysis', 'MRI', 'CT Scan',
+            'Pathology', 'Pharmacy', 'Ambulance', 'Blood Bank',
+        ], fake()->numberBetween(3, 7));
         $locations = fake()->randomElements([
-            'Ahmedabad','Surat','Vadodara','Rajkot','Gandhinagar',
-            'Mumbai','Pune','Delhi','Bengaluru','Chennai'
-        ], fake()->numberBetween(1,3));
+            'Ahmedabad', 'Surat', 'Vadodara', 'Rajkot', 'Gandhinagar',
+            'Mumbai', 'Pune', 'Delhi', 'Bengaluru', 'Chennai',
+        ], fake()->numberBetween(1, 3));
 
         return [
             'name' => $name,
@@ -67,4 +66,3 @@ class HospitalFactory extends Factory
         return $this->state(fn () => ['status' => true]);
     }
 }
-

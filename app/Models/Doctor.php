@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -8,7 +9,7 @@ class Doctor extends Model
 {
     use HasFactory;
 
-      // ✅ Fillable (complete + secure)
+    // ✅ Fillable (complete + secure)
     protected $fillable = [
         'hospital_id',
         'first_name',
@@ -35,12 +36,12 @@ class Doctor extends Model
     // ✅ Casts (important for JSON + booleans)
     protected $casts = [
         'specialty_ids' => 'array',
-        'service_ids'   => 'array',
+        'service_ids' => 'array',
         'education_ids' => 'array',
         'consultation_price' => 'decimal:2',
-        'rating'        => 'decimal:2',
-        'featured'      => 'boolean',
-        'status'        => 'boolean',
+        'rating' => 'decimal:2',
+        'featured' => 'boolean',
+        'status' => 'boolean',
     ];
 
     /**
@@ -80,6 +81,6 @@ class Doctor extends Model
      */
     public function getFullNameAttribute()
     {
-        return trim($this->first_name . ' ' . $this->middle_name . ' ' . $this->last_name);
+        return trim($this->first_name.' '.$this->middle_name.' '.$this->last_name);
     }
 }
