@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\SpecialtyDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Specialty;
 use App\Traits\CommonTrait;
@@ -15,11 +16,15 @@ class SpecialtyController extends Controller
     /**
      * List all specialties.
      */
-    public function index()
+    public function index(SpecialtyDataTable $dataTable)
     {
-        $specialties = Specialty::all();
-
-        return view('backend.specialty.show_specialty', compact('specialties'));
+         return $this->executeWithNotification(
+            function () use ($dataTable) {
+                return $dataTable->render('backend.specialty.all_specialty');
+            },
+            '', // No success message needed
+            'Failed to load specialties.'
+        );
     }
 
     /**

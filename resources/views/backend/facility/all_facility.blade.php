@@ -1,5 +1,9 @@
 <x-dashboard-layout>
+@section('style')
+<link rel="stylesheet" href="{{ asset('backend/assets/src/plugins/src/font-icons/fontawesome/css/regular.css') }}">
+<link rel="stylesheet" href="{{ asset('backend/assets/src/plugins/src/font-icons/fontawesome/css/fontawesome.css') }}">
 
+@stop()
     @php
         $name = 'facility';
         $routeName = 'facility';

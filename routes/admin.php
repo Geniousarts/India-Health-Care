@@ -74,9 +74,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::post('/facility/delete', [FacilityController::class, 'DeletewithImage'])->middleware('can:facility.delete')->name('facility.delete');
 
     // Specialty All Routes
-    Route::resource('specialties', SpecialtyController::class)->middleware('can:specialties.index, specialties.create, specialties.update');
-    Route::post('/specialties/status', [SpecialtyController::class, 'StatusUpdate'])->middleware('can:specialties.status')->name('specialties.status');
-    Route::post('/specialties/delete', [SpecialtyController::class, 'Delete'])->middleware('can:specialties.delete')->name('specialties.delete');
+    Route::resource('specialty', SpecialtyController::class)->middleware('can:specialties.index, specialties.create, specialties.update');
+    Route::post('/specialty/status', [SpecialtyController::class, 'StatusUpdate'])->middleware('can:specialties.status')->name('specialty.status');
+    Route::post('/specialty/delete', [SpecialtyController::class, 'Delete'])->middleware('can:specialties.delete')->name('specialty.delete');
 
     // Doctors All Routes
     Route::resource('doctors', DoctorController::class)->middleware('can:doctors.index, doctors.create, doctors.update');

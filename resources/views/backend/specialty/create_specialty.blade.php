@@ -3,7 +3,7 @@
 
 
     <div class="seperator-header layout-top-spacing">
-        <a href="{{ route('specialties.index') }}">
+        <a href="{{ route('specialty.index') }}">
             <h4 class="">Show Specialty</h4>
         </a>
     </div>

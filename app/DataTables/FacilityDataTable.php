@@ -16,6 +16,9 @@ class FacilityDataTable extends DataTable
             ->setRowClass(function ($row) {
                 return 'facility-'.$row->id;
             })
+            ->addColumn('icon', function ($row) {
+                return '<i class="'.$row->icon.'"></i>';
+            })
             ->addColumn('status', function ($row) {
                 $name = 'facility';
                 $badge = $row->status == 1 ? 'danger' : 'success';
@@ -39,7 +42,7 @@ class FacilityDataTable extends DataTable
                             <i data-feather="trash-2"></i>
                         </a>';
             })
-            ->rawColumns(['action', 'status'])
+            ->rawColumns(['icon','action', 'status'])
             ->setRowId('id');
     }
 
@@ -141,5 +144,10 @@ class FacilityDataTable extends DataTable
             Column::computed('status'),
             Column::computed('action')->exportable(false)->printable(false)->width(60)->addClass('text-center'),
         ];
+    }
+
+     protected function filename(): string
+    {
+        return 'Facility_' . date('YmdHis');
     }
 }

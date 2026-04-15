@@ -14,16 +14,7 @@ class MenugroupDataTable extends DataTable
     {
         return (new EloquentDataTable($query))
             ->setRowClass(fn ($row) => 'row-'.$row->id)
-            ->addColumn('status', function ($row) {
-                $name = 'menugroup';
-                $badge = $row->status == 1 ? 'success' : 'danger';
-                $statusText = $row->status == 1 ? 'Active' : 'Deactive';
 
-                return '<button type="button"
-                            onClick="statusFunction('.$row->id.', \''.$name.'\')"
-                            class="shadow-none badge badge-light-'.$badge.' warning changestatus'.$row->id.' bs-tooltip"
-                            data-toggle="tooltip" data-placement="top" title="Status">'.$statusText.'</button>';
-            })
             ->addColumn('action', function ($row) {
                 $name = 'menugroup';
                 $edit = route('menugroup.edit', $row->id);
@@ -36,7 +27,7 @@ class MenugroupDataTable extends DataTable
                             <i data-feather="trash-2"></i>
                         </a>';
             })
-            ->rawColumns(['action', 'status'])
+            ->rawColumns(['action'])
             ->setRowId('id');
     }
 
@@ -80,7 +71,6 @@ class MenugroupDataTable extends DataTable
         return [
             Column::make('id')->title('Id'),
             Column::make('title')->title('Title'),
-            Column::computed('status'),
             Column::computed('action')->exportable(false)->printable(false)->width(60)->addClass('text-center'),
         ];
     }

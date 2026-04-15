@@ -87,18 +87,18 @@
 
 
              <x-backend.backend_component.side-menu-item permission="specialties.menu" routeId="specialties"
-                 icon="menu" label="Specialties" :submenu="[
+                 icon="menu" label="Specialty" :submenu="[
                      [
-                         'route' => 'specialties.create',
+                         'route' => 'specialty.create',
                          'label' => 'Add Specialties',
                          'permission' => 'specialties.create',
                      ],
                      [
-                         'route' => 'specialties.index',
+                         'route' => 'specialty.index',
                          'label' => 'Show Specialties',
                          'permission' => 'specialties.index',
                      ],
-                 ]" :activeRoutes="['admin/specialties']" />
+                 ]" :activeRoutes="['admin/specialty']" />
 
              <x-backend.backend_component.side-menu-item permission="facility.menu" routeId="facilities" icon="menu"
                  label="Facility" :submenu="[

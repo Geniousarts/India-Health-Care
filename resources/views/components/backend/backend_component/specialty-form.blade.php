@@ -1,6 +1,6 @@
 {{-- resources/views/components/backend/backend_component/specialty-form.blade.php --}}
 
-<x-form.form :route="$isEdit ? route('specialties.update', $specialty->id) : route('specialties.store')" :isEdit="$isEdit" hasFiles>
+<x-form.form :route="$isEdit ? route('specialty.update', $specialty->id) : route('specialty.store')" :isEdit="$isEdit" hasFiles>
 
      {{--  Category --}}
     <div class="mb-3">

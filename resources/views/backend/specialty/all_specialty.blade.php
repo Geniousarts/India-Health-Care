@@ -1,29 +1,37 @@
 <x-dashboard-layout>
-    @section('title', breadcrumb())
+@section('style')
+<link rel="stylesheet" href="{{ asset('backend/assets/src/plugins/src/font-icons/fontawesome/css/regular.css') }}">
+<link rel="stylesheet" href="{{ asset('backend/assets/src/plugins/src/font-icons/fontawesome/css/fontawesome.css') }}">
 
+@stop()
+    @php
+        $name = 'specialty';
+        $routeName = 'specialty';
+    @endphp
+      @section('title','All'. Str::headline($name))
     <div class="seperator-header layout-top-spacing">
-        <a href="{{ route('hospitals.create') }}">
-            <h4 class="">Add Hospital</h4>
+        <a href="{{ route($routeName.'.create') }}">
+            <h4 class="">Add {{ Str::headline($name) }}</h4>
         </a>
     </div>
-
     <div class="page-content">
         <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
                 <div class="card">
                     <div class="card-body">
-                        <h6 class="card-title fw-bold">All Hospitals</h6>
+                        <h6 class="card-title fw-bold">All {{ Str::title($name) }}</h6>
 
-                         <div class="table-responsive">
+                        <div class="table-responsive">
                              {{ $dataTable->table() }}
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
     </div>
 
-   @section('script')
+    @section('script')
         {!! $dataTable->scripts() !!}
           <x-scripts.common-table-actions
           :delete-route="route($name . '.delete')"

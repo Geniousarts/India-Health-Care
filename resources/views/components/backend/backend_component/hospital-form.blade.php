@@ -6,6 +6,24 @@
         $image = !empty($hospital->image) ? $hospital->image : '/upload/no_image.jpg';
         $small_image = !empty($hospital->small_image) ? $hospital->small_image : '/upload/no_image.jpg';
         $logo_img = !empty($hospital->logo) ? $hospital->logo : '/upload/no_image.jpg';
+        $selectedValues = static function ($oldKey, $value) {
+            $oldValue = old($oldKey);
+
+            if (is_array($oldValue)) {
+                return $oldValue;
+            }
+
+            if (blank($value)) {
+                return [];
+            }
+
+            $decoded = json_decode($value, true);
+            if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                return $decoded;
+            }
+
+            return array_filter(array_map('trim', explode(',', $value)));
+        };
     @endphp
 
     <div class="row">
@@ -113,7 +131,7 @@
             {{-- Specialties --}}
             <div class="mb-3">
                 <x-form.input-label for="specialty_ids" value="Specialties" />
-                <x-form.select name="specialty_ids[]" :options="$specialties" :selected="isset($hospital) ? explode(',', $hospital->specialty_ids) : []" multiple
+                <x-form.select name="specialty_ids[]" :options="$specialties" :selected="$selectedValues('specialty_ids', $hospital->specialty_ids ?? null)" multiple
                     class="taggings" />
                 <x-form.input-error :messages="$errors->get('specialty_ids')" class="mt-2" />
             </div>
@@ -122,7 +140,7 @@
             {{-- Facilities --}}
             <div class="mb-3">
                 <x-form.input-label for="facilities_ids" value="Facilities" />
-                <x-form.select name="facilities_ids[]" :options="$facilities" :selected="isset($hospital) ? explode(',', $hospital->facilities_ids) : []" multiple
+                <x-form.select name="facilities_ids[]" :options="$facilities" :selected="$selectedValues('facilities_ids', $hospital->facilities_ids ?? null)" multiple
                     class="taggings" />
                 <x-form.input-error :messages="$errors->get('facilities_ids')" class="mt-2" />
             </div>
@@ -159,7 +177,7 @@
             {{-- Location --}}
             <div class="mb-3">
                 <x-form.input-label for="location_ids" value="Locations" />
-                <x-form.select name="location_ids[]" :options="$locations" :selected="isset($hospital) ? explode(',', $hospital->location_ids) : []" multiple
+                <x-form.select name="location_ids[]" :options="$locations" :selected="$selectedValues('location_ids', $hospital->location_ids ?? null)" multiple
                     class="taggings" />
 
             </div>
@@ -168,7 +186,7 @@
             {{-- Location --}}
             <div class="mb-3">
                 <x-form.input-label for="doctor_ids" value="Doctors" />
-                <x-form.select name="doctor_ids[]" :options="$doctors" :selected="isset($hospital) ? explode(',', $hospital->doctor_ids) : []" multiple class="taggings" />
+                <x-form.select name="doctor_ids[]" :options="$doctors" :selected="$selectedValues('doctor_ids', $hospital->doctor_ids ?? null)" multiple class="taggings" />
 
             </div>
         </div>

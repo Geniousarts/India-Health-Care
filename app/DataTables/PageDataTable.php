@@ -13,11 +13,11 @@ class PageDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->setRowClass(fn ($row) => 'row-'.$row->id)
+            ->setRowClass(fn ($row) => 'page-'.$row->id)
             ->addColumn('status', function ($row) {
-                $name = 'page';
-                $badge = $row->status == 1 ? 'success' : 'danger';
-                $statusText = $row->status == 1 ? 'Active' : 'Deactive';
+                $name = 'Page';
+                $badge = $row->status == 0 ? 'success' : 'danger';
+                $statusText = $row->status == 0 ? 'Active' : 'Deactive';
 
                 return '<button type="button"
                             onClick="statusFunction('.$row->id.', \''.$name.'\')"
@@ -25,11 +25,11 @@ class PageDataTable extends DataTable
                             data-toggle="tooltip" data-placement="top" title="Status">'.$statusText.'</button>';
             })
             ->addColumn('menu_id', function ($row) {
-                return $row->menu ? $row->menu->name_en : '';
+                return $row->menu ? $row->menu->title : '';
             })
             ->addColumn('action', function ($row) {
                 $name = 'page';
-                $edit = route('page.edit', $row->id);
+                $edit = route('pages.edit', $row->id);
 
                 return '<a href="'.$edit.'" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" title="Edit">
                             <i data-feather="edit"></i>
@@ -82,8 +82,7 @@ class PageDataTable extends DataTable
     {
         return [
             Column::make('id')->title('Id'),
-            Column::make('name_en')->title('Name En'),
-            Column::make('name_hi')->title('Name Hi'),
+            Column::make('name')->title('Title'),
             Column::make('menu_id')->title('Menu Id'),
             Column::make('link')->title('Link'),
             Column::make('image')->title('Image'),

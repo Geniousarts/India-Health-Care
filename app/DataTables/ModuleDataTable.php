@@ -13,7 +13,7 @@ class ModuleDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->setRowClass(fn ($row) => 'row-'.$row->id)
+            ->setRowClass(fn ($row) => 'module-'.$row->id)
             ->addColumn('status', function ($row) {
                 $name = 'module';
                 $badge = $row->status == 1 ? 'success' : 'danger';

@@ -2,7 +2,7 @@
     @section('title', breadcrumb())
     @php
         $name = 'menugroup';
-        $routeName = 'menugroups';
+        $routeName = 'menugroup';
     @endphp
     <div class="seperator-header layout-top-spacing">
         <a href="{{ route($routeName.'.create') }}">
@@ -32,7 +32,7 @@
         {!! $dataTable->scripts() !!}
           <x-scripts.common-table-actions
           :delete-route="route($name . '.delete')"
-        :status-route="route($name . '.status')"
+
     />
     @stop
 </x-dashboard-layout>

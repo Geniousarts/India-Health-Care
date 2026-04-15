@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\DataTables\HospitalDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Doctor;
+use App\Models\Facility;
 use App\Models\Hospital;
 use App\Models\ImagePresets;
 use App\Models\Location;
@@ -36,7 +37,13 @@ class HospitalController extends Controller
 
     public function index(HospitalDataTable $dataTable)
     {
-        return $dataTable->render('backend.hospital.index');
+          return $this->executeWithNotification(
+            function () use ($dataTable) {
+                return $dataTable->render('backend.hospital.index');
+            },
+            '', // No success message needed
+            'Failed to load hospitals.'
+        );
     }
 
     /**
@@ -44,10 +51,12 @@ class HospitalController extends Controller
      */
     public function create()
     {
-        $specialties = Specialty::where('category_id', 0)->pluck('name', 'id');
-        $facilities = Specialty::where('category_id', 1)->pluck('name', 'id');
-        $locations = Location::pluck('name', 'id');
+        $specialties = Specialty::where('status', 0)->pluck('name', 'id');
+
+        $facilities = Facility::where('status', 0)->pluck('name', 'id');
+        $locations = Location::where('status', 0)->pluck('name', 'id');
         $doctors = Doctor::select('id', DB::raw("CONCAT(first_name, ' ', COALESCE(middle_name, ''), ' ', last_name) AS name"))
+            ->where('status', 0)
             ->pluck('name', 'id');
 
         return view('backend.hospital.create_hospital', compact('specialties', 'facilities', 'locations', 'doctors'));
@@ -69,10 +78,24 @@ class HospitalController extends Controller
             'logo' => 'nullable|mimes:jpeg,jpg,png|max:4096',
             'image' => 'nullable|mimes:jpeg,jpg,png|max:4096',
             'small_image' => 'nullable|mimes:jpeg,jpg,png|max:4096',
+            'specialty_ids' => 'nullable|array',
+            'specialty_ids.*' => 'integer|exists:specialties,id',
+            'facilities_ids' => 'nullable|array',
+            'facilities_ids.*' => 'integer|exists:facilities,id',
+            'location_ids' => 'nullable|array',
+            'location_ids.*' => 'integer|exists:locations,id',
+            'doctor_ids' => 'nullable|array',
+            'doctor_ids.*' => 'integer|exists:doctors,id',
         ]);
 
         $data = $request->all();
         $data['slug'] = Str::slug($request->name);
+        $data['specialty_ids'] = $this->serializeIds($request->input('specialty_ids', []));
+        $data['facilities_ids'] = $this->serializeIds($request->input('facilities_ids', []));
+        $data['location_ids'] = $this->serializeIds($request->input('location_ids', []));
+        $data['doctor_ids'] = $this->serializeIds($request->input('doctor_ids', []));
+        $data['featured'] = $request->boolean('featured');
+        $data['status'] = $request->boolean('status');
 
         if ($request->hasFile('image')) {
             $data['image'] = $this->imageGenrator(
@@ -101,8 +124,7 @@ class HospitalController extends Controller
 
         Hospital::create($data);
 
-        return redirect()->route('hospitals.index')
-            ->with('success', 'Hospital created successfully.');
+        return redirect()->back()->with('success', 'Hospital created successfully.');
     }
 
     /**
@@ -118,10 +140,11 @@ class HospitalController extends Controller
      */
     public function edit(Hospital $hospital)
     {
-        $specialties = Specialty::where('category_id', 0)->pluck('name', 'id');
-        $facilities = Specialty::where('category_id', 1)->pluck('name', 'id');
-        $locations = Location::pluck('name', 'id');
+        $specialties = Specialty::where('status', 0)->pluck('name', 'id');
+        $facilities = Facility::where('status', 0)->pluck('name', 'id');
+        $locations = Location::where('status', 0)->pluck('name', 'id');
         $doctors = Doctor::select('id', DB::raw("CONCAT(first_name, ' ', COALESCE(middle_name, ''), ' ', last_name) AS name"))
+            ->where('status', 0)
             ->pluck('name', 'id');
 
         return view('backend.hospital.edit_hospital', compact('hospital', 'specialties', 'facilities', 'locations', 'doctors'));
@@ -143,10 +166,24 @@ class HospitalController extends Controller
             'logo' => 'nullable|mimes:jpeg,jpg,png|max:4096',
             'image' => 'nullable|mimes:jpeg,jpg,png|max:4096',
             'small_image' => 'nullable|mimes:jpeg,jpg,png|max:4096',
+            'specialty_ids' => 'nullable|array',
+            'specialty_ids.*' => 'integer|exists:specialties,id',
+            'facilities_ids' => 'nullable|array',
+            'facilities_ids.*' => 'integer|exists:facilities,id',
+            'location_ids' => 'nullable|array',
+            'location_ids.*' => 'integer|exists:locations,id',
+            'doctor_ids' => 'nullable|array',
+            'doctor_ids.*' => 'integer|exists:doctors,id',
         ]);
 
         $data = $request->all();
         $data['slug'] = Str::slug($request->name);
+        $data['specialty_ids'] = $this->serializeIds($request->input('specialty_ids', []));
+        $data['facilities_ids'] = $this->serializeIds($request->input('facilities_ids', []));
+        $data['location_ids'] = $this->serializeIds($request->input('location_ids', []));
+        $data['doctor_ids'] = $this->serializeIds($request->input('doctor_ids', []));
+        $data['featured'] = $request->boolean('featured');
+        $data['status'] = $request->boolean('status');
 
         if ($request->hasFile('image')) {
             $data['image'] = $this->imageGenrator(
@@ -177,5 +214,12 @@ class HospitalController extends Controller
 
         return redirect()->route('hospitals.index')
             ->with('success', 'Hospital updated successfully.');
+    }
+
+    private function serializeIds(array $ids): ?string
+    {
+        $ids = array_filter($ids, static fn ($id) => $id !== null && $id !== '');
+
+        return empty($ids) ? null : implode(',', $ids);
     }
 }

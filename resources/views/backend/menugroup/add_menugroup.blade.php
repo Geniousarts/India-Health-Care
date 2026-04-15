@@ -4,7 +4,7 @@
     @php
         // Dynamic model name passed from generation command
         $name = 'menugroup';
-        $routeName = 'menugroups';
+        $routeName = 'menugroup';
         $title = Str::headline($name);
     @endphp
 
