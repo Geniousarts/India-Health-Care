@@ -22,6 +22,9 @@ class LocationDataTable extends DataTable
             ->setRowClass(function ($row) {
                 return 'location-'.$row->id;
             })
+              ->addColumn('checkbox', function ($row) {
+                return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
+            })
             ->addColumn('status', function ($row) {
                 $name = 'location';
                 $badge = $row->status == 1 ? 'danger' : 'success';
@@ -48,7 +51,7 @@ class LocationDataTable extends DataTable
                             <i data-feather="trash-2"></i>
                         </a>';
             })
-            ->rawColumns(['action', 'status'])
+            ->rawColumns(['checkbox', 'action', 'status'])
             ->setRowId('id');
     }
 
@@ -155,6 +158,11 @@ class LocationDataTable extends DataTable
     public function getColumns(): array
     {
         return [
+            Column::computed('checkbox')
+                ->exportable(false)
+                ->printable(false)
+                ->width(50)
+                ->title('<input type="checkbox" class="form-check-input" id="select_all_ids">'),
             Column::make('id')->title('Id'),
             Column::make('name')->title('Name'),
             Column::make('parent_id')->title('Parent Location'),

@@ -17,9 +17,12 @@
                 <div class="card">
                     <div class="card-body">
                         <h6 class="card-title fw-bold">All Doctors</h6>
-
                          <div class="table-responsive">
                              {{ $dataTable->table() }}
+                               <button type="button" data-type="doctor" class="btn btn-danger mt-2"
+                                    onclick="deleteAllFunction('doctor')">
+                                    Delete All
+                                </button>
                         </div>
                     </div>
                 </div>

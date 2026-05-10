@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Blogtag extends Model
 {
-    protected $fillable = ['tag_name'];
+    protected $fillable = ['tag_name','status'];
 
     protected function tagname(): Attribute
     {

@@ -12,8 +12,5 @@ class Service extends Model
         'text',
         'status',
     ];
-
-    protected $casts = [
-        'status' => 'boolean',
-    ];
+      public $timestamps = false;
 }

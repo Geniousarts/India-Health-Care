@@ -5,6 +5,7 @@ namespace App\Traits;
 use Exception;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 trait CommonTrait
 {
@@ -39,6 +40,7 @@ trait CommonTrait
 
     public function StatusUpdate(Request $request)
     {
+
         return $this->executeWithNotification(function () use ($request) {
             $modelClass = 'App\\Models\\'.$request->table;
             $record = $modelClass::find($request->id);
@@ -56,7 +58,8 @@ trait CommonTrait
     public function delete(Request $request)
     {
         return $this->executeWithNotification(function () use ($request) {
-            $modelClass = 'App\\Models\\'.$request->table;
+            $modelName = Str::studly(Str::singular($request->table));
+            $modelClass = 'App\\Models\\'.$modelName;
             $notificationMsg = ucfirst($request->table).' Record Deleted successfully';
 
             if (is_array($request->id)) {

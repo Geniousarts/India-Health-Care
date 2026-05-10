@@ -16,6 +16,9 @@ class HospitalDataTable extends DataTable
             ->setRowClass(function ($row) {
                 return 'hospital-' . $row->id;
             })
+               ->addColumn('checkbox', function ($row) {
+                return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
+            })
             // Separate status column
             ->addColumn('status', function ($row) {
                 $name   = "Hospital";
@@ -49,7 +52,7 @@ class HospitalDataTable extends DataTable
                         <i data-feather="trash-2"></i>
                     </a>';
             })
-            ->rawColumns(['status', 'action']);
+            ->rawColumns(['checkbox', 'status', 'action']);
     }
 
     public function query(Hospital $model)
@@ -144,6 +147,11 @@ class HospitalDataTable extends DataTable
    public function getColumns(): array
 {
     return [
+         Column::computed('checkbox')
+                ->exportable(false)
+                ->printable(false)
+                ->width(50)
+                ->title('<input type="checkbox" class="form-check-input" id="select_all_ids">'),
         Column::make('id')->title('ID'),
         Column::make('name')->title('Name'),
         Column::make('phone')->title('Phone'),

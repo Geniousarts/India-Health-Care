@@ -53,7 +53,7 @@ class MenuDataTable extends DataTable
         return $model->newQuery()->with(['group:id,title', 'parent:id,title', 'menu:id,title']);
     }
 
-    public function html()
+     public function html()
     {
         return $this->builder()
             ->setTableId('menu-table')

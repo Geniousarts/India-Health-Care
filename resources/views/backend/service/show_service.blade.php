@@ -21,6 +21,10 @@
 
                           <div class="table-responsive">
                             {!! $dataTable->table() !!}
+                              <button type="button" data-type="service" class="btn btn-danger mt-2"
+                                    onclick="deleteAllFunction('service')">
+                                    Delete All
+                                </button>
                         </div>
                     </div>
                 </div>

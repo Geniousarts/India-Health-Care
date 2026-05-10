@@ -16,6 +16,9 @@ class FacilityDataTable extends DataTable
             ->setRowClass(function ($row) {
                 return 'facility-'.$row->id;
             })
+             ->addColumn('checkbox', function ($row) {
+                return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
+            })
             ->addColumn('icon', function ($row) {
                 return '<i class="'.$row->icon.'"></i>';
             })
@@ -42,7 +45,7 @@ class FacilityDataTable extends DataTable
                             <i data-feather="trash-2"></i>
                         </a>';
             })
-            ->rawColumns(['icon','action', 'status'])
+            ->rawColumns(['checkbox','icon','action', 'status'])
             ->setRowId('id');
     }
 
@@ -138,6 +141,11 @@ class FacilityDataTable extends DataTable
     public function getColumns(): array
     {
         return [
+             Column::computed('checkbox')
+                ->exportable(false)
+                ->printable(false)
+                ->width(50)
+                ->title('<input type="checkbox" class="form-check-input" id="select_all_ids">'),
             Column::make('id')->title('Id'),
             Column::make('icon')->title('Icon'),
             Column::make('name')->title('Name'),

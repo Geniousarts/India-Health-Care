@@ -46,6 +46,8 @@ class FacilityController extends Controller
 
         Facility::create([
             'name' => $request->name,
+            'icon' => $request->icon,
+            'description' => $request->description,
         ]);
 
         $notification = [
@@ -71,6 +73,8 @@ class FacilityController extends Controller
     {
         $facility->update([
             'name' => $request->name,
+             'icon' => $request->icon,
+            'description' => $request->description,
         ]);
 
         $notification = [

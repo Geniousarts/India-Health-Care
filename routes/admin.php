@@ -112,9 +112,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
 
     // Blog Categories All Routes
     Route::resource('post/blogcategory', BlogcategoryController::class)->middleware('can:blogcategory.index, blogcategory.create, blogcategory.update');
-     Route::post('/blogcategory/status', [BlogcategoryController::class, 'StatusUpdate'])->middleware('can:blogcategory.status')->name('blogcategory.status');
+    Route::post('/blogcategory/status', [BlogcategoryController::class, 'StatusUpdate'])->middleware('can:blogcategory.status')->name('blogcategory.status');
     Route::post('post/blogcategory/delete', [BlogcategoryController::class, 'Delete'])->middleware('can:blogcategory.delete')->name('blogcategory.delete');
     Route::resource('post/tag', BlogtagController::class)->middleware('can:tag.index, tag.create, tag.update');
+    Route::post('post/tag/status', [BlogtagController::class, 'StatusUpdate'])->name('tag.status');
     Route::post('post/tag/delete', [BlogtagController::class, 'Delete'])->middleware('can:tag.delete')->name('tag.delete');
 
     // Image Preset All Routes

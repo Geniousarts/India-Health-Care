@@ -18,6 +18,10 @@
 
                         <div class="table-responsive">
                             {{ $dataTable->table() }}
+                             <button type="button" data-type="location" class="btn btn-danger mt-2"
+                                    onclick="deleteAllFunction('location')">
+                                    Delete All
+                                </button>
                         </div>
                     </div>
                 </div>
