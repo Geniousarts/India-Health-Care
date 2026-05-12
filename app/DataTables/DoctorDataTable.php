@@ -123,11 +123,9 @@ class DoctorDataTable extends DataTable
                 ->width(50)
                 ->title('<input type="checkbox" class="form-check-input" id="select_all_ids">'),
             Column::make('id')->title('ID'),
-
             Column::make('name')->name('first_name')->title('Doctor Name'),
             Column::make('hospital')->name('hospital.name')->title('Hospital'),
             Column::make('info')->name('email')->title('Info'),
-
             Column::make('consultation_price')->title('Consultation Fee'),
             Column::make('rating')->title('Rating'),
             Column::computed('status')->title('Status')->orderable(false)->searchable(false),
