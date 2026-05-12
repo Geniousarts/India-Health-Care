@@ -1,0 +1,3302 @@
+[
+    {
+        "id": 1,
+        "name": "Sunrise Hospital 1",
+        "slug": "sunrise-hospital-1",
+        "phone": "9884857117",
+        "email": "hospital1@example.com",
+        "address": "Jaipur, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            67,
+            31
+        ],
+        "year_established": 2013,
+        "number_of_beds": 845,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "Sunrise Hospital 1 is a multi-speciality hospital in Jaipur.",
+        "small_image": "hospitals/hospital-1-small.jpg",
+        "image": "hospitals/hospital-1.jpg",
+        "logo": "hospitals/logo-1.png",
+        "text": "Sunrise Hospital 1 provides advanced healthcare services.",
+        "rating": 4.9,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 2,
+        "name": "LifeCare Hospital 2",
+        "slug": "lifecare-hospital-2",
+        "phone": "9896685154",
+        "email": "hospital2@example.com",
+        "address": "Jaipur, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            81,
+            15
+        ],
+        "year_established": 1990,
+        "number_of_beds": 875,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            1
+        ],
+        "short_description": "LifeCare Hospital 2 is a multi-speciality hospital in Jaipur.",
+        "small_image": "hospitals/hospital-2-small.jpg",
+        "image": "hospitals/hospital-2.jpg",
+        "logo": "hospitals/logo-2.png",
+        "text": "LifeCare Hospital 2 provides advanced healthcare services.",
+        "rating": 4.6,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 3,
+        "name": "Sunrise Hospital 3",
+        "slug": "sunrise-hospital-3",
+        "phone": "9826496314",
+        "email": "hospital3@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            7
+        ],
+        "doctor_ids": [
+            31,
+            23
+        ],
+        "year_established": 2009,
+        "number_of_beds": 601,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Sunrise Hospital 3 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-3-small.jpg",
+        "image": "hospitals/hospital-3.jpg",
+        "logo": "hospitals/logo-3.png",
+        "text": "Sunrise Hospital 3 provides advanced healthcare services.",
+        "rating": 4.2,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 4,
+        "name": "Medanta Hospital 4",
+        "slug": "medanta-hospital-4",
+        "phone": "9869093259",
+        "email": "hospital4@example.com",
+        "address": "Pune, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            80,
+            100
+        ],
+        "year_established": 1991,
+        "number_of_beds": 521,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            3
+        ],
+        "short_description": "Medanta Hospital 4 is a multi-speciality hospital in Pune.",
+        "small_image": "hospitals/hospital-4-small.jpg",
+        "image": "hospitals/hospital-4.jpg",
+        "logo": "hospitals/logo-4.png",
+        "text": "Medanta Hospital 4 provides advanced healthcare services.",
+        "rating": 4.2,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 5,
+        "name": "LifeCare Hospital 5",
+        "slug": "lifecare-hospital-5",
+        "phone": "9864732822",
+        "email": "hospital5@example.com",
+        "address": "Kolkata, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            41,
+            49
+        ],
+        "year_established": 2019,
+        "number_of_beds": 256,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            1
+        ],
+        "short_description": "LifeCare Hospital 5 is a multi-speciality hospital in Kolkata.",
+        "small_image": "hospitals/hospital-5-small.jpg",
+        "image": "hospitals/hospital-5.jpg",
+        "logo": "hospitals/logo-5.png",
+        "text": "LifeCare Hospital 5 provides advanced healthcare services.",
+        "rating": 3.9,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 6,
+        "name": "Sunrise Hospital 6",
+        "slug": "sunrise-hospital-6",
+        "phone": "9817527781",
+        "email": "hospital6@example.com",
+        "address": "Bangalore, India",
+        "location_ids": [
+            7
+        ],
+        "doctor_ids": [
+            95,
+            44
+        ],
+        "year_established": 2003,
+        "number_of_beds": 252,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            1
+        ],
+        "short_description": "Sunrise Hospital 6 is a multi-speciality hospital in Bangalore.",
+        "small_image": "hospitals/hospital-6-small.jpg",
+        "image": "hospitals/hospital-6.jpg",
+        "logo": "hospitals/logo-6.png",
+        "text": "Sunrise Hospital 6 provides advanced healthcare services.",
+        "rating": 5.0,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 7,
+        "name": "Apollo Hospital 7",
+        "slug": "apollo-hospital-7",
+        "phone": "9887064379",
+        "email": "hospital7@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            15,
+            54
+        ],
+        "year_established": 1997,
+        "number_of_beds": 769,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "Apollo Hospital 7 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-7-small.jpg",
+        "image": "hospitals/hospital-7.jpg",
+        "logo": "hospitals/logo-7.png",
+        "text": "Apollo Hospital 7 provides advanced healthcare services.",
+        "rating": 4.7,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 8,
+        "name": "Sunrise Hospital 8",
+        "slug": "sunrise-hospital-8",
+        "phone": "9824611820",
+        "email": "hospital8@example.com",
+        "address": "Lucknow, India",
+        "location_ids": [
+            6
+        ],
+        "doctor_ids": [
+            73,
+            19
+        ],
+        "year_established": 2000,
+        "number_of_beds": 160,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Sunrise Hospital 8 is a multi-speciality hospital in Lucknow.",
+        "small_image": "hospitals/hospital-8-small.jpg",
+        "image": "hospitals/hospital-8.jpg",
+        "logo": "hospitals/logo-8.png",
+        "text": "Sunrise Hospital 8 provides advanced healthcare services.",
+        "rating": 3.5,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 9,
+        "name": "Medanta Hospital 9",
+        "slug": "medanta-hospital-9",
+        "phone": "9884435416",
+        "email": "hospital9@example.com",
+        "address": "Hyderabad, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            73,
+            53
+        ],
+        "year_established": 1992,
+        "number_of_beds": 516,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Medanta Hospital 9 is a multi-speciality hospital in Hyderabad.",
+        "small_image": "hospitals/hospital-9-small.jpg",
+        "image": "hospitals/hospital-9.jpg",
+        "logo": "hospitals/logo-9.png",
+        "text": "Medanta Hospital 9 provides advanced healthcare services.",
+        "rating": 4.3,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 10,
+        "name": "Care Hospital 10",
+        "slug": "care-hospital-10",
+        "phone": "9898618731",
+        "email": "hospital10@example.com",
+        "address": "Lucknow, India",
+        "location_ids": [
+            7
+        ],
+        "doctor_ids": [
+            76,
+            94
+        ],
+        "year_established": 1983,
+        "number_of_beds": 507,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Care Hospital 10 is a multi-speciality hospital in Lucknow.",
+        "small_image": "hospitals/hospital-10-small.jpg",
+        "image": "hospitals/hospital-10.jpg",
+        "logo": "hospitals/logo-10.png",
+        "text": "Care Hospital 10 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 11,
+        "name": "Global Hospital 11",
+        "slug": "global-hospital-11",
+        "phone": "9825441634",
+        "email": "hospital11@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            83,
+            61
+        ],
+        "year_established": 2000,
+        "number_of_beds": 815,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "Global Hospital 11 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-11-small.jpg",
+        "image": "hospitals/hospital-11.jpg",
+        "logo": "hospitals/logo-11.png",
+        "text": "Global Hospital 11 provides advanced healthcare services.",
+        "rating": 4.1,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 12,
+        "name": "Max Hospital 12",
+        "slug": "max-hospital-12",
+        "phone": "9859615227",
+        "email": "hospital12@example.com",
+        "address": "Jaipur, India",
+        "location_ids": [
+            4
+        ],
+        "doctor_ids": [
+            46,
+            72
+        ],
+        "year_established": 1988,
+        "number_of_beds": 983,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Max Hospital 12 is a multi-speciality hospital in Jaipur.",
+        "small_image": "hospitals/hospital-12-small.jpg",
+        "image": "hospitals/hospital-12.jpg",
+        "logo": "hospitals/logo-12.png",
+        "text": "Max Hospital 12 provides advanced healthcare services.",
+        "rating": 3.9,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 13,
+        "name": "Medanta Hospital 13",
+        "slug": "medanta-hospital-13",
+        "phone": "9877223251",
+        "email": "hospital13@example.com",
+        "address": "Jaipur, India",
+        "location_ids": [
+            7
+        ],
+        "doctor_ids": [
+            92,
+            9
+        ],
+        "year_established": 2011,
+        "number_of_beds": 562,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Medanta Hospital 13 is a multi-speciality hospital in Jaipur.",
+        "small_image": "hospitals/hospital-13-small.jpg",
+        "image": "hospitals/hospital-13.jpg",
+        "logo": "hospitals/logo-13.png",
+        "text": "Medanta Hospital 13 provides advanced healthcare services.",
+        "rating": 4.8,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 14,
+        "name": "Healing Hospital 14",
+        "slug": "healing-hospital-14",
+        "phone": "9823286758",
+        "email": "hospital14@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            5
+        ],
+        "doctor_ids": [
+            43,
+            93
+        ],
+        "year_established": 2009,
+        "number_of_beds": 363,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Healing Hospital 14 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-14-small.jpg",
+        "image": "hospitals/hospital-14.jpg",
+        "logo": "hospitals/logo-14.png",
+        "text": "Healing Hospital 14 provides advanced healthcare services.",
+        "rating": 4.5,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 15,
+        "name": "Sunrise Hospital 15",
+        "slug": "sunrise-hospital-15",
+        "phone": "9896985993",
+        "email": "hospital15@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            3
+        ],
+        "doctor_ids": [
+            94,
+            41
+        ],
+        "year_established": 1985,
+        "number_of_beds": 252,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            3
+        ],
+        "short_description": "Sunrise Hospital 15 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-15-small.jpg",
+        "image": "hospitals/hospital-15.jpg",
+        "logo": "hospitals/logo-15.png",
+        "text": "Sunrise Hospital 15 provides advanced healthcare services.",
+        "rating": 4.8,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 16,
+        "name": "Medanta Hospital 16",
+        "slug": "medanta-hospital-16",
+        "phone": "9833803604",
+        "email": "hospital16@example.com",
+        "address": "Pune, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            50,
+            41
+        ],
+        "year_established": 1986,
+        "number_of_beds": 249,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            8
+        ],
+        "short_description": "Medanta Hospital 16 is a multi-speciality hospital in Pune.",
+        "small_image": "hospitals/hospital-16-small.jpg",
+        "image": "hospitals/hospital-16.jpg",
+        "logo": "hospitals/logo-16.png",
+        "text": "Medanta Hospital 16 provides advanced healthcare services.",
+        "rating": 4.6,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 17,
+        "name": "Medanta Hospital 17",
+        "slug": "medanta-hospital-17",
+        "phone": "9844129830",
+        "email": "hospital17@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            6
+        ],
+        "doctor_ids": [
+            98,
+            52
+        ],
+        "year_established": 2003,
+        "number_of_beds": 822,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Medanta Hospital 17 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-17-small.jpg",
+        "image": "hospitals/hospital-17.jpg",
+        "logo": "hospitals/logo-17.png",
+        "text": "Medanta Hospital 17 provides advanced healthcare services.",
+        "rating": 4.2,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 18,
+        "name": "Sunrise Hospital 18",
+        "slug": "sunrise-hospital-18",
+        "phone": "9811658947",
+        "email": "hospital18@example.com",
+        "address": "Hyderabad, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            71,
+            13
+        ],
+        "year_established": 2020,
+        "number_of_beds": 540,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Sunrise Hospital 18 is a multi-speciality hospital in Hyderabad.",
+        "small_image": "hospitals/hospital-18-small.jpg",
+        "image": "hospitals/hospital-18.jpg",
+        "logo": "hospitals/logo-18.png",
+        "text": "Sunrise Hospital 18 provides advanced healthcare services.",
+        "rating": 4.6,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 19,
+        "name": "Care Hospital 19",
+        "slug": "care-hospital-19",
+        "phone": "9882046479",
+        "email": "hospital19@example.com",
+        "address": "Pune, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            94,
+            79
+        ],
+        "year_established": 1998,
+        "number_of_beds": 377,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Care Hospital 19 is a multi-speciality hospital in Pune.",
+        "small_image": "hospitals/hospital-19-small.jpg",
+        "image": "hospitals/hospital-19.jpg",
+        "logo": "hospitals/logo-19.png",
+        "text": "Care Hospital 19 provides advanced healthcare services.",
+        "rating": 5.0,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 20,
+        "name": "Care Hospital 20",
+        "slug": "care-hospital-20",
+        "phone": "9824835400",
+        "email": "hospital20@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            3
+        ],
+        "doctor_ids": [
+            49,
+            7
+        ],
+        "year_established": 2000,
+        "number_of_beds": 72,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            1
+        ],
+        "short_description": "Care Hospital 20 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-20-small.jpg",
+        "image": "hospitals/hospital-20.jpg",
+        "logo": "hospitals/logo-20.png",
+        "text": "Care Hospital 20 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 21,
+        "name": "Apollo Hospital 21",
+        "slug": "apollo-hospital-21",
+        "phone": "9847833300",
+        "email": "hospital21@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            7,
+            61
+        ],
+        "year_established": 2021,
+        "number_of_beds": 699,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Apollo Hospital 21 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-21-small.jpg",
+        "image": "hospitals/hospital-21.jpg",
+        "logo": "hospitals/logo-21.png",
+        "text": "Apollo Hospital 21 provides advanced healthcare services.",
+        "rating": 4.4,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 22,
+        "name": "City Hospital 22",
+        "slug": "city-hospital-22",
+        "phone": "9887927120",
+        "email": "hospital22@example.com",
+        "address": "Chennai, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            30,
+            72
+        ],
+        "year_established": 1999,
+        "number_of_beds": 402,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "City Hospital 22 is a multi-speciality hospital in Chennai.",
+        "small_image": "hospitals/hospital-22-small.jpg",
+        "image": "hospitals/hospital-22.jpg",
+        "logo": "hospitals/logo-22.png",
+        "text": "City Hospital 22 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 23,
+        "name": "Global Hospital 23",
+        "slug": "global-hospital-23",
+        "phone": "9820350024",
+        "email": "hospital23@example.com",
+        "address": "Pune, India",
+        "location_ids": [
+            6
+        ],
+        "doctor_ids": [
+            45,
+            36
+        ],
+        "year_established": 1996,
+        "number_of_beds": 59,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Global Hospital 23 is a multi-speciality hospital in Pune.",
+        "small_image": "hospitals/hospital-23-small.jpg",
+        "image": "hospitals/hospital-23.jpg",
+        "logo": "hospitals/logo-23.png",
+        "text": "Global Hospital 23 provides advanced healthcare services.",
+        "rating": 3.5,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 24,
+        "name": "LifeCare Hospital 24",
+        "slug": "lifecare-hospital-24",
+        "phone": "9857460176",
+        "email": "hospital24@example.com",
+        "address": "Kolkata, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            22,
+            85
+        ],
+        "year_established": 1981,
+        "number_of_beds": 924,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            3
+        ],
+        "short_description": "LifeCare Hospital 24 is a multi-speciality hospital in Kolkata.",
+        "small_image": "hospitals/hospital-24-small.jpg",
+        "image": "hospitals/hospital-24.jpg",
+        "logo": "hospitals/logo-24.png",
+        "text": "LifeCare Hospital 24 provides advanced healthcare services.",
+        "rating": 4.6,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 25,
+        "name": "Global Hospital 25",
+        "slug": "global-hospital-25",
+        "phone": "9897471569",
+        "email": "hospital25@example.com",
+        "address": "Jaipur, India",
+        "location_ids": [
+            4
+        ],
+        "doctor_ids": [
+            65,
+            53
+        ],
+        "year_established": 2005,
+        "number_of_beds": 567,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Global Hospital 25 is a multi-speciality hospital in Jaipur.",
+        "small_image": "hospitals/hospital-25-small.jpg",
+        "image": "hospitals/hospital-25.jpg",
+        "logo": "hospitals/logo-25.png",
+        "text": "Global Hospital 25 provides advanced healthcare services.",
+        "rating": 4.6,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 26,
+        "name": "LifeCare Hospital 26",
+        "slug": "lifecare-hospital-26",
+        "phone": "9819460234",
+        "email": "hospital26@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            9
+        ],
+        "doctor_ids": [
+            22,
+            13
+        ],
+        "year_established": 2009,
+        "number_of_beds": 904,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "LifeCare Hospital 26 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-26-small.jpg",
+        "image": "hospitals/hospital-26.jpg",
+        "logo": "hospitals/logo-26.png",
+        "text": "LifeCare Hospital 26 provides advanced healthcare services.",
+        "rating": 4.9,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 27,
+        "name": "Care Hospital 27",
+        "slug": "care-hospital-27",
+        "phone": "9863274353",
+        "email": "hospital27@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            4
+        ],
+        "doctor_ids": [
+            46,
+            12
+        ],
+        "year_established": 2016,
+        "number_of_beds": 952,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            3
+        ],
+        "short_description": "Care Hospital 27 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-27-small.jpg",
+        "image": "hospitals/hospital-27.jpg",
+        "logo": "hospitals/logo-27.png",
+        "text": "Care Hospital 27 provides advanced healthcare services.",
+        "rating": 4.0,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 28,
+        "name": "City Hospital 28",
+        "slug": "city-hospital-28",
+        "phone": "9894904203",
+        "email": "hospital28@example.com",
+        "address": "Kolkata, India",
+        "location_ids": [
+            4
+        ],
+        "doctor_ids": [
+            47,
+            66
+        ],
+        "year_established": 1982,
+        "number_of_beds": 209,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "City Hospital 28 is a multi-speciality hospital in Kolkata.",
+        "small_image": "hospitals/hospital-28-small.jpg",
+        "image": "hospitals/hospital-28.jpg",
+        "logo": "hospitals/logo-28.png",
+        "text": "City Hospital 28 provides advanced healthcare services.",
+        "rating": 3.6,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 29,
+        "name": "Fortis Hospital 29",
+        "slug": "fortis-hospital-29",
+        "phone": "9835564452",
+        "email": "hospital29@example.com",
+        "address": "Lucknow, India",
+        "location_ids": [
+            7
+        ],
+        "doctor_ids": [
+            29,
+            31
+        ],
+        "year_established": 1998,
+        "number_of_beds": 874,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Fortis Hospital 29 is a multi-speciality hospital in Lucknow.",
+        "small_image": "hospitals/hospital-29-small.jpg",
+        "image": "hospitals/hospital-29.jpg",
+        "logo": "hospitals/logo-29.png",
+        "text": "Fortis Hospital 29 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 30,
+        "name": "Medanta Hospital 30",
+        "slug": "medanta-hospital-30",
+        "phone": "9859546398",
+        "email": "hospital30@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            3
+        ],
+        "doctor_ids": [
+            59,
+            89
+        ],
+        "year_established": 1988,
+        "number_of_beds": 761,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "Medanta Hospital 30 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-30-small.jpg",
+        "image": "hospitals/hospital-30.jpg",
+        "logo": "hospitals/logo-30.png",
+        "text": "Medanta Hospital 30 provides advanced healthcare services.",
+        "rating": 3.8,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 31,
+        "name": "Care Hospital 31",
+        "slug": "care-hospital-31",
+        "phone": "9896107374",
+        "email": "hospital31@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            42,
+            90
+        ],
+        "year_established": 2010,
+        "number_of_beds": 913,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            1
+        ],
+        "short_description": "Care Hospital 31 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-31-small.jpg",
+        "image": "hospitals/hospital-31.jpg",
+        "logo": "hospitals/logo-31.png",
+        "text": "Care Hospital 31 provides advanced healthcare services.",
+        "rating": 4.4,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 32,
+        "name": "Fortis Hospital 32",
+        "slug": "fortis-hospital-32",
+        "phone": "9893705633",
+        "email": "hospital32@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            2
+        ],
+        "doctor_ids": [
+            81,
+            5
+        ],
+        "year_established": 2006,
+        "number_of_beds": 962,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Fortis Hospital 32 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-32-small.jpg",
+        "image": "hospitals/hospital-32.jpg",
+        "logo": "hospitals/logo-32.png",
+        "text": "Fortis Hospital 32 provides advanced healthcare services.",
+        "rating": 4.5,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 33,
+        "name": "Healing Hospital 33",
+        "slug": "healing-hospital-33",
+        "phone": "9885807109",
+        "email": "hospital33@example.com",
+        "address": "Lucknow, India",
+        "location_ids": [
+            5
+        ],
+        "doctor_ids": [
+            82,
+            90
+        ],
+        "year_established": 2015,
+        "number_of_beds": 210,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Healing Hospital 33 is a multi-speciality hospital in Lucknow.",
+        "small_image": "hospitals/hospital-33-small.jpg",
+        "image": "hospitals/hospital-33.jpg",
+        "logo": "hospitals/logo-33.png",
+        "text": "Healing Hospital 33 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 34,
+        "name": "Apollo Hospital 34",
+        "slug": "apollo-hospital-34",
+        "phone": "9818669665",
+        "email": "hospital34@example.com",
+        "address": "Bangalore, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            72,
+            33
+        ],
+        "year_established": 2000,
+        "number_of_beds": 57,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Apollo Hospital 34 is a multi-speciality hospital in Bangalore.",
+        "small_image": "hospitals/hospital-34-small.jpg",
+        "image": "hospitals/hospital-34.jpg",
+        "logo": "hospitals/logo-34.png",
+        "text": "Apollo Hospital 34 provides advanced healthcare services.",
+        "rating": 4.5,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 35,
+        "name": "Care Hospital 35",
+        "slug": "care-hospital-35",
+        "phone": "9869189436",
+        "email": "hospital35@example.com",
+        "address": "Chennai, India",
+        "location_ids": [
+            5
+        ],
+        "doctor_ids": [
+            60,
+            32
+        ],
+        "year_established": 2020,
+        "number_of_beds": 544,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Care Hospital 35 is a multi-speciality hospital in Chennai.",
+        "small_image": "hospitals/hospital-35-small.jpg",
+        "image": "hospitals/hospital-35.jpg",
+        "logo": "hospitals/logo-35.png",
+        "text": "Care Hospital 35 provides advanced healthcare services.",
+        "rating": 3.5,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 36,
+        "name": "Apollo Hospital 36",
+        "slug": "apollo-hospital-36",
+        "phone": "9899812774",
+        "email": "hospital36@example.com",
+        "address": "Bangalore, India",
+        "location_ids": [
+            7
+        ],
+        "doctor_ids": [
+            29,
+            63
+        ],
+        "year_established": 2020,
+        "number_of_beds": 825,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Apollo Hospital 36 is a multi-speciality hospital in Bangalore.",
+        "small_image": "hospitals/hospital-36-small.jpg",
+        "image": "hospitals/hospital-36.jpg",
+        "logo": "hospitals/logo-36.png",
+        "text": "Apollo Hospital 36 provides advanced healthcare services.",
+        "rating": 4.8,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 37,
+        "name": "Global Hospital 37",
+        "slug": "global-hospital-37",
+        "phone": "9848383264",
+        "email": "hospital37@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            6
+        ],
+        "doctor_ids": [
+            59,
+            41
+        ],
+        "year_established": 1982,
+        "number_of_beds": 410,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Global Hospital 37 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-37-small.jpg",
+        "image": "hospitals/hospital-37.jpg",
+        "logo": "hospitals/logo-37.png",
+        "text": "Global Hospital 37 provides advanced healthcare services.",
+        "rating": 4.2,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 38,
+        "name": "LifeCare Hospital 38",
+        "slug": "lifecare-hospital-38",
+        "phone": "9838919058",
+        "email": "hospital38@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            6
+        ],
+        "doctor_ids": [
+            1,
+            84
+        ],
+        "year_established": 1982,
+        "number_of_beds": 337,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "LifeCare Hospital 38 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-38-small.jpg",
+        "image": "hospitals/hospital-38.jpg",
+        "logo": "hospitals/logo-38.png",
+        "text": "LifeCare Hospital 38 provides advanced healthcare services.",
+        "rating": 5.0,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 39,
+        "name": "Global Hospital 39",
+        "slug": "global-hospital-39",
+        "phone": "9894510149",
+        "email": "hospital39@example.com",
+        "address": "Pune, India",
+        "location_ids": [
+            6
+        ],
+        "doctor_ids": [
+            8,
+            36
+        ],
+        "year_established": 1988,
+        "number_of_beds": 514,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            8
+        ],
+        "short_description": "Global Hospital 39 is a multi-speciality hospital in Pune.",
+        "small_image": "hospitals/hospital-39-small.jpg",
+        "image": "hospitals/hospital-39.jpg",
+        "logo": "hospitals/logo-39.png",
+        "text": "Global Hospital 39 provides advanced healthcare services.",
+        "rating": 3.8,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 40,
+        "name": "Apollo Hospital 40",
+        "slug": "apollo-hospital-40",
+        "phone": "9814317107",
+        "email": "hospital40@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            28,
+            76
+        ],
+        "year_established": 1984,
+        "number_of_beds": 573,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            8
+        ],
+        "short_description": "Apollo Hospital 40 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-40-small.jpg",
+        "image": "hospitals/hospital-40.jpg",
+        "logo": "hospitals/logo-40.png",
+        "text": "Apollo Hospital 40 provides advanced healthcare services.",
+        "rating": 4.9,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 41,
+        "name": "Fortis Hospital 41",
+        "slug": "fortis-hospital-41",
+        "phone": "9860785839",
+        "email": "hospital41@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            6
+        ],
+        "doctor_ids": [
+            39,
+            15
+        ],
+        "year_established": 1994,
+        "number_of_beds": 135,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            1
+        ],
+        "short_description": "Fortis Hospital 41 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-41-small.jpg",
+        "image": "hospitals/hospital-41.jpg",
+        "logo": "hospitals/logo-41.png",
+        "text": "Fortis Hospital 41 provides advanced healthcare services.",
+        "rating": 4.6,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 42,
+        "name": "Sunrise Hospital 42",
+        "slug": "sunrise-hospital-42",
+        "phone": "9831835428",
+        "email": "hospital42@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            5
+        ],
+        "doctor_ids": [
+            59,
+            92
+        ],
+        "year_established": 2005,
+        "number_of_beds": 382,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Sunrise Hospital 42 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-42-small.jpg",
+        "image": "hospitals/hospital-42.jpg",
+        "logo": "hospitals/logo-42.png",
+        "text": "Sunrise Hospital 42 provides advanced healthcare services.",
+        "rating": 3.9,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 43,
+        "name": "Medanta Hospital 43",
+        "slug": "medanta-hospital-43",
+        "phone": "9824183555",
+        "email": "hospital43@example.com",
+        "address": "Pune, India",
+        "location_ids": [
+            7
+        ],
+        "doctor_ids": [
+            35,
+            38
+        ],
+        "year_established": 1999,
+        "number_of_beds": 668,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Medanta Hospital 43 is a multi-speciality hospital in Pune.",
+        "small_image": "hospitals/hospital-43-small.jpg",
+        "image": "hospitals/hospital-43.jpg",
+        "logo": "hospitals/logo-43.png",
+        "text": "Medanta Hospital 43 provides advanced healthcare services.",
+        "rating": 3.8,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 44,
+        "name": "City Hospital 44",
+        "slug": "city-hospital-44",
+        "phone": "9814072997",
+        "email": "hospital44@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            7
+        ],
+        "doctor_ids": [
+            95,
+            72
+        ],
+        "year_established": 1995,
+        "number_of_beds": 146,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            4
+        ],
+        "short_description": "City Hospital 44 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-44-small.jpg",
+        "image": "hospitals/hospital-44.jpg",
+        "logo": "hospitals/logo-44.png",
+        "text": "City Hospital 44 provides advanced healthcare services.",
+        "rating": 4.5,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 45,
+        "name": "City Hospital 45",
+        "slug": "city-hospital-45",
+        "phone": "9878273076",
+        "email": "hospital45@example.com",
+        "address": "Lucknow, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            72,
+            15
+        ],
+        "year_established": 2015,
+        "number_of_beds": 925,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "City Hospital 45 is a multi-speciality hospital in Lucknow.",
+        "small_image": "hospitals/hospital-45-small.jpg",
+        "image": "hospitals/hospital-45.jpg",
+        "logo": "hospitals/logo-45.png",
+        "text": "City Hospital 45 provides advanced healthcare services.",
+        "rating": 4.2,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 46,
+        "name": "Medanta Hospital 46",
+        "slug": "medanta-hospital-46",
+        "phone": "9895094406",
+        "email": "hospital46@example.com",
+        "address": "Bangalore, India",
+        "location_ids": [
+            4
+        ],
+        "doctor_ids": [
+            88,
+            22
+        ],
+        "year_established": 2001,
+        "number_of_beds": 754,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            1
+        ],
+        "short_description": "Medanta Hospital 46 is a multi-speciality hospital in Bangalore.",
+        "small_image": "hospitals/hospital-46-small.jpg",
+        "image": "hospitals/hospital-46.jpg",
+        "logo": "hospitals/logo-46.png",
+        "text": "Medanta Hospital 46 provides advanced healthcare services.",
+        "rating": 3.9,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 47,
+        "name": "Medanta Hospital 47",
+        "slug": "medanta-hospital-47",
+        "phone": "9850940152",
+        "email": "hospital47@example.com",
+        "address": "Jaipur, India",
+        "location_ids": [
+            2
+        ],
+        "doctor_ids": [
+            91,
+            7
+        ],
+        "year_established": 2000,
+        "number_of_beds": 734,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Medanta Hospital 47 is a multi-speciality hospital in Jaipur.",
+        "small_image": "hospitals/hospital-47-small.jpg",
+        "image": "hospitals/hospital-47.jpg",
+        "logo": "hospitals/logo-47.png",
+        "text": "Medanta Hospital 47 provides advanced healthcare services.",
+        "rating": 4.1,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 48,
+        "name": "Medanta Hospital 48",
+        "slug": "medanta-hospital-48",
+        "phone": "9848512716",
+        "email": "hospital48@example.com",
+        "address": "Hyderabad, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            10,
+            22
+        ],
+        "year_established": 1988,
+        "number_of_beds": 151,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Medanta Hospital 48 is a multi-speciality hospital in Hyderabad.",
+        "small_image": "hospitals/hospital-48-small.jpg",
+        "image": "hospitals/hospital-48.jpg",
+        "logo": "hospitals/logo-48.png",
+        "text": "Medanta Hospital 48 provides advanced healthcare services.",
+        "rating": 4.3,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 49,
+        "name": "LifeCare Hospital 49",
+        "slug": "lifecare-hospital-49",
+        "phone": "9831574308",
+        "email": "hospital49@example.com",
+        "address": "Lucknow, India",
+        "location_ids": [
+            6
+        ],
+        "doctor_ids": [
+            31,
+            33
+        ],
+        "year_established": 1987,
+        "number_of_beds": 657,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "LifeCare Hospital 49 is a multi-speciality hospital in Lucknow.",
+        "small_image": "hospitals/hospital-49-small.jpg",
+        "image": "hospitals/hospital-49.jpg",
+        "logo": "hospitals/logo-49.png",
+        "text": "LifeCare Hospital 49 provides advanced healthcare services.",
+        "rating": 3.6,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 50,
+        "name": "Sunrise Hospital 50",
+        "slug": "sunrise-hospital-50",
+        "phone": "9874607572",
+        "email": "hospital50@example.com",
+        "address": "Kolkata, India",
+        "location_ids": [
+            5
+        ],
+        "doctor_ids": [
+            87,
+            49
+        ],
+        "year_established": 1980,
+        "number_of_beds": 897,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            4
+        ],
+        "short_description": "Sunrise Hospital 50 is a multi-speciality hospital in Kolkata.",
+        "small_image": "hospitals/hospital-50-small.jpg",
+        "image": "hospitals/hospital-50.jpg",
+        "logo": "hospitals/logo-50.png",
+        "text": "Sunrise Hospital 50 provides advanced healthcare services.",
+        "rating": 4.6,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 51,
+        "name": "Care Hospital 51",
+        "slug": "care-hospital-51",
+        "phone": "9838158129",
+        "email": "hospital51@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            5
+        ],
+        "doctor_ids": [
+            74,
+            88
+        ],
+        "year_established": 2011,
+        "number_of_beds": 290,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Care Hospital 51 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-51-small.jpg",
+        "image": "hospitals/hospital-51.jpg",
+        "logo": "hospitals/logo-51.png",
+        "text": "Care Hospital 51 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 52,
+        "name": "Sunrise Hospital 52",
+        "slug": "sunrise-hospital-52",
+        "phone": "9843103703",
+        "email": "hospital52@example.com",
+        "address": "Chennai, India",
+        "location_ids": [
+            4
+        ],
+        "doctor_ids": [
+            8,
+            7
+        ],
+        "year_established": 2004,
+        "number_of_beds": 514,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Sunrise Hospital 52 is a multi-speciality hospital in Chennai.",
+        "small_image": "hospitals/hospital-52-small.jpg",
+        "image": "hospitals/hospital-52.jpg",
+        "logo": "hospitals/logo-52.png",
+        "text": "Sunrise Hospital 52 provides advanced healthcare services.",
+        "rating": 3.9,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 53,
+        "name": "Global Hospital 53",
+        "slug": "global-hospital-53",
+        "phone": "9848857209",
+        "email": "hospital53@example.com",
+        "address": "Bangalore, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            60,
+            19
+        ],
+        "year_established": 1989,
+        "number_of_beds": 77,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Global Hospital 53 is a multi-speciality hospital in Bangalore.",
+        "small_image": "hospitals/hospital-53-small.jpg",
+        "image": "hospitals/hospital-53.jpg",
+        "logo": "hospitals/logo-53.png",
+        "text": "Global Hospital 53 provides advanced healthcare services.",
+        "rating": 4.6,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 54,
+        "name": "Healing Hospital 54",
+        "slug": "healing-hospital-54",
+        "phone": "9882304936",
+        "email": "hospital54@example.com",
+        "address": "Pune, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            62,
+            78
+        ],
+        "year_established": 2002,
+        "number_of_beds": 207,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Healing Hospital 54 is a multi-speciality hospital in Pune.",
+        "small_image": "hospitals/hospital-54-small.jpg",
+        "image": "hospitals/hospital-54.jpg",
+        "logo": "hospitals/logo-54.png",
+        "text": "Healing Hospital 54 provides advanced healthcare services.",
+        "rating": 4.0,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 55,
+        "name": "LifeCare Hospital 55",
+        "slug": "lifecare-hospital-55",
+        "phone": "9872494711",
+        "email": "hospital55@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            36,
+            99
+        ],
+        "year_established": 2020,
+        "number_of_beds": 496,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            8
+        ],
+        "short_description": "LifeCare Hospital 55 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-55-small.jpg",
+        "image": "hospitals/hospital-55.jpg",
+        "logo": "hospitals/logo-55.png",
+        "text": "LifeCare Hospital 55 provides advanced healthcare services.",
+        "rating": 4.7,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 56,
+        "name": "Global Hospital 56",
+        "slug": "global-hospital-56",
+        "phone": "9827541600",
+        "email": "hospital56@example.com",
+        "address": "Bangalore, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            91,
+            44
+        ],
+        "year_established": 1985,
+        "number_of_beds": 73,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Global Hospital 56 is a multi-speciality hospital in Bangalore.",
+        "small_image": "hospitals/hospital-56-small.jpg",
+        "image": "hospitals/hospital-56.jpg",
+        "logo": "hospitals/logo-56.png",
+        "text": "Global Hospital 56 provides advanced healthcare services.",
+        "rating": 4.0,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 57,
+        "name": "Global Hospital 57",
+        "slug": "global-hospital-57",
+        "phone": "9851610879",
+        "email": "hospital57@example.com",
+        "address": "Kolkata, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            89,
+            54
+        ],
+        "year_established": 1991,
+        "number_of_beds": 563,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            4
+        ],
+        "short_description": "Global Hospital 57 is a multi-speciality hospital in Kolkata.",
+        "small_image": "hospitals/hospital-57-small.jpg",
+        "image": "hospitals/hospital-57.jpg",
+        "logo": "hospitals/logo-57.png",
+        "text": "Global Hospital 57 provides advanced healthcare services.",
+        "rating": 4.0,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 58,
+        "name": "Fortis Hospital 58",
+        "slug": "fortis-hospital-58",
+        "phone": "9838606221",
+        "email": "hospital58@example.com",
+        "address": "Kolkata, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            77,
+            95
+        ],
+        "year_established": 2018,
+        "number_of_beds": 136,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Fortis Hospital 58 is a multi-speciality hospital in Kolkata.",
+        "small_image": "hospitals/hospital-58-small.jpg",
+        "image": "hospitals/hospital-58.jpg",
+        "logo": "hospitals/logo-58.png",
+        "text": "Fortis Hospital 58 provides advanced healthcare services.",
+        "rating": 5.0,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 59,
+        "name": "City Hospital 59",
+        "slug": "city-hospital-59",
+        "phone": "9830275977",
+        "email": "hospital59@example.com",
+        "address": "Hyderabad, India",
+        "location_ids": [
+            5
+        ],
+        "doctor_ids": [
+            34,
+            21
+        ],
+        "year_established": 1989,
+        "number_of_beds": 841,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            8
+        ],
+        "short_description": "City Hospital 59 is a multi-speciality hospital in Hyderabad.",
+        "small_image": "hospitals/hospital-59-small.jpg",
+        "image": "hospitals/hospital-59.jpg",
+        "logo": "hospitals/logo-59.png",
+        "text": "City Hospital 59 provides advanced healthcare services.",
+        "rating": 4.4,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 60,
+        "name": "Sunrise Hospital 60",
+        "slug": "sunrise-hospital-60",
+        "phone": "9893199363",
+        "email": "hospital60@example.com",
+        "address": "Pune, India",
+        "location_ids": [
+            4
+        ],
+        "doctor_ids": [
+            91,
+            21
+        ],
+        "year_established": 2011,
+        "number_of_beds": 748,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            1
+        ],
+        "short_description": "Sunrise Hospital 60 is a multi-speciality hospital in Pune.",
+        "small_image": "hospitals/hospital-60-small.jpg",
+        "image": "hospitals/hospital-60.jpg",
+        "logo": "hospitals/logo-60.png",
+        "text": "Sunrise Hospital 60 provides advanced healthcare services.",
+        "rating": 4.0,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 61,
+        "name": "Care Hospital 61",
+        "slug": "care-hospital-61",
+        "phone": "9884190651",
+        "email": "hospital61@example.com",
+        "address": "Hyderabad, India",
+        "location_ids": [
+            9
+        ],
+        "doctor_ids": [
+            82,
+            43
+        ],
+        "year_established": 1991,
+        "number_of_beds": 522,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Care Hospital 61 is a multi-speciality hospital in Hyderabad.",
+        "small_image": "hospitals/hospital-61-small.jpg",
+        "image": "hospitals/hospital-61.jpg",
+        "logo": "hospitals/logo-61.png",
+        "text": "Care Hospital 61 provides advanced healthcare services.",
+        "rating": 4.1,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 62,
+        "name": "Care Hospital 62",
+        "slug": "care-hospital-62",
+        "phone": "9862996552",
+        "email": "hospital62@example.com",
+        "address": "Hyderabad, India",
+        "location_ids": [
+            4
+        ],
+        "doctor_ids": [
+            50,
+            8
+        ],
+        "year_established": 1997,
+        "number_of_beds": 540,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            8
+        ],
+        "short_description": "Care Hospital 62 is a multi-speciality hospital in Hyderabad.",
+        "small_image": "hospitals/hospital-62-small.jpg",
+        "image": "hospitals/hospital-62.jpg",
+        "logo": "hospitals/logo-62.png",
+        "text": "Care Hospital 62 provides advanced healthcare services.",
+        "rating": 4.7,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 63,
+        "name": "Global Hospital 63",
+        "slug": "global-hospital-63",
+        "phone": "9876592129",
+        "email": "hospital63@example.com",
+        "address": "Hyderabad, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            80,
+            65
+        ],
+        "year_established": 1985,
+        "number_of_beds": 575,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            1
+        ],
+        "short_description": "Global Hospital 63 is a multi-speciality hospital in Hyderabad.",
+        "small_image": "hospitals/hospital-63-small.jpg",
+        "image": "hospitals/hospital-63.jpg",
+        "logo": "hospitals/logo-63.png",
+        "text": "Global Hospital 63 provides advanced healthcare services.",
+        "rating": 3.5,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 64,
+        "name": "Max Hospital 64",
+        "slug": "max-hospital-64",
+        "phone": "9883743494",
+        "email": "hospital64@example.com",
+        "address": "Jaipur, India",
+        "location_ids": [
+            5
+        ],
+        "doctor_ids": [
+            10,
+            72
+        ],
+        "year_established": 1984,
+        "number_of_beds": 957,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Max Hospital 64 is a multi-speciality hospital in Jaipur.",
+        "small_image": "hospitals/hospital-64-small.jpg",
+        "image": "hospitals/hospital-64.jpg",
+        "logo": "hospitals/logo-64.png",
+        "text": "Max Hospital 64 provides advanced healthcare services.",
+        "rating": 4.4,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 65,
+        "name": "City Hospital 65",
+        "slug": "city-hospital-65",
+        "phone": "9814247577",
+        "email": "hospital65@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            5
+        ],
+        "doctor_ids": [
+            70,
+            56
+        ],
+        "year_established": 1992,
+        "number_of_beds": 90,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            8
+        ],
+        "short_description": "City Hospital 65 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-65-small.jpg",
+        "image": "hospitals/hospital-65.jpg",
+        "logo": "hospitals/logo-65.png",
+        "text": "City Hospital 65 provides advanced healthcare services.",
+        "rating": 4.2,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 66,
+        "name": "City Hospital 66",
+        "slug": "city-hospital-66",
+        "phone": "9840377363",
+        "email": "hospital66@example.com",
+        "address": "Pune, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            1,
+            4
+        ],
+        "year_established": 2012,
+        "number_of_beds": 74,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            4
+        ],
+        "short_description": "City Hospital 66 is a multi-speciality hospital in Pune.",
+        "small_image": "hospitals/hospital-66-small.jpg",
+        "image": "hospitals/hospital-66.jpg",
+        "logo": "hospitals/logo-66.png",
+        "text": "City Hospital 66 provides advanced healthcare services.",
+        "rating": 4.3,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 67,
+        "name": "LifeCare Hospital 67",
+        "slug": "lifecare-hospital-67",
+        "phone": "9874787475",
+        "email": "hospital67@example.com",
+        "address": "Kolkata, India",
+        "location_ids": [
+            9
+        ],
+        "doctor_ids": [
+            94,
+            57
+        ],
+        "year_established": 2007,
+        "number_of_beds": 467,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "LifeCare Hospital 67 is a multi-speciality hospital in Kolkata.",
+        "small_image": "hospitals/hospital-67-small.jpg",
+        "image": "hospitals/hospital-67.jpg",
+        "logo": "hospitals/logo-67.png",
+        "text": "LifeCare Hospital 67 provides advanced healthcare services.",
+        "rating": 3.9,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 68,
+        "name": "Max Hospital 68",
+        "slug": "max-hospital-68",
+        "phone": "9873495552",
+        "email": "hospital68@example.com",
+        "address": "Chennai, India",
+        "location_ids": [
+            9
+        ],
+        "doctor_ids": [
+            53,
+            94
+        ],
+        "year_established": 2000,
+        "number_of_beds": 404,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Max Hospital 68 is a multi-speciality hospital in Chennai.",
+        "small_image": "hospitals/hospital-68-small.jpg",
+        "image": "hospitals/hospital-68.jpg",
+        "logo": "hospitals/logo-68.png",
+        "text": "Max Hospital 68 provides advanced healthcare services.",
+        "rating": 4.2,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 69,
+        "name": "Sunrise Hospital 69",
+        "slug": "sunrise-hospital-69",
+        "phone": "9862880522",
+        "email": "hospital69@example.com",
+        "address": "Chennai, India",
+        "location_ids": [
+            4
+        ],
+        "doctor_ids": [
+            93,
+            92
+        ],
+        "year_established": 1998,
+        "number_of_beds": 849,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Sunrise Hospital 69 is a multi-speciality hospital in Chennai.",
+        "small_image": "hospitals/hospital-69-small.jpg",
+        "image": "hospitals/hospital-69.jpg",
+        "logo": "hospitals/logo-69.png",
+        "text": "Sunrise Hospital 69 provides advanced healthcare services.",
+        "rating": 4.8,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 70,
+        "name": "Apollo Hospital 70",
+        "slug": "apollo-hospital-70",
+        "phone": "9817805882",
+        "email": "hospital70@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            3
+        ],
+        "doctor_ids": [
+            62,
+            63
+        ],
+        "year_established": 2000,
+        "number_of_beds": 779,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            1
+        ],
+        "short_description": "Apollo Hospital 70 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-70-small.jpg",
+        "image": "hospitals/hospital-70.jpg",
+        "logo": "hospitals/logo-70.png",
+        "text": "Apollo Hospital 70 provides advanced healthcare services.",
+        "rating": 3.5,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 71,
+        "name": "Care Hospital 71",
+        "slug": "care-hospital-71",
+        "phone": "9878258364",
+        "email": "hospital71@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            4
+        ],
+        "doctor_ids": [
+            91,
+            44
+        ],
+        "year_established": 2003,
+        "number_of_beds": 906,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Care Hospital 71 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-71-small.jpg",
+        "image": "hospitals/hospital-71.jpg",
+        "logo": "hospitals/logo-71.png",
+        "text": "Care Hospital 71 provides advanced healthcare services.",
+        "rating": 4.5,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 72,
+        "name": "Apollo Hospital 72",
+        "slug": "apollo-hospital-72",
+        "phone": "9855598466",
+        "email": "hospital72@example.com",
+        "address": "Hyderabad, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            62,
+            82
+        ],
+        "year_established": 1999,
+        "number_of_beds": 68,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "Apollo Hospital 72 is a multi-speciality hospital in Hyderabad.",
+        "small_image": "hospitals/hospital-72-small.jpg",
+        "image": "hospitals/hospital-72.jpg",
+        "logo": "hospitals/logo-72.png",
+        "text": "Apollo Hospital 72 provides advanced healthcare services.",
+        "rating": 3.5,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 73,
+        "name": "Apollo Hospital 73",
+        "slug": "apollo-hospital-73",
+        "phone": "9817524649",
+        "email": "hospital73@example.com",
+        "address": "Hyderabad, India",
+        "location_ids": [
+            6
+        ],
+        "doctor_ids": [
+            36,
+            93
+        ],
+        "year_established": 2011,
+        "number_of_beds": 723,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "Apollo Hospital 73 is a multi-speciality hospital in Hyderabad.",
+        "small_image": "hospitals/hospital-73-small.jpg",
+        "image": "hospitals/hospital-73.jpg",
+        "logo": "hospitals/logo-73.png",
+        "text": "Apollo Hospital 73 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 74,
+        "name": "City Hospital 74",
+        "slug": "city-hospital-74",
+        "phone": "9868785606",
+        "email": "hospital74@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            6
+        ],
+        "doctor_ids": [
+            34,
+            100
+        ],
+        "year_established": 2021,
+        "number_of_beds": 536,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            8
+        ],
+        "short_description": "City Hospital 74 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-74-small.jpg",
+        "image": "hospitals/hospital-74.jpg",
+        "logo": "hospitals/logo-74.png",
+        "text": "City Hospital 74 provides advanced healthcare services.",
+        "rating": 4.5,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 75,
+        "name": "Care Hospital 75",
+        "slug": "care-hospital-75",
+        "phone": "9886602881",
+        "email": "hospital75@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            64,
+            79
+        ],
+        "year_established": 2007,
+        "number_of_beds": 729,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Care Hospital 75 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-75-small.jpg",
+        "image": "hospitals/hospital-75.jpg",
+        "logo": "hospitals/logo-75.png",
+        "text": "Care Hospital 75 provides advanced healthcare services.",
+        "rating": 4.7,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 76,
+        "name": "LifeCare Hospital 76",
+        "slug": "lifecare-hospital-76",
+        "phone": "9871669568",
+        "email": "hospital76@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            21,
+            50
+        ],
+        "year_established": 2018,
+        "number_of_beds": 779,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "LifeCare Hospital 76 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-76-small.jpg",
+        "image": "hospitals/hospital-76.jpg",
+        "logo": "hospitals/logo-76.png",
+        "text": "LifeCare Hospital 76 provides advanced healthcare services.",
+        "rating": 4.4,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 77,
+        "name": "Healing Hospital 77",
+        "slug": "healing-hospital-77",
+        "phone": "9824157407",
+        "email": "hospital77@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            13,
+            70
+        ],
+        "year_established": 1990,
+        "number_of_beds": 62,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            8
+        ],
+        "short_description": "Healing Hospital 77 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-77-small.jpg",
+        "image": "hospitals/hospital-77.jpg",
+        "logo": "hospitals/logo-77.png",
+        "text": "Healing Hospital 77 provides advanced healthcare services.",
+        "rating": 3.6,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 78,
+        "name": "Sunrise Hospital 78",
+        "slug": "sunrise-hospital-78",
+        "phone": "9825991876",
+        "email": "hospital78@example.com",
+        "address": "Kolkata, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            19,
+            93
+        ],
+        "year_established": 2007,
+        "number_of_beds": 142,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Sunrise Hospital 78 is a multi-speciality hospital in Kolkata.",
+        "small_image": "hospitals/hospital-78-small.jpg",
+        "image": "hospitals/hospital-78.jpg",
+        "logo": "hospitals/logo-78.png",
+        "text": "Sunrise Hospital 78 provides advanced healthcare services.",
+        "rating": 3.6,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 79,
+        "name": "Apollo Hospital 79",
+        "slug": "apollo-hospital-79",
+        "phone": "9871702995",
+        "email": "hospital79@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            2
+        ],
+        "doctor_ids": [
+            11,
+            69
+        ],
+        "year_established": 2015,
+        "number_of_beds": 965,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Apollo Hospital 79 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-79-small.jpg",
+        "image": "hospitals/hospital-79.jpg",
+        "logo": "hospitals/logo-79.png",
+        "text": "Apollo Hospital 79 provides advanced healthcare services.",
+        "rating": 4.5,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 80,
+        "name": "Healing Hospital 80",
+        "slug": "healing-hospital-80",
+        "phone": "9842754277",
+        "email": "hospital80@example.com",
+        "address": "Bangalore, India",
+        "location_ids": [
+            9
+        ],
+        "doctor_ids": [
+            40,
+            30
+        ],
+        "year_established": 2003,
+        "number_of_beds": 431,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Healing Hospital 80 is a multi-speciality hospital in Bangalore.",
+        "small_image": "hospitals/hospital-80-small.jpg",
+        "image": "hospitals/hospital-80.jpg",
+        "logo": "hospitals/logo-80.png",
+        "text": "Healing Hospital 80 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 81,
+        "name": "Healing Hospital 81",
+        "slug": "healing-hospital-81",
+        "phone": "9861004437",
+        "email": "hospital81@example.com",
+        "address": "Pune, India",
+        "location_ids": [
+            8
+        ],
+        "doctor_ids": [
+            61,
+            65
+        ],
+        "year_established": 2013,
+        "number_of_beds": 125,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "Healing Hospital 81 is a multi-speciality hospital in Pune.",
+        "small_image": "hospitals/hospital-81-small.jpg",
+        "image": "hospitals/hospital-81.jpg",
+        "logo": "hospitals/logo-81.png",
+        "text": "Healing Hospital 81 provides advanced healthcare services.",
+        "rating": 4.4,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 82,
+        "name": "Healing Hospital 82",
+        "slug": "healing-hospital-82",
+        "phone": "9840980975",
+        "email": "hospital82@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            3
+        ],
+        "doctor_ids": [
+            33,
+            2
+        ],
+        "year_established": 1990,
+        "number_of_beds": 778,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            3
+        ],
+        "short_description": "Healing Hospital 82 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-82-small.jpg",
+        "image": "hospitals/hospital-82.jpg",
+        "logo": "hospitals/logo-82.png",
+        "text": "Healing Hospital 82 provides advanced healthcare services.",
+        "rating": 3.9,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 83,
+        "name": "LifeCare Hospital 83",
+        "slug": "lifecare-hospital-83",
+        "phone": "9880888992",
+        "email": "hospital83@example.com",
+        "address": "Kolkata, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            78,
+            41
+        ],
+        "year_established": 2005,
+        "number_of_beds": 362,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            3
+        ],
+        "short_description": "LifeCare Hospital 83 is a multi-speciality hospital in Kolkata.",
+        "small_image": "hospitals/hospital-83-small.jpg",
+        "image": "hospitals/hospital-83.jpg",
+        "logo": "hospitals/logo-83.png",
+        "text": "LifeCare Hospital 83 provides advanced healthcare services.",
+        "rating": 4.2,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 84,
+        "name": "Max Hospital 84",
+        "slug": "max-hospital-84",
+        "phone": "9879257078",
+        "email": "hospital84@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            68,
+            60
+        ],
+        "year_established": 2010,
+        "number_of_beds": 868,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Max Hospital 84 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-84-small.jpg",
+        "image": "hospitals/hospital-84.jpg",
+        "logo": "hospitals/logo-84.png",
+        "text": "Max Hospital 84 provides advanced healthcare services.",
+        "rating": 4.3,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 85,
+        "name": "Max Hospital 85",
+        "slug": "max-hospital-85",
+        "phone": "9896139442",
+        "email": "hospital85@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            7
+        ],
+        "doctor_ids": [
+            81,
+            50
+        ],
+        "year_established": 2006,
+        "number_of_beds": 998,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Max Hospital 85 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-85-small.jpg",
+        "image": "hospitals/hospital-85.jpg",
+        "logo": "hospitals/logo-85.png",
+        "text": "Max Hospital 85 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 86,
+        "name": "City Hospital 86",
+        "slug": "city-hospital-86",
+        "phone": "9877971938",
+        "email": "hospital86@example.com",
+        "address": "Kolkata, India",
+        "location_ids": [
+            9
+        ],
+        "doctor_ids": [
+            51,
+            21
+        ],
+        "year_established": 2012,
+        "number_of_beds": 578,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "City Hospital 86 is a multi-speciality hospital in Kolkata.",
+        "small_image": "hospitals/hospital-86-small.jpg",
+        "image": "hospitals/hospital-86.jpg",
+        "logo": "hospitals/logo-86.png",
+        "text": "City Hospital 86 provides advanced healthcare services.",
+        "rating": 4.4,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 87,
+        "name": "LifeCare Hospital 87",
+        "slug": "lifecare-hospital-87",
+        "phone": "9893670046",
+        "email": "hospital87@example.com",
+        "address": "Kolkata, India",
+        "location_ids": [
+            2
+        ],
+        "doctor_ids": [
+            24,
+            7
+        ],
+        "year_established": 2009,
+        "number_of_beds": 407,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "LifeCare Hospital 87 is a multi-speciality hospital in Kolkata.",
+        "small_image": "hospitals/hospital-87-small.jpg",
+        "image": "hospitals/hospital-87.jpg",
+        "logo": "hospitals/logo-87.png",
+        "text": "LifeCare Hospital 87 provides advanced healthcare services.",
+        "rating": 4.8,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 88,
+        "name": "Apollo Hospital 88",
+        "slug": "apollo-hospital-88",
+        "phone": "9812245055",
+        "email": "hospital88@example.com",
+        "address": "Hyderabad, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            41,
+            84
+        ],
+        "year_established": 2017,
+        "number_of_beds": 776,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            1
+        ],
+        "short_description": "Apollo Hospital 88 is a multi-speciality hospital in Hyderabad.",
+        "small_image": "hospitals/hospital-88-small.jpg",
+        "image": "hospitals/hospital-88.jpg",
+        "logo": "hospitals/logo-88.png",
+        "text": "Apollo Hospital 88 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 89,
+        "name": "Apollo Hospital 89",
+        "slug": "apollo-hospital-89",
+        "phone": "9886602517",
+        "email": "hospital89@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            9
+        ],
+        "doctor_ids": [
+            34,
+            56
+        ],
+        "year_established": 1994,
+        "number_of_beds": 846,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            5
+        ],
+        "short_description": "Apollo Hospital 89 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-89-small.jpg",
+        "image": "hospitals/hospital-89.jpg",
+        "logo": "hospitals/logo-89.png",
+        "text": "Apollo Hospital 89 provides advanced healthcare services.",
+        "rating": 4.3,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 90,
+        "name": "Healing Hospital 90",
+        "slug": "healing-hospital-90",
+        "phone": "9899789653",
+        "email": "hospital90@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            4
+        ],
+        "doctor_ids": [
+            92,
+            63
+        ],
+        "year_established": 2010,
+        "number_of_beds": 154,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            4
+        ],
+        "short_description": "Healing Hospital 90 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-90-small.jpg",
+        "image": "hospitals/hospital-90.jpg",
+        "logo": "hospitals/logo-90.png",
+        "text": "Healing Hospital 90 provides advanced healthcare services.",
+        "rating": 3.9,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 91,
+        "name": "Fortis Hospital 91",
+        "slug": "fortis-hospital-91",
+        "phone": "9839215995",
+        "email": "hospital91@example.com",
+        "address": "Noida, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            86,
+            17
+        ],
+        "year_established": 1981,
+        "number_of_beds": 685,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            3
+        ],
+        "short_description": "Fortis Hospital 91 is a multi-speciality hospital in Noida.",
+        "small_image": "hospitals/hospital-91-small.jpg",
+        "image": "hospitals/hospital-91.jpg",
+        "logo": "hospitals/logo-91.png",
+        "text": "Fortis Hospital 91 provides advanced healthcare services.",
+        "rating": 4.8,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 92,
+        "name": "Healing Hospital 92",
+        "slug": "healing-hospital-92",
+        "phone": "9892814538",
+        "email": "hospital92@example.com",
+        "address": "Jaipur, India",
+        "location_ids": [
+            9
+        ],
+        "doctor_ids": [
+            34,
+            97
+        ],
+        "year_established": 1989,
+        "number_of_beds": 864,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "Healing Hospital 92 is a multi-speciality hospital in Jaipur.",
+        "small_image": "hospitals/hospital-92-small.jpg",
+        "image": "hospitals/hospital-92.jpg",
+        "logo": "hospitals/logo-92.png",
+        "text": "Healing Hospital 92 provides advanced healthcare services.",
+        "rating": 4.4,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 93,
+        "name": "Sunrise Hospital 93",
+        "slug": "sunrise-hospital-93",
+        "phone": "9856469807",
+        "email": "hospital93@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            2
+        ],
+        "doctor_ids": [
+            43,
+            82
+        ],
+        "year_established": 2000,
+        "number_of_beds": 554,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Sunrise Hospital 93 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-93-small.jpg",
+        "image": "hospitals/hospital-93.jpg",
+        "logo": "hospitals/logo-93.png",
+        "text": "Sunrise Hospital 93 provides advanced healthcare services.",
+        "rating": 4.4,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 94,
+        "name": "Care Hospital 94",
+        "slug": "care-hospital-94",
+        "phone": "9872534697",
+        "email": "hospital94@example.com",
+        "address": "Jaipur, India",
+        "location_ids": [
+            10
+        ],
+        "doctor_ids": [
+            23,
+            40
+        ],
+        "year_established": 1990,
+        "number_of_beds": 300,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            3
+        ],
+        "short_description": "Care Hospital 94 is a multi-speciality hospital in Jaipur.",
+        "small_image": "hospitals/hospital-94-small.jpg",
+        "image": "hospitals/hospital-94.jpg",
+        "logo": "hospitals/logo-94.png",
+        "text": "Care Hospital 94 provides advanced healthcare services.",
+        "rating": 3.9,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 95,
+        "name": "Max Hospital 95",
+        "slug": "max-hospital-95",
+        "phone": "9820772171",
+        "email": "hospital95@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            7
+        ],
+        "doctor_ids": [
+            72,
+            10
+        ],
+        "year_established": 2019,
+        "number_of_beds": 149,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            2
+        ],
+        "short_description": "Max Hospital 95 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-95-small.jpg",
+        "image": "hospitals/hospital-95.jpg",
+        "logo": "hospitals/logo-95.png",
+        "text": "Max Hospital 95 provides advanced healthcare services.",
+        "rating": 3.9,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 96,
+        "name": "Sunrise Hospital 96",
+        "slug": "sunrise-hospital-96",
+        "phone": "9884989197",
+        "email": "hospital96@example.com",
+        "address": "Delhi, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            2,
+            97
+        ],
+        "year_established": 2010,
+        "number_of_beds": 531,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            6
+        ],
+        "short_description": "Sunrise Hospital 96 is a multi-speciality hospital in Delhi.",
+        "small_image": "hospitals/hospital-96-small.jpg",
+        "image": "hospitals/hospital-96.jpg",
+        "logo": "hospitals/logo-96.png",
+        "text": "Sunrise Hospital 96 provides advanced healthcare services.",
+        "rating": 3.8,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 97,
+        "name": "Max Hospital 97",
+        "slug": "max-hospital-97",
+        "phone": "9831489996",
+        "email": "hospital97@example.com",
+        "address": "Pune, India",
+        "location_ids": [
+            9
+        ],
+        "doctor_ids": [
+            16,
+            94
+        ],
+        "year_established": 2003,
+        "number_of_beds": 670,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            8
+        ],
+        "short_description": "Max Hospital 97 is a multi-speciality hospital in Pune.",
+        "small_image": "hospitals/hospital-97-small.jpg",
+        "image": "hospitals/hospital-97.jpg",
+        "logo": "hospitals/logo-97.png",
+        "text": "Max Hospital 97 provides advanced healthcare services.",
+        "rating": 4.2,
+        "featured": 1,
+        "status": 0
+    },
+    {
+        "id": 98,
+        "name": "Max Hospital 98",
+        "slug": "max-hospital-98",
+        "phone": "9889485813",
+        "email": "hospital98@example.com",
+        "address": "Lucknow, India",
+        "location_ids": [
+            6
+        ],
+        "doctor_ids": [
+            41,
+            40
+        ],
+        "year_established": 2010,
+        "number_of_beds": 167,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            4
+        ],
+        "short_description": "Max Hospital 98 is a multi-speciality hospital in Lucknow.",
+        "small_image": "hospitals/hospital-98-small.jpg",
+        "image": "hospitals/hospital-98.jpg",
+        "logo": "hospitals/logo-98.png",
+        "text": "Max Hospital 98 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 99,
+        "name": "LifeCare Hospital 99",
+        "slug": "lifecare-hospital-99",
+        "phone": "9838075870",
+        "email": "hospital99@example.com",
+        "address": "Mumbai, India",
+        "location_ids": [
+            1
+        ],
+        "doctor_ids": [
+            44,
+            46
+        ],
+        "year_established": 2013,
+        "number_of_beds": 140,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            8
+        ],
+        "short_description": "LifeCare Hospital 99 is a multi-speciality hospital in Mumbai.",
+        "small_image": "hospitals/hospital-99-small.jpg",
+        "image": "hospitals/hospital-99.jpg",
+        "logo": "hospitals/logo-99.png",
+        "text": "LifeCare Hospital 99 provides advanced healthcare services.",
+        "rating": 4.1,
+        "featured": 0,
+        "status": 0
+    },
+    {
+        "id": 100,
+        "name": "City Hospital 100",
+        "slug": "city-hospital-100",
+        "phone": "9891172131",
+        "email": "hospital100@example.com",
+        "address": "Hyderabad, India",
+        "location_ids": [
+            3
+        ],
+        "doctor_ids": [
+            79,
+            70
+        ],
+        "year_established": 2020,
+        "number_of_beds": 93,
+        "facilities_ids": [
+            1,
+            2,
+            3
+        ],
+        "specialty_ids": [
+            7
+        ],
+        "short_description": "City Hospital 100 is a multi-speciality hospital in Hyderabad.",
+        "small_image": "hospitals/hospital-100-small.jpg",
+        "image": "hospitals/hospital-100.jpg",
+        "logo": "hospitals/logo-100.png",
+        "text": "City Hospital 100 provides advanced healthcare services.",
+        "rating": 3.7,
+        "featured": 1,
+        "status": 0
+    }
+]

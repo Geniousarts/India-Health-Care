@@ -1,0 +1,292 @@
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use App\Models\Blog;
+use App\Models\Blogcategory;
+use App\Models\Blogtag;
+use App\Models\Doctor;
+use App\Models\Facility;
+use App\Models\Hospital;
+use App\Models\Location;
+use App\Models\Service;
+use App\Models\Specialty;
+use Illuminate\Http\Request;
+
+class FrontendController extends Controller
+{
+    public function index()
+    {
+        // Get featured hospitals first, then top rated if no featured
+        $featuredHospitals = Hospital::orderByDesc('featured')
+            ->orderByDesc('rating')
+            ->take(6)
+            ->get();
+
+        // Get featured doctors first, then top rated if no featured
+        $featuredDoctors = Doctor::with('hospital')
+            ->orderByDesc('featured')
+            ->orderByDesc('rating')
+            ->take(8)
+            ->get();
+
+        $specialties = Specialty::where('status', 0)
+            ->latest()
+            ->take(12)
+            ->get();
+
+        $locations = Location::where('status', 0)
+            ->latest()
+            ->take(8)
+            ->get();
+
+        $hospitalsCount = Hospital::where('status', 0)->count();
+        $doctorsCount = Doctor::where('status', 0)->count();
+        $specialtiesCount = Specialty::where('status', 0)->count();
+
+        $recentBlogs = Blog::where('status', 0)
+            ->latest()
+            ->take(3)
+            ->get();
+
+        return view('frontend.home', compact(
+            'featuredHospitals',
+            'featuredDoctors',
+            'specialties',
+            'locations',
+            'hospitalsCount',
+            'doctorsCount',
+            'specialtiesCount',
+            'recentBlogs'
+        ));
+    }
+
+    public function hospitals(Request $request)
+    {
+        $hospitals = Hospital::where('status', 0)
+            ->when($request->search, function ($query) use ($request) {
+                $query->where('name', 'like', '%'.$request->search.'%')
+                    ->orWhere('address', 'like', '%'.$request->search.'%')
+                    ->orWhere('short_description', 'like', '%'.$request->search.'%');
+            })
+            ->when($request->location, function ($query) use ($request) {
+                $query->where('location_ids', 'like', '%'.$request->location.'%');
+            })
+            ->when($request->featured, function ($query) {
+                $query->where('featured', 1);
+            })
+            ->when($request->sort, function ($query) use ($request) {
+                switch ($request->sort) {
+                    case 'rating':
+                        $query->orderByDesc('rating');
+                        break;
+                    case 'beds':
+                        $query->orderByDesc('number_of_beds');
+                        break;
+                    case 'name':
+                        $query->orderBy('name');
+                        break;
+                    default:
+                        $query->latest();
+                }
+            }, function ($query) {
+                $query->latest();
+            })
+            ->paginate(12);
+
+        $locations = Location::where('status', 0)->get();
+        $specialties = Specialty::where('status', 0)->get();
+
+        return view('frontend.hospitals.index', compact('hospitals', 'locations', 'specialties'));
+    }
+
+    public function hospitalShow($slug)
+    {
+        $hospital = Hospital::where('slug', $slug)
+            ->where('status', 0)
+            ->firstOrFail();
+
+        $doctors = Doctor::where('hospital_id', $hospital->id)
+            ->where('status', 0)
+            ->with('hospital')
+            ->get();
+
+        $specialties = Specialty::whereIn('id', explode(',', $hospital->specialty_ids ?? ''))->get();
+        $facilities = Facility::whereIn('id', explode(',', $hospital->facilities_ids ?? ''))->get();
+
+        return view('frontend.hospitals.show', compact('hospital', 'doctors', 'specialties', 'facilities'));
+    }
+
+    public function doctors(Request $request)
+    {
+        $doctors = Doctor::where('status', 0)
+            ->with('hospital')
+            ->when($request->search, function ($query) use ($request) {
+                $search = $request->search;
+                $query->where(function ($q) use ($search) {
+                    $q->where('first_name', 'like', '%'.$search.'%')
+                        ->orWhere('last_name', 'like', '%'.$search.'%')
+                        ->orWhere('middle_name', 'like', '%'.$search.'%')
+                        ->orWhereRaw("CONCAT(first_name, ' ', middle_name, ' ', last_name) LIKE ?", ['%'.$search.'%'])
+                        ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ['%'.$search.'%'])
+                        ->orWhere('email', 'like', '%'.$search.'%')
+                        ->orWhere('short_description', 'like', '%'.$search.'%');
+                });
+            })
+            ->when($request->specialty, function ($query) use ($request) {
+                $query->where('specialty_ids', 'like', '%'.$request->specialty.'%');
+            })
+            ->when($request->hospital, function ($query) use ($request) {
+                $query->where('hospital_id', $request->hospital);
+            })
+            ->when($request->gender, function ($query) use ($request) {
+                $query->where('gender', $request->gender);
+            })
+            ->when($request->featured, function ($query) {
+                $query->where('featured', 1);
+            })
+            ->when($request->min_price, function ($query) use ($request) {
+                $query->where('consultation_price', '>=', $request->min_price);
+            })
+            ->when($request->max_price, function ($query) use ($request) {
+                $query->where('consultation_price', '<=', $request->max_price);
+            })
+            ->when($request->sort, function ($query) use ($request) {
+                switch ($request->sort) {
+                    case 'rating':
+                        $query->orderByDesc('rating');
+                        break;
+                    case 'price_low':
+                        $query->orderBy('consultation_price');
+                        break;
+                    case 'price_high':
+                        $query->orderByDesc('consultation_price');
+                        break;
+                    case 'name':
+                        $query->orderBy('first_name');
+                        break;
+                    default:
+                        $query->latest();
+                }
+            }, function ($query) {
+                $query->latest();
+            })
+            ->paginate(12);
+
+        $hospitals = Hospital::where('status', 0)->get();
+        $specialties = Specialty::where('status', 0)->get();
+        $locations = Location::where('status', 0)->get();
+
+        return view('frontend.doctors.index', compact('doctors', 'hospitals', 'specialties', 'locations'));
+    }
+
+    public function doctorShow($slug)
+    {
+        $doctor = Doctor::where('slug', $slug)
+            ->where('status', 0)
+            ->with('hospital')
+            ->firstOrFail();
+
+        $specialtyNames = [];
+        if ($doctor->specialty_ids) {
+            $specialtyNames = Specialty::whereIn('id', $doctor->specialty_ids)->pluck('name')->toArray();
+        }
+
+        $serviceNames = [];
+        if ($doctor->service_ids) {
+            $serviceNames = Service::whereIn('id', $doctor->service_ids)->pluck('name')->toArray();
+        }
+
+        $relatedDoctors = Doctor::where('id', '!=', $doctor->id)
+            ->where('hospital_id', $doctor->hospital_id)
+            ->where('status', 0)
+            ->take(4)
+            ->get();
+
+        return view('frontend.doctors.show', compact('doctor', 'specialtyNames', 'serviceNames', 'relatedDoctors'));
+    }
+
+    public function services()
+    {
+        $services = Service::where('status', 0)->get();
+
+        return view('frontend.services.index', compact('services'));
+    }
+
+    public function locations()
+    {
+        $locations = Location::where('status', 0)->latest()->get();
+
+        return view('frontend.locations.index', compact('locations'));
+    }
+
+    public function blogs(Request $request)
+    {
+        $blogs = Blog::where('status', 0)
+            ->when($request->category, function ($query) use ($request) {
+                $query->where('blogcat_id', $request->category);
+            })
+            ->when($request->tag, function ($query) use ($request) {
+                $query->where('post_tags', 'like', '%'.$request->tag.'%');
+            })
+            ->when($request->search, function ($query) use ($request) {
+                $query->where('post_title', 'like', '%'.$request->search.'%')
+                    ->orWhere('short_descp', 'like', '%'.$request->search.'%');
+            })
+            ->latest()
+            ->paginate(9);
+
+        $categories = Blogcategory::where('status', 0)->get();
+        $tags = Blogtag::where('status', 0)->get();
+        $recentBlogs = Blog::where('status', 0)->latest()->take(5)->get();
+
+        return view('frontend.blogs.index', compact('blogs', 'categories', 'tags', 'recentBlogs'));
+    }
+
+    public function blogShow($slug)
+    {
+        $blog = Blog::where('post_slug', $slug)->where('status', 0)->firstOrFail();
+
+        $relatedBlogs = Blog::where('id', '!=', $blog->id)
+            ->where('blogcat_id', $blog->blogcat_id)
+            ->where('status', 0)
+            ->latest()
+            ->take(3)
+            ->get();
+
+        $categories = Blogcategory::where('status', 0)->get();
+        $recentBlogs = Blog::where('status', 0)->latest()->take(5)->get();
+
+        return view('frontend.blogs.show', compact('blog', 'relatedBlogs', 'categories', 'recentBlogs'));
+    }
+
+    public function search(Request $request)
+    {
+        $query = $request->get('q');
+
+        $doctors = Doctor::where('status', 0)
+            ->where(function ($q) use ($query) {
+                $q->where('first_name', 'like', '%'.$query.'%')
+                    ->orWhere('last_name', 'like', '%'.$query.'%');
+            })
+            ->with('hospital')
+            ->take(5)
+            ->get();
+
+        $hospitals = Hospital::where('status', 0)
+            ->where('name', 'like', '%'.$query.'%')
+            ->take(5)
+            ->get();
+
+        $specialties = Specialty::latest()
+            ->take(12)
+            ->get();
+
+        return response()->json([
+            'doctors' => $doctors,
+            'hospitals' => $hospitals,
+            'specialties' => $specialties,
+        ]);
+    }
+}

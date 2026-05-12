@@ -1,0 +1,3102 @@
+[
+    {
+        "id": 1,
+        "first_name": "Sneha",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "sneha-malhotra-1",
+        "email": "doctor1@example.com",
+        "phone": "9768681020",
+        "gender": "female",
+        "hospital_id": 1,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 840,
+        "address": "Noida, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Sneha Malhotra has over 13 years of experience.",
+        "rating": 4.5,
+        "featured": 1,
+        "profile_image": "doctors/doctor-1.jpg",
+        "status": 0
+    },
+    {
+        "id": 2,
+        "first_name": "Sneha",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "sneha-mehta-2",
+        "email": "doctor2@example.com",
+        "phone": "9760534527",
+        "gender": "female",
+        "hospital_id": 66,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1173,
+        "address": "Kolkata, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in Cardiology.",
+        "bio": "Dr. Sneha Mehta has over 21 years of experience.",
+        "rating": 4.2,
+        "featured": 0,
+        "profile_image": "doctors/doctor-2.jpg",
+        "status": 0
+    },
+    {
+        "id": 3,
+        "first_name": "Rahul",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "rahul-patel-3",
+        "email": "doctor3@example.com",
+        "phone": "9716087969",
+        "gender": "male",
+        "hospital_id": 85,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 570,
+        "address": "Bangalore, India",
+        "short_description": "Orthopedic Specialist",
+        "text": "Experienced doctor in Oncology.",
+        "bio": "Dr. Rahul Patel has over 6 years of experience.",
+        "rating": 4.6,
+        "featured": 0,
+        "profile_image": "doctors/doctor-3.jpg",
+        "status": 0
+    },
+    {
+        "id": 4,
+        "first_name": "Rohit",
+        "middle_name": "Kumar",
+        "last_name": "Verma",
+        "slug": "rohit-verma-4",
+        "email": "doctor4@example.com",
+        "phone": "9755222896",
+        "gender": "female",
+        "hospital_id": 93,
+        "specialty_ids": [
+            5
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1544,
+        "address": "Bangalore, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Rohit Verma has over 16 years of experience.",
+        "rating": 3.9,
+        "featured": 1,
+        "profile_image": "doctors/doctor-4.jpg",
+        "status": 0
+    },
+    {
+        "id": 5,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Joshi",
+        "slug": "priya-joshi-5",
+        "email": "doctor5@example.com",
+        "phone": "9796505714",
+        "gender": "female",
+        "hospital_id": 69,
+        "specialty_ids": [
+            2
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 857,
+        "address": "Bangalore, India",
+        "short_description": "Orthopedic Specialist",
+        "text": "Experienced doctor in Oncology.",
+        "bio": "Dr. Priya Joshi has over 12 years of experience.",
+        "rating": 4.7,
+        "featured": 1,
+        "profile_image": "doctors/doctor-5.jpg",
+        "status": 0
+    },
+    {
+        "id": 6,
+        "first_name": "Rohit",
+        "middle_name": "Kumar",
+        "last_name": "Joshi",
+        "slug": "rohit-joshi-6",
+        "email": "doctor6@example.com",
+        "phone": "9710859632",
+        "gender": "male",
+        "hospital_id": 16,
+        "specialty_ids": [
+            5
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1323,
+        "address": "Chennai, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Rohit Joshi has over 25 years of experience.",
+        "rating": 4.1,
+        "featured": 0,
+        "profile_image": "doctors/doctor-6.jpg",
+        "status": 0
+    },
+    {
+        "id": 7,
+        "first_name": "Sneha",
+        "middle_name": "Kumar",
+        "last_name": "Yadav",
+        "slug": "sneha-yadav-7",
+        "email": "doctor7@example.com",
+        "phone": "9744236814",
+        "gender": "male",
+        "hospital_id": 95,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1853,
+        "address": "Pune, India",
+        "short_description": "Orthopedic Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Sneha Yadav has over 23 years of experience.",
+        "rating": 4.8,
+        "featured": 1,
+        "profile_image": "doctors/doctor-7.jpg",
+        "status": 0
+    },
+    {
+        "id": 8,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "priya-malhotra-8",
+        "email": "doctor8@example.com",
+        "phone": "9721190617",
+        "gender": "male",
+        "hospital_id": 67,
+        "specialty_ids": [
+            5
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 829,
+        "address": "Jaipur, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Priya Malhotra has over 7 years of experience.",
+        "rating": 3.9,
+        "featured": 0,
+        "profile_image": "doctors/doctor-8.jpg",
+        "status": 0
+    },
+    {
+        "id": 9,
+        "first_name": "Anjali",
+        "middle_name": "Kumar",
+        "last_name": "Kapoor",
+        "slug": "anjali-kapoor-9",
+        "email": "doctor9@example.com",
+        "phone": "9758897830",
+        "gender": "female",
+        "hospital_id": 68,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1704,
+        "address": "Noida, India",
+        "short_description": "Dermatology Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Anjali Kapoor has over 16 years of experience.",
+        "rating": 4.8,
+        "featured": 0,
+        "profile_image": "doctors/doctor-9.jpg",
+        "status": 0
+    },
+    {
+        "id": 10,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Sharma",
+        "slug": "neha-sharma-10",
+        "email": "doctor10@example.com",
+        "phone": "9737136254",
+        "gender": "male",
+        "hospital_id": 90,
+        "specialty_ids": [
+            5
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1883,
+        "address": "Kolkata, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Cardiology.",
+        "bio": "Dr. Neha Sharma has over 18 years of experience.",
+        "rating": 4.2,
+        "featured": 1,
+        "profile_image": "doctors/doctor-10.jpg",
+        "status": 0
+    },
+    {
+        "id": 11,
+        "first_name": "Vikas",
+        "middle_name": "Kumar",
+        "last_name": "Singh",
+        "slug": "vikas-singh-11",
+        "email": "doctor11@example.com",
+        "phone": "9752332258",
+        "gender": "female",
+        "hospital_id": 37,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1497,
+        "address": "Hyderabad, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in Oncology.",
+        "bio": "Dr. Vikas Singh has over 14 years of experience.",
+        "rating": 5.0,
+        "featured": 0,
+        "profile_image": "doctors/doctor-11.jpg",
+        "status": 0
+    },
+    {
+        "id": 12,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Yadav",
+        "slug": "neha-yadav-12",
+        "email": "doctor12@example.com",
+        "phone": "9746554287",
+        "gender": "female",
+        "hospital_id": 45,
+        "specialty_ids": [
+            2
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1102,
+        "address": "Bangalore, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Urology.",
+        "bio": "Dr. Neha Yadav has over 10 years of experience.",
+        "rating": 4.4,
+        "featured": 0,
+        "profile_image": "doctors/doctor-12.jpg",
+        "status": 0
+    },
+    {
+        "id": 13,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Joshi",
+        "slug": "neha-joshi-13",
+        "email": "doctor13@example.com",
+        "phone": "9771517621",
+        "gender": "female",
+        "hospital_id": 13,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1491,
+        "address": "Noida, India",
+        "short_description": "Orthopedic Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Neha Joshi has over 11 years of experience.",
+        "rating": 4.1,
+        "featured": 0,
+        "profile_image": "doctors/doctor-13.jpg",
+        "status": 0
+    },
+    {
+        "id": 14,
+        "first_name": "Arjun",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "arjun-patel-14",
+        "email": "doctor14@example.com",
+        "phone": "9737219749",
+        "gender": "male",
+        "hospital_id": 86,
+        "specialty_ids": [
+            2
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 380,
+        "address": "Mumbai, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Arjun Patel has over 21 years of experience.",
+        "rating": 4.6,
+        "featured": 1,
+        "profile_image": "doctors/doctor-14.jpg",
+        "status": 0
+    },
+    {
+        "id": 15,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "priya-malhotra-15",
+        "email": "doctor15@example.com",
+        "phone": "9731194425",
+        "gender": "male",
+        "hospital_id": 55,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1329,
+        "address": "Lucknow, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Priya Malhotra has over 12 years of experience.",
+        "rating": 3.8,
+        "featured": 0,
+        "profile_image": "doctors/doctor-15.jpg",
+        "status": 0
+    },
+    {
+        "id": 16,
+        "first_name": "Vikas",
+        "middle_name": "Kumar",
+        "last_name": "Kapoor",
+        "slug": "vikas-kapoor-16",
+        "email": "doctor16@example.com",
+        "phone": "9716805334",
+        "gender": "male",
+        "hospital_id": 35,
+        "specialty_ids": [
+            5
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 859,
+        "address": "Delhi, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Vikas Kapoor has over 6 years of experience.",
+        "rating": 4.0,
+        "featured": 1,
+        "profile_image": "doctors/doctor-16.jpg",
+        "status": 0
+    },
+    {
+        "id": 17,
+        "first_name": "Rohit",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "rohit-malhotra-17",
+        "email": "doctor17@example.com",
+        "phone": "9726541778",
+        "gender": "male",
+        "hospital_id": 12,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1125,
+        "address": "Chennai, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Rohit Malhotra has over 18 years of experience.",
+        "rating": 4.3,
+        "featured": 1,
+        "profile_image": "doctors/doctor-17.jpg",
+        "status": 0
+    },
+    {
+        "id": 18,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Gupta",
+        "slug": "kiran-gupta-18",
+        "email": "doctor18@example.com",
+        "phone": "9718662354",
+        "gender": "female",
+        "hospital_id": 69,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 432,
+        "address": "Hyderabad, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Kiran Gupta has over 10 years of experience.",
+        "rating": 4.1,
+        "featured": 0,
+        "profile_image": "doctors/doctor-18.jpg",
+        "status": 0
+    },
+    {
+        "id": 19,
+        "first_name": "Sneha",
+        "middle_name": "Kumar",
+        "last_name": "Yadav",
+        "slug": "sneha-yadav-19",
+        "email": "doctor19@example.com",
+        "phone": "9773715385",
+        "gender": "female",
+        "hospital_id": 8,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1233,
+        "address": "Mumbai, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in Oncology.",
+        "bio": "Dr. Sneha Yadav has over 17 years of experience.",
+        "rating": 4.5,
+        "featured": 0,
+        "profile_image": "doctors/doctor-19.jpg",
+        "status": 0
+    },
+    {
+        "id": 20,
+        "first_name": "Vikas",
+        "middle_name": "Kumar",
+        "last_name": "Singh",
+        "slug": "vikas-singh-20",
+        "email": "doctor20@example.com",
+        "phone": "9727599156",
+        "gender": "male",
+        "hospital_id": 54,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1172,
+        "address": "Chennai, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Dermatology.",
+        "bio": "Dr. Vikas Singh has over 15 years of experience.",
+        "rating": 4.4,
+        "featured": 1,
+        "profile_image": "doctors/doctor-20.jpg",
+        "status": 0
+    },
+    {
+        "id": 21,
+        "first_name": "Rahul",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "rahul-patel-21",
+        "email": "doctor21@example.com",
+        "phone": "9742158189",
+        "gender": "male",
+        "hospital_id": 26,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 484,
+        "address": "Pune, India",
+        "short_description": "Orthopedic Specialist",
+        "text": "Experienced doctor in Cardiology.",
+        "bio": "Dr. Rahul Patel has over 17 years of experience.",
+        "rating": 4.5,
+        "featured": 1,
+        "profile_image": "doctors/doctor-21.jpg",
+        "status": 0
+    },
+    {
+        "id": 22,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "kiran-mehta-22",
+        "email": "doctor22@example.com",
+        "phone": "9796809582",
+        "gender": "male",
+        "hospital_id": 13,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 745,
+        "address": "Noida, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in Urology.",
+        "bio": "Dr. Kiran Mehta has over 19 years of experience.",
+        "rating": 4.8,
+        "featured": 1,
+        "profile_image": "doctors/doctor-22.jpg",
+        "status": 0
+    },
+    {
+        "id": 23,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "kiran-patel-23",
+        "email": "doctor23@example.com",
+        "phone": "9799327167",
+        "gender": "female",
+        "hospital_id": 25,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 899,
+        "address": "Mumbai, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Kiran Patel has over 18 years of experience.",
+        "rating": 3.6,
+        "featured": 0,
+        "profile_image": "doctors/doctor-23.jpg",
+        "status": 0
+    },
+    {
+        "id": 24,
+        "first_name": "Anjali",
+        "middle_name": "Kumar",
+        "last_name": "Kapoor",
+        "slug": "anjali-kapoor-24",
+        "email": "doctor24@example.com",
+        "phone": "9783080880",
+        "gender": "female",
+        "hospital_id": 60,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1940,
+        "address": "Noida, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in Urology.",
+        "bio": "Dr. Anjali Kapoor has over 9 years of experience.",
+        "rating": 4.6,
+        "featured": 1,
+        "profile_image": "doctors/doctor-24.jpg",
+        "status": 0
+    },
+    {
+        "id": 25,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "kiran-malhotra-25",
+        "email": "doctor25@example.com",
+        "phone": "9721096406",
+        "gender": "female",
+        "hospital_id": 93,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1051,
+        "address": "Kolkata, India",
+        "short_description": "Dermatology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Kiran Malhotra has over 17 years of experience.",
+        "rating": 4.0,
+        "featured": 0,
+        "profile_image": "doctors/doctor-25.jpg",
+        "status": 0
+    },
+    {
+        "id": 26,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Gupta",
+        "slug": "kiran-gupta-26",
+        "email": "doctor26@example.com",
+        "phone": "9776226824",
+        "gender": "male",
+        "hospital_id": 6,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 735,
+        "address": "Mumbai, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Kiran Gupta has over 25 years of experience.",
+        "rating": 4.0,
+        "featured": 0,
+        "profile_image": "doctors/doctor-26.jpg",
+        "status": 0
+    },
+    {
+        "id": 27,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "priya-mehta-27",
+        "email": "doctor27@example.com",
+        "phone": "9728121363",
+        "gender": "male",
+        "hospital_id": 87,
+        "specialty_ids": [
+            5
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 890,
+        "address": "Bangalore, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Priya Mehta has over 20 years of experience.",
+        "rating": 3.7,
+        "featured": 1,
+        "profile_image": "doctors/doctor-27.jpg",
+        "status": 0
+    },
+    {
+        "id": 28,
+        "first_name": "Amit",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "amit-mehta-28",
+        "email": "doctor28@example.com",
+        "phone": "9748887546",
+        "gender": "female",
+        "hospital_id": 1,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 757,
+        "address": "Lucknow, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Amit Mehta has over 16 years of experience.",
+        "rating": 4.2,
+        "featured": 0,
+        "profile_image": "doctors/doctor-28.jpg",
+        "status": 0
+    },
+    {
+        "id": 29,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "kiran-malhotra-29",
+        "email": "doctor29@example.com",
+        "phone": "9719463594",
+        "gender": "male",
+        "hospital_id": 13,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1450,
+        "address": "Kolkata, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in Urology.",
+        "bio": "Dr. Kiran Malhotra has over 18 years of experience.",
+        "rating": 3.9,
+        "featured": 1,
+        "profile_image": "doctors/doctor-29.jpg",
+        "status": 0
+    },
+    {
+        "id": 30,
+        "first_name": "Vikas",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "vikas-patel-30",
+        "email": "doctor30@example.com",
+        "phone": "9724322076",
+        "gender": "female",
+        "hospital_id": 33,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1401,
+        "address": "Mumbai, India",
+        "short_description": "Orthopedic Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Vikas Patel has over 14 years of experience.",
+        "rating": 3.6,
+        "featured": 1,
+        "profile_image": "doctors/doctor-30.jpg",
+        "status": 0
+    },
+    {
+        "id": 31,
+        "first_name": "Sneha",
+        "middle_name": "Kumar",
+        "last_name": "Kapoor",
+        "slug": "sneha-kapoor-31",
+        "email": "doctor31@example.com",
+        "phone": "9784754726",
+        "gender": "female",
+        "hospital_id": 85,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1337,
+        "address": "Jaipur, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in Oncology.",
+        "bio": "Dr. Sneha Kapoor has over 13 years of experience.",
+        "rating": 3.8,
+        "featured": 1,
+        "profile_image": "doctors/doctor-31.jpg",
+        "status": 0
+    },
+    {
+        "id": 32,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "kiran-malhotra-32",
+        "email": "doctor32@example.com",
+        "phone": "9777612417",
+        "gender": "female",
+        "hospital_id": 98,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 634,
+        "address": "Mumbai, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Kiran Malhotra has over 9 years of experience.",
+        "rating": 4.8,
+        "featured": 0,
+        "profile_image": "doctors/doctor-32.jpg",
+        "status": 0
+    },
+    {
+        "id": 33,
+        "first_name": "Amit",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "amit-patel-33",
+        "email": "doctor33@example.com",
+        "phone": "9754795216",
+        "gender": "male",
+        "hospital_id": 34,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1134,
+        "address": "Pune, India",
+        "short_description": "Dermatology Specialist",
+        "text": "Experienced doctor in Oncology.",
+        "bio": "Dr. Amit Patel has over 7 years of experience.",
+        "rating": 4.4,
+        "featured": 1,
+        "profile_image": "doctors/doctor-33.jpg",
+        "status": 0
+    },
+    {
+        "id": 34,
+        "first_name": "Amit",
+        "middle_name": "Kumar",
+        "last_name": "Singh",
+        "slug": "amit-singh-34",
+        "email": "doctor34@example.com",
+        "phone": "9788939965",
+        "gender": "male",
+        "hospital_id": 60,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 741,
+        "address": "Hyderabad, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in Cardiology.",
+        "bio": "Dr. Amit Singh has over 22 years of experience.",
+        "rating": 4.9,
+        "featured": 1,
+        "profile_image": "doctors/doctor-34.jpg",
+        "status": 0
+    },
+    {
+        "id": 35,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Yadav",
+        "slug": "priya-yadav-35",
+        "email": "doctor35@example.com",
+        "phone": "9761649172",
+        "gender": "female",
+        "hospital_id": 64,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1776,
+        "address": "Bangalore, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Cardiology.",
+        "bio": "Dr. Priya Yadav has over 11 years of experience.",
+        "rating": 4.0,
+        "featured": 0,
+        "profile_image": "doctors/doctor-35.jpg",
+        "status": 0
+    },
+    {
+        "id": 36,
+        "first_name": "Anjali",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "anjali-malhotra-36",
+        "email": "doctor36@example.com",
+        "phone": "9792990701",
+        "gender": "male",
+        "hospital_id": 49,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 913,
+        "address": "Hyderabad, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in Dermatology.",
+        "bio": "Dr. Anjali Malhotra has over 6 years of experience.",
+        "rating": 4.3,
+        "featured": 1,
+        "profile_image": "doctors/doctor-36.jpg",
+        "status": 0
+    },
+    {
+        "id": 37,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Verma",
+        "slug": "priya-verma-37",
+        "email": "doctor37@example.com",
+        "phone": "9716156878",
+        "gender": "female",
+        "hospital_id": 21,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1713,
+        "address": "Noida, India",
+        "short_description": "Pediatrics Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Priya Verma has over 22 years of experience.",
+        "rating": 4.1,
+        "featured": 1,
+        "profile_image": "doctors/doctor-37.jpg",
+        "status": 0
+    },
+    {
+        "id": 38,
+        "first_name": "Rahul",
+        "middle_name": "Kumar",
+        "last_name": "Sharma",
+        "slug": "rahul-sharma-38",
+        "email": "doctor38@example.com",
+        "phone": "9710384507",
+        "gender": "female",
+        "hospital_id": 44,
+        "specialty_ids": [
+            1
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 852,
+        "address": "Bangalore, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in Oncology.",
+        "bio": "Dr. Rahul Sharma has over 8 years of experience.",
+        "rating": 4.5,
+        "featured": 0,
+        "profile_image": "doctors/doctor-38.jpg",
+        "status": 0
+    },
+    {
+        "id": 39,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Gupta",
+        "slug": "kiran-gupta-39",
+        "email": "doctor39@example.com",
+        "phone": "9777711994",
+        "gender": "male",
+        "hospital_id": 88,
+        "specialty_ids": [
+            1
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1023,
+        "address": "Hyderabad, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in Cardiology.",
+        "bio": "Dr. Kiran Gupta has over 11 years of experience.",
+        "rating": 4.1,
+        "featured": 1,
+        "profile_image": "doctors/doctor-39.jpg",
+        "status": 0
+    },
+    {
+        "id": 40,
+        "first_name": "Arjun",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "arjun-patel-40",
+        "email": "doctor40@example.com",
+        "phone": "9728581243",
+        "gender": "male",
+        "hospital_id": 46,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 686,
+        "address": "Mumbai, India",
+        "short_description": "Dermatology Specialist",
+        "text": "Experienced doctor in Dermatology.",
+        "bio": "Dr. Arjun Patel has over 19 years of experience.",
+        "rating": 4.1,
+        "featured": 0,
+        "profile_image": "doctors/doctor-40.jpg",
+        "status": 0
+    },
+    {
+        "id": 41,
+        "first_name": "Amit",
+        "middle_name": "Kumar",
+        "last_name": "Singh",
+        "slug": "amit-singh-41",
+        "email": "doctor41@example.com",
+        "phone": "9723507069",
+        "gender": "male",
+        "hospital_id": 22,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 392,
+        "address": "Pune, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Amit Singh has over 23 years of experience.",
+        "rating": 3.8,
+        "featured": 0,
+        "profile_image": "doctors/doctor-41.jpg",
+        "status": 0
+    },
+    {
+        "id": 42,
+        "first_name": "Amit",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "amit-malhotra-42",
+        "email": "doctor42@example.com",
+        "phone": "9713588469",
+        "gender": "female",
+        "hospital_id": 38,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1510,
+        "address": "Noida, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in Oncology.",
+        "bio": "Dr. Amit Malhotra has over 19 years of experience.",
+        "rating": 4.9,
+        "featured": 0,
+        "profile_image": "doctors/doctor-42.jpg",
+        "status": 0
+    },
+    {
+        "id": 43,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Verma",
+        "slug": "neha-verma-43",
+        "email": "doctor43@example.com",
+        "phone": "9790034512",
+        "gender": "female",
+        "hospital_id": 62,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 312,
+        "address": "Chennai, India",
+        "short_description": "Orthopedic Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Neha Verma has over 15 years of experience.",
+        "rating": 4.3,
+        "featured": 1,
+        "profile_image": "doctors/doctor-43.jpg",
+        "status": 0
+    },
+    {
+        "id": 44,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "neha-patel-44",
+        "email": "doctor44@example.com",
+        "phone": "9765694454",
+        "gender": "female",
+        "hospital_id": 11,
+        "specialty_ids": [
+            2
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1109,
+        "address": "Mumbai, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in Dermatology.",
+        "bio": "Dr. Neha Patel has over 9 years of experience.",
+        "rating": 4.3,
+        "featured": 1,
+        "profile_image": "doctors/doctor-44.jpg",
+        "status": 0
+    },
+    {
+        "id": 45,
+        "first_name": "Amit",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "amit-malhotra-45",
+        "email": "doctor45@example.com",
+        "phone": "9759340709",
+        "gender": "female",
+        "hospital_id": 4,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 609,
+        "address": "Bangalore, India",
+        "short_description": "Pediatrics Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Amit Malhotra has over 10 years of experience.",
+        "rating": 4.8,
+        "featured": 1,
+        "profile_image": "doctors/doctor-45.jpg",
+        "status": 0
+    },
+    {
+        "id": 46,
+        "first_name": "Sneha",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "sneha-patel-46",
+        "email": "doctor46@example.com",
+        "phone": "9782460737",
+        "gender": "female",
+        "hospital_id": 10,
+        "specialty_ids": [
+            1
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1173,
+        "address": "Kolkata, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Sneha Patel has over 5 years of experience.",
+        "rating": 4.5,
+        "featured": 1,
+        "profile_image": "doctors/doctor-46.jpg",
+        "status": 0
+    },
+    {
+        "id": 47,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Singh",
+        "slug": "neha-singh-47",
+        "email": "doctor47@example.com",
+        "phone": "9799990718",
+        "gender": "male",
+        "hospital_id": 13,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 853,
+        "address": "Delhi, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Neha Singh has over 24 years of experience.",
+        "rating": 4.7,
+        "featured": 1,
+        "profile_image": "doctors/doctor-47.jpg",
+        "status": 0
+    },
+    {
+        "id": 48,
+        "first_name": "Arjun",
+        "middle_name": "Kumar",
+        "last_name": "Gupta",
+        "slug": "arjun-gupta-48",
+        "email": "doctor48@example.com",
+        "phone": "9729399348",
+        "gender": "female",
+        "hospital_id": 90,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 363,
+        "address": "Noida, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in Oncology.",
+        "bio": "Dr. Arjun Gupta has over 21 years of experience.",
+        "rating": 4.6,
+        "featured": 0,
+        "profile_image": "doctors/doctor-48.jpg",
+        "status": 0
+    },
+    {
+        "id": 49,
+        "first_name": "Sneha",
+        "middle_name": "Kumar",
+        "last_name": "Singh",
+        "slug": "sneha-singh-49",
+        "email": "doctor49@example.com",
+        "phone": "9745369859",
+        "gender": "male",
+        "hospital_id": 94,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1331,
+        "address": "Pune, India",
+        "short_description": "Orthopedic Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Sneha Singh has over 23 years of experience.",
+        "rating": 4.5,
+        "featured": 1,
+        "profile_image": "doctors/doctor-49.jpg",
+        "status": 0
+    },
+    {
+        "id": 50,
+        "first_name": "Anjali",
+        "middle_name": "Kumar",
+        "last_name": "Kapoor",
+        "slug": "anjali-kapoor-50",
+        "email": "doctor50@example.com",
+        "phone": "9765854377",
+        "gender": "female",
+        "hospital_id": 37,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1443,
+        "address": "Delhi, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Anjali Kapoor has over 21 years of experience.",
+        "rating": 3.9,
+        "featured": 0,
+        "profile_image": "doctors/doctor-50.jpg",
+        "status": 0
+    },
+    {
+        "id": 51,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Singh",
+        "slug": "neha-singh-51",
+        "email": "doctor51@example.com",
+        "phone": "9768409115",
+        "gender": "male",
+        "hospital_id": 19,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 378,
+        "address": "Bangalore, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Neha Singh has over 25 years of experience.",
+        "rating": 4.6,
+        "featured": 1,
+        "profile_image": "doctors/doctor-51.jpg",
+        "status": 0
+    },
+    {
+        "id": 52,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Yadav",
+        "slug": "priya-yadav-52",
+        "email": "doctor52@example.com",
+        "phone": "9787517354",
+        "gender": "female",
+        "hospital_id": 81,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1725,
+        "address": "Delhi, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Oncology.",
+        "bio": "Dr. Priya Yadav has over 15 years of experience.",
+        "rating": 4.1,
+        "featured": 1,
+        "profile_image": "doctors/doctor-52.jpg",
+        "status": 0
+    },
+    {
+        "id": 53,
+        "first_name": "Rahul",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "rahul-mehta-53",
+        "email": "doctor53@example.com",
+        "phone": "9739805299",
+        "gender": "male",
+        "hospital_id": 55,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 685,
+        "address": "Pune, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Rahul Mehta has over 8 years of experience.",
+        "rating": 4.8,
+        "featured": 1,
+        "profile_image": "doctors/doctor-53.jpg",
+        "status": 0
+    },
+    {
+        "id": 54,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "priya-mehta-54",
+        "email": "doctor54@example.com",
+        "phone": "9711573293",
+        "gender": "female",
+        "hospital_id": 81,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 962,
+        "address": "Lucknow, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Cardiology.",
+        "bio": "Dr. Priya Mehta has over 16 years of experience.",
+        "rating": 4.2,
+        "featured": 0,
+        "profile_image": "doctors/doctor-54.jpg",
+        "status": 0
+    },
+    {
+        "id": 55,
+        "first_name": "Arjun",
+        "middle_name": "Kumar",
+        "last_name": "Joshi",
+        "slug": "arjun-joshi-55",
+        "email": "doctor55@example.com",
+        "phone": "9712796729",
+        "gender": "male",
+        "hospital_id": 65,
+        "specialty_ids": [
+            2
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 358,
+        "address": "Delhi, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Dermatology.",
+        "bio": "Dr. Arjun Joshi has over 17 years of experience.",
+        "rating": 4.7,
+        "featured": 1,
+        "profile_image": "doctors/doctor-55.jpg",
+        "status": 0
+    },
+    {
+        "id": 56,
+        "first_name": "Anjali",
+        "middle_name": "Kumar",
+        "last_name": "Verma",
+        "slug": "anjali-verma-56",
+        "email": "doctor56@example.com",
+        "phone": "9755268366",
+        "gender": "male",
+        "hospital_id": 100,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 658,
+        "address": "Noida, India",
+        "short_description": "Dermatology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Anjali Verma has over 20 years of experience.",
+        "rating": 3.9,
+        "featured": 0,
+        "profile_image": "doctors/doctor-56.jpg",
+        "status": 0
+    },
+    {
+        "id": 57,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Verma",
+        "slug": "kiran-verma-57",
+        "email": "doctor57@example.com",
+        "phone": "9784333974",
+        "gender": "female",
+        "hospital_id": 64,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1528,
+        "address": "Chennai, India",
+        "short_description": "Pediatrics Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Kiran Verma has over 11 years of experience.",
+        "rating": 4.7,
+        "featured": 0,
+        "profile_image": "doctors/doctor-57.jpg",
+        "status": 0
+    },
+    {
+        "id": 58,
+        "first_name": "Amit",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "amit-patel-58",
+        "email": "doctor58@example.com",
+        "phone": "9714699672",
+        "gender": "female",
+        "hospital_id": 71,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1099,
+        "address": "Lucknow, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in Urology.",
+        "bio": "Dr. Amit Patel has over 14 years of experience.",
+        "rating": 4.4,
+        "featured": 0,
+        "profile_image": "doctors/doctor-58.jpg",
+        "status": 0
+    },
+    {
+        "id": 59,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Singh",
+        "slug": "kiran-singh-59",
+        "email": "doctor59@example.com",
+        "phone": "9784653075",
+        "gender": "female",
+        "hospital_id": 30,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 824,
+        "address": "Bangalore, India",
+        "short_description": "Pediatrics Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Kiran Singh has over 20 years of experience.",
+        "rating": 4.4,
+        "featured": 1,
+        "profile_image": "doctors/doctor-59.jpg",
+        "status": 0
+    },
+    {
+        "id": 60,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Sharma",
+        "slug": "priya-sharma-60",
+        "email": "doctor60@example.com",
+        "phone": "9770912839",
+        "gender": "male",
+        "hospital_id": 87,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1399,
+        "address": "Kolkata, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Priya Sharma has over 25 years of experience.",
+        "rating": 4.8,
+        "featured": 1,
+        "profile_image": "doctors/doctor-60.jpg",
+        "status": 0
+    },
+    {
+        "id": 61,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Singh",
+        "slug": "priya-singh-61",
+        "email": "doctor61@example.com",
+        "phone": "9747894245",
+        "gender": "female",
+        "hospital_id": 91,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 369,
+        "address": "Kolkata, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in Oncology.",
+        "bio": "Dr. Priya Singh has over 12 years of experience.",
+        "rating": 4.1,
+        "featured": 0,
+        "profile_image": "doctors/doctor-61.jpg",
+        "status": 0
+    },
+    {
+        "id": 62,
+        "first_name": "Arjun",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "arjun-mehta-62",
+        "email": "doctor62@example.com",
+        "phone": "9738501128",
+        "gender": "male",
+        "hospital_id": 19,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 999,
+        "address": "Delhi, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in Urology.",
+        "bio": "Dr. Arjun Mehta has over 11 years of experience.",
+        "rating": 4.2,
+        "featured": 1,
+        "profile_image": "doctors/doctor-62.jpg",
+        "status": 0
+    },
+    {
+        "id": 63,
+        "first_name": "Rahul",
+        "middle_name": "Kumar",
+        "last_name": "Sharma",
+        "slug": "rahul-sharma-63",
+        "email": "doctor63@example.com",
+        "phone": "9789983658",
+        "gender": "male",
+        "hospital_id": 27,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 614,
+        "address": "Lucknow, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Rahul Sharma has over 16 years of experience.",
+        "rating": 4.3,
+        "featured": 1,
+        "profile_image": "doctors/doctor-63.jpg",
+        "status": 0
+    },
+    {
+        "id": 64,
+        "first_name": "Arjun",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "arjun-mehta-64",
+        "email": "doctor64@example.com",
+        "phone": "9782458424",
+        "gender": "male",
+        "hospital_id": 82,
+        "specialty_ids": [
+            5
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1545,
+        "address": "Hyderabad, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Arjun Mehta has over 7 years of experience.",
+        "rating": 4.6,
+        "featured": 0,
+        "profile_image": "doctors/doctor-64.jpg",
+        "status": 0
+    },
+    {
+        "id": 65,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Verma",
+        "slug": "priya-verma-65",
+        "email": "doctor65@example.com",
+        "phone": "9731808448",
+        "gender": "male",
+        "hospital_id": 36,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1286,
+        "address": "Chennai, India",
+        "short_description": "Dermatology Specialist",
+        "text": "Experienced doctor in Dermatology.",
+        "bio": "Dr. Priya Verma has over 10 years of experience.",
+        "rating": 5.0,
+        "featured": 1,
+        "profile_image": "doctors/doctor-65.jpg",
+        "status": 0
+    },
+    {
+        "id": 66,
+        "first_name": "Amit",
+        "middle_name": "Kumar",
+        "last_name": "Sharma",
+        "slug": "amit-sharma-66",
+        "email": "doctor66@example.com",
+        "phone": "9794050462",
+        "gender": "female",
+        "hospital_id": 97,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1757,
+        "address": "Hyderabad, India",
+        "short_description": "Urology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Amit Sharma has over 10 years of experience.",
+        "rating": 5.0,
+        "featured": 0,
+        "profile_image": "doctors/doctor-66.jpg",
+        "status": 0
+    },
+    {
+        "id": 67,
+        "first_name": "Anjali",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "anjali-mehta-67",
+        "email": "doctor67@example.com",
+        "phone": "9787429493",
+        "gender": "male",
+        "hospital_id": 61,
+        "specialty_ids": [
+            2
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1357,
+        "address": "Lucknow, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Anjali Mehta has over 19 years of experience.",
+        "rating": 4.6,
+        "featured": 1,
+        "profile_image": "doctors/doctor-67.jpg",
+        "status": 0
+    },
+    {
+        "id": 68,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Joshi",
+        "slug": "kiran-joshi-68",
+        "email": "doctor68@example.com",
+        "phone": "9749784136",
+        "gender": "male",
+        "hospital_id": 93,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1333,
+        "address": "Bangalore, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Kiran Joshi has over 25 years of experience.",
+        "rating": 3.8,
+        "featured": 1,
+        "profile_image": "doctors/doctor-68.jpg",
+        "status": 0
+    },
+    {
+        "id": 69,
+        "first_name": "Rahul",
+        "middle_name": "Kumar",
+        "last_name": "Yadav",
+        "slug": "rahul-yadav-69",
+        "email": "doctor69@example.com",
+        "phone": "9746224882",
+        "gender": "male",
+        "hospital_id": 13,
+        "specialty_ids": [
+            2
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 736,
+        "address": "Lucknow, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in Dermatology.",
+        "bio": "Dr. Rahul Yadav has over 24 years of experience.",
+        "rating": 4.2,
+        "featured": 1,
+        "profile_image": "doctors/doctor-69.jpg",
+        "status": 0
+    },
+    {
+        "id": 70,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "priya-patel-70",
+        "email": "doctor70@example.com",
+        "phone": "9769934620",
+        "gender": "male",
+        "hospital_id": 84,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 900,
+        "address": "Mumbai, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Priya Patel has over 24 years of experience.",
+        "rating": 4.6,
+        "featured": 1,
+        "profile_image": "doctors/doctor-70.jpg",
+        "status": 0
+    },
+    {
+        "id": 71,
+        "first_name": "Amit",
+        "middle_name": "Kumar",
+        "last_name": "Verma",
+        "slug": "amit-verma-71",
+        "email": "doctor71@example.com",
+        "phone": "9760135919",
+        "gender": "female",
+        "hospital_id": 69,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 872,
+        "address": "Hyderabad, India",
+        "short_description": "Dermatology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Amit Verma has over 12 years of experience.",
+        "rating": 4.2,
+        "featured": 0,
+        "profile_image": "doctors/doctor-71.jpg",
+        "status": 0
+    },
+    {
+        "id": 72,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Yadav",
+        "slug": "neha-yadav-72",
+        "email": "doctor72@example.com",
+        "phone": "9780149057",
+        "gender": "male",
+        "hospital_id": 10,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1540,
+        "address": "Mumbai, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in Dermatology.",
+        "bio": "Dr. Neha Yadav has over 7 years of experience.",
+        "rating": 3.8,
+        "featured": 0,
+        "profile_image": "doctors/doctor-72.jpg",
+        "status": 0
+    },
+    {
+        "id": 73,
+        "first_name": "Amit",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "amit-mehta-73",
+        "email": "doctor73@example.com",
+        "phone": "9759105869",
+        "gender": "female",
+        "hospital_id": 78,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1472,
+        "address": "Noida, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Amit Mehta has over 20 years of experience.",
+        "rating": 4.1,
+        "featured": 0,
+        "profile_image": "doctors/doctor-73.jpg",
+        "status": 0
+    },
+    {
+        "id": 74,
+        "first_name": "Amit",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "amit-patel-74",
+        "email": "doctor74@example.com",
+        "phone": "9791239776",
+        "gender": "female",
+        "hospital_id": 91,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1843,
+        "address": "Bangalore, India",
+        "short_description": "Pediatrics Specialist",
+        "text": "Experienced doctor in Urology.",
+        "bio": "Dr. Amit Patel has over 15 years of experience.",
+        "rating": 3.7,
+        "featured": 1,
+        "profile_image": "doctors/doctor-74.jpg",
+        "status": 0
+    },
+    {
+        "id": 75,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Kapoor",
+        "slug": "neha-kapoor-75",
+        "email": "doctor75@example.com",
+        "phone": "9796456909",
+        "gender": "male",
+        "hospital_id": 55,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1826,
+        "address": "Hyderabad, India",
+        "short_description": "Orthopedic Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Neha Kapoor has over 21 years of experience.",
+        "rating": 4.7,
+        "featured": 0,
+        "profile_image": "doctors/doctor-75.jpg",
+        "status": 0
+    },
+    {
+        "id": 76,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "neha-mehta-76",
+        "email": "doctor76@example.com",
+        "phone": "9781665824",
+        "gender": "female",
+        "hospital_id": 35,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1406,
+        "address": "Lucknow, India",
+        "short_description": "Dermatology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Neha Mehta has over 12 years of experience.",
+        "rating": 4.8,
+        "featured": 1,
+        "profile_image": "doctors/doctor-76.jpg",
+        "status": 0
+    },
+    {
+        "id": 77,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Singh",
+        "slug": "priya-singh-77",
+        "email": "doctor77@example.com",
+        "phone": "9759665396",
+        "gender": "male",
+        "hospital_id": 58,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 771,
+        "address": "Delhi, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Priya Singh has over 12 years of experience.",
+        "rating": 3.7,
+        "featured": 1,
+        "profile_image": "doctors/doctor-77.jpg",
+        "status": 0
+    },
+    {
+        "id": 78,
+        "first_name": "Rahul",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "rahul-malhotra-78",
+        "email": "doctor78@example.com",
+        "phone": "9730658960",
+        "gender": "male",
+        "hospital_id": 59,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1598,
+        "address": "Kolkata, India",
+        "short_description": "Pediatrics Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Rahul Malhotra has over 15 years of experience.",
+        "rating": 3.9,
+        "featured": 0,
+        "profile_image": "doctors/doctor-78.jpg",
+        "status": 0
+    },
+    {
+        "id": 79,
+        "first_name": "Rahul",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "rahul-patel-79",
+        "email": "doctor79@example.com",
+        "phone": "9752327172",
+        "gender": "male",
+        "hospital_id": 41,
+        "specialty_ids": [
+            2
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 608,
+        "address": "Kolkata, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in Cardiology.",
+        "bio": "Dr. Rahul Patel has over 7 years of experience.",
+        "rating": 4.1,
+        "featured": 0,
+        "profile_image": "doctors/doctor-79.jpg",
+        "status": 0
+    },
+    {
+        "id": 80,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "neha-mehta-80",
+        "email": "doctor80@example.com",
+        "phone": "9778103060",
+        "gender": "male",
+        "hospital_id": 76,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 318,
+        "address": "Hyderabad, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Neha Mehta has over 11 years of experience.",
+        "rating": 4.6,
+        "featured": 0,
+        "profile_image": "doctors/doctor-80.jpg",
+        "status": 0
+    },
+    {
+        "id": 81,
+        "first_name": "Anjali",
+        "middle_name": "Kumar",
+        "last_name": "Gupta",
+        "slug": "anjali-gupta-81",
+        "email": "doctor81@example.com",
+        "phone": "9788227669",
+        "gender": "female",
+        "hospital_id": 8,
+        "specialty_ids": [
+            2
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1810,
+        "address": "Lucknow, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in Urology.",
+        "bio": "Dr. Anjali Gupta has over 15 years of experience.",
+        "rating": 4.2,
+        "featured": 1,
+        "profile_image": "doctors/doctor-81.jpg",
+        "status": 0
+    },
+    {
+        "id": 82,
+        "first_name": "Kiran",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "kiran-patel-82",
+        "email": "doctor82@example.com",
+        "phone": "9789206874",
+        "gender": "female",
+        "hospital_id": 87,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1295,
+        "address": "Jaipur, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Kiran Patel has over 21 years of experience.",
+        "rating": 5.0,
+        "featured": 0,
+        "profile_image": "doctors/doctor-82.jpg",
+        "status": 0
+    },
+    {
+        "id": 83,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Sharma",
+        "slug": "priya-sharma-83",
+        "email": "doctor83@example.com",
+        "phone": "9735907103",
+        "gender": "male",
+        "hospital_id": 36,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1806,
+        "address": "Mumbai, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Priya Sharma has over 23 years of experience.",
+        "rating": 3.6,
+        "featured": 0,
+        "profile_image": "doctors/doctor-83.jpg",
+        "status": 0
+    },
+    {
+        "id": 84,
+        "first_name": "Vikas",
+        "middle_name": "Kumar",
+        "last_name": "Mehta",
+        "slug": "vikas-mehta-84",
+        "email": "doctor84@example.com",
+        "phone": "9749602994",
+        "gender": "female",
+        "hospital_id": 100,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1523,
+        "address": "Pune, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Vikas Mehta has over 11 years of experience.",
+        "rating": 4.5,
+        "featured": 0,
+        "profile_image": "doctors/doctor-84.jpg",
+        "status": 0
+    },
+    {
+        "id": 85,
+        "first_name": "Vikas",
+        "middle_name": "Kumar",
+        "last_name": "Joshi",
+        "slug": "vikas-joshi-85",
+        "email": "doctor85@example.com",
+        "phone": "9718526970",
+        "gender": "female",
+        "hospital_id": 41,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 743,
+        "address": "Noida, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Vikas Joshi has over 22 years of experience.",
+        "rating": 4.4,
+        "featured": 1,
+        "profile_image": "doctors/doctor-85.jpg",
+        "status": 0
+    },
+    {
+        "id": 86,
+        "first_name": "Sneha",
+        "middle_name": "Kumar",
+        "last_name": "Singh",
+        "slug": "sneha-singh-86",
+        "email": "doctor86@example.com",
+        "phone": "9753662305",
+        "gender": "female",
+        "hospital_id": 45,
+        "specialty_ids": [
+            1
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1948,
+        "address": "Delhi, India",
+        "short_description": "Orthopedic Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Sneha Singh has over 23 years of experience.",
+        "rating": 4.8,
+        "featured": 1,
+        "profile_image": "doctors/doctor-86.jpg",
+        "status": 0
+    },
+    {
+        "id": 87,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Joshi",
+        "slug": "priya-joshi-87",
+        "email": "doctor87@example.com",
+        "phone": "9711082594",
+        "gender": "male",
+        "hospital_id": 36,
+        "specialty_ids": [
+            1
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1869,
+        "address": "Jaipur, India",
+        "short_description": "ENT Specialist",
+        "text": "Experienced doctor in Cardiology.",
+        "bio": "Dr. Priya Joshi has over 17 years of experience.",
+        "rating": 3.8,
+        "featured": 1,
+        "profile_image": "doctors/doctor-87.jpg",
+        "status": 0
+    },
+    {
+        "id": 88,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "neha-patel-88",
+        "email": "doctor88@example.com",
+        "phone": "9729706640",
+        "gender": "female",
+        "hospital_id": 88,
+        "specialty_ids": [
+            2
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1899,
+        "address": "Bangalore, India",
+        "short_description": "Dermatology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Neha Patel has over 19 years of experience.",
+        "rating": 4.2,
+        "featured": 0,
+        "profile_image": "doctors/doctor-88.jpg",
+        "status": 0
+    },
+    {
+        "id": 89,
+        "first_name": "Arjun",
+        "middle_name": "Kumar",
+        "last_name": "Yadav",
+        "slug": "arjun-yadav-89",
+        "email": "doctor89@example.com",
+        "phone": "9778378483",
+        "gender": "female",
+        "hospital_id": 5,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 664,
+        "address": "Lucknow, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in Orthopedic.",
+        "bio": "Dr. Arjun Yadav has over 23 years of experience.",
+        "rating": 4.7,
+        "featured": 0,
+        "profile_image": "doctors/doctor-89.jpg",
+        "status": 0
+    },
+    {
+        "id": 90,
+        "first_name": "Rahul",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "rahul-patel-90",
+        "email": "doctor90@example.com",
+        "phone": "9762432308",
+        "gender": "male",
+        "hospital_id": 86,
+        "specialty_ids": [
+            8
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1039,
+        "address": "Jaipur, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in Neurology.",
+        "bio": "Dr. Rahul Patel has over 16 years of experience.",
+        "rating": 4.9,
+        "featured": 1,
+        "profile_image": "doctors/doctor-90.jpg",
+        "status": 0
+    },
+    {
+        "id": 91,
+        "first_name": "Rohit",
+        "middle_name": "Kumar",
+        "last_name": "Joshi",
+        "slug": "rohit-joshi-91",
+        "email": "doctor91@example.com",
+        "phone": "9795773273",
+        "gender": "female",
+        "hospital_id": 42,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1932,
+        "address": "Mumbai, India",
+        "short_description": "Orthopedic Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Rohit Joshi has over 19 years of experience.",
+        "rating": 4.9,
+        "featured": 0,
+        "profile_image": "doctors/doctor-91.jpg",
+        "status": 0
+    },
+    {
+        "id": 92,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Joshi",
+        "slug": "priya-joshi-92",
+        "email": "doctor92@example.com",
+        "phone": "9731080632",
+        "gender": "male",
+        "hospital_id": 45,
+        "specialty_ids": [
+            5
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1290,
+        "address": "Jaipur, India",
+        "short_description": "Cardiology Specialist",
+        "text": "Experienced doctor in Pediatrics.",
+        "bio": "Dr. Priya Joshi has over 21 years of experience.",
+        "rating": 3.9,
+        "featured": 1,
+        "profile_image": "doctors/doctor-92.jpg",
+        "status": 0
+    },
+    {
+        "id": 93,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "neha-malhotra-93",
+        "email": "doctor93@example.com",
+        "phone": "9787402121",
+        "gender": "male",
+        "hospital_id": 67,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 389,
+        "address": "Mumbai, India",
+        "short_description": "Pediatrics Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Neha Malhotra has over 24 years of experience.",
+        "rating": 4.5,
+        "featured": 1,
+        "profile_image": "doctors/doctor-93.jpg",
+        "status": 0
+    },
+    {
+        "id": 94,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Yadav",
+        "slug": "priya-yadav-94",
+        "email": "doctor94@example.com",
+        "phone": "9783207160",
+        "gender": "female",
+        "hospital_id": 8,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 456,
+        "address": "Bangalore, India",
+        "short_description": "Dermatology Specialist",
+        "text": "Experienced doctor in Dermatology.",
+        "bio": "Dr. Priya Yadav has over 21 years of experience.",
+        "rating": 4.9,
+        "featured": 0,
+        "profile_image": "doctors/doctor-94.jpg",
+        "status": 0
+    },
+    {
+        "id": 95,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "neha-patel-95",
+        "email": "doctor95@example.com",
+        "phone": "9784967882",
+        "gender": "female",
+        "hospital_id": 38,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 597,
+        "address": "Pune, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Neha Patel has over 6 years of experience.",
+        "rating": 3.8,
+        "featured": 1,
+        "profile_image": "doctors/doctor-95.jpg",
+        "status": 0
+    },
+    {
+        "id": 96,
+        "first_name": "Sneha",
+        "middle_name": "Kumar",
+        "last_name": "Gupta",
+        "slug": "sneha-gupta-96",
+        "email": "doctor96@example.com",
+        "phone": "9782614641",
+        "gender": "male",
+        "hospital_id": 15,
+        "specialty_ids": [
+            3
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1708,
+        "address": "Jaipur, India",
+        "short_description": "Oncology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Sneha Gupta has over 12 years of experience.",
+        "rating": 4.4,
+        "featured": 1,
+        "profile_image": "doctors/doctor-96.jpg",
+        "status": 0
+    },
+    {
+        "id": 97,
+        "first_name": "Vikas",
+        "middle_name": "Kumar",
+        "last_name": "Malhotra",
+        "slug": "vikas-malhotra-97",
+        "email": "doctor97@example.com",
+        "phone": "9738346235",
+        "gender": "female",
+        "hospital_id": 61,
+        "specialty_ids": [
+            7
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1604,
+        "address": "Kolkata, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Vikas Malhotra has over 8 years of experience.",
+        "rating": 4.7,
+        "featured": 0,
+        "profile_image": "doctors/doctor-97.jpg",
+        "status": 0
+    },
+    {
+        "id": 98,
+        "first_name": "Priya",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "priya-patel-98",
+        "email": "doctor98@example.com",
+        "phone": "9758708193",
+        "gender": "male",
+        "hospital_id": 85,
+        "specialty_ids": [
+            6
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 650,
+        "address": "Pune, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Priya Patel has over 12 years of experience.",
+        "rating": 4.3,
+        "featured": 0,
+        "profile_image": "doctors/doctor-98.jpg",
+        "status": 0
+    },
+    {
+        "id": 99,
+        "first_name": "Neha",
+        "middle_name": "Kumar",
+        "last_name": "Patel",
+        "slug": "neha-patel-99",
+        "email": "doctor99@example.com",
+        "phone": "9720527410",
+        "gender": "male",
+        "hospital_id": 81,
+        "specialty_ids": [
+            5
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1341,
+        "address": "Mumbai, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Neha Patel has over 18 years of experience.",
+        "rating": 3.9,
+        "featured": 0,
+        "profile_image": "doctors/doctor-99.jpg",
+        "status": 0
+    },
+    {
+        "id": 100,
+        "first_name": "Sneha",
+        "middle_name": "Kumar",
+        "last_name": "Verma",
+        "slug": "sneha-verma-100",
+        "email": "doctor100@example.com",
+        "phone": "9716713649",
+        "gender": "male",
+        "hospital_id": 79,
+        "specialty_ids": [
+            4
+        ],
+        "service_ids": [
+            1,
+            2
+        ],
+        "education_ids": [
+            1,
+            2
+        ],
+        "consultation_price": 1531,
+        "address": "Hyderabad, India",
+        "short_description": "Neurology Specialist",
+        "text": "Experienced doctor in ENT.",
+        "bio": "Dr. Sneha Verma has over 10 years of experience.",
+        "rating": 4.9,
+        "featured": 0,
+        "profile_image": "doctors/doctor-100.jpg",
+        "status": 0
+    }
+]

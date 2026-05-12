@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\CodeGeneratorController;
+use App\Http\Controllers\Frontend\AppointmentController;
+use App\Http\Controllers\Frontend\FrontendController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,12 +15,32 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-Route::get('/', function () {
-    return view('home');
-})->name('home');
 
+// Frontend Routes
+Route::get('/', [FrontendController::class, 'index'])->name('home');
+Route::get('/hospitals', [FrontendController::class, 'hospitals'])->name('hospitals.index');
+Route::get('/hospitals/{slug}', [FrontendController::class, 'hospitalShow'])->name('hospitals.show');
+Route::get('/doctors', [FrontendController::class, 'doctors'])->name('doctors.index');
+Route::get('/doctors/{slug}', [FrontendController::class, 'doctorShow'])->name('doctors.show');
+Route::get('/services', [FrontendController::class, 'services'])->name('services.index');
+Route::get('/locations', [FrontendController::class, 'locations'])->name('locations.index');
+
+// Blog Routes
+Route::get('/blog', [FrontendController::class, 'blogs'])->name('blogs.index');
+Route::get('/blog/{slug}', [FrontendController::class, 'blogShow'])->name('blogs.show');
+
+// Search Route
+Route::get('/search', [FrontendController::class, 'search'])->name('search');
+
+// Appointment Routes
+Route::get('/book/{slug}', [AppointmentController::class, 'create'])->name('appointments.create');
+Route::post('/book', [AppointmentController::class, 'store'])->name('appointments.store');
+Route::get('/appointment/success/{id}', [AppointmentController::class, 'success'])->name('appointments.success');
+
+// Code Generator Routes
 Route::get('/code-generator', [CodeGeneratorController::class, 'showForm'])->name('code-generator.show');
 Route::post('/code-generator', [CodeGeneratorController::class, 'generate'])->name('code-generator.generate');
+
 require __DIR__.'/admin.php';
 
 // require __DIR__ . '/auth.php';
