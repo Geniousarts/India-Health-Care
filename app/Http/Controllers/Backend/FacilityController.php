@@ -73,7 +73,7 @@ class FacilityController extends Controller
     {
         $facility->update([
             'name' => $request->name,
-             'icon' => $request->icon,
+            'icon' => $request->icon,
             'description' => $request->description,
         ]);
 

@@ -44,7 +44,7 @@ class DoctorSeeder extends Seeder
 
                 'rating' => $doctor['rating'],
                 'featured' => $doctor['featured'],
-                'profile_image' => $doctor['profile_image'],
+                'profile_image' => $doctor['profile_image'] ?? 'upload/doctor/default.jpg',
                 'status' => $doctor['status'],
 
                 'created_at' => now(),

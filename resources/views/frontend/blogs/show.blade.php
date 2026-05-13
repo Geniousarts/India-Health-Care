@@ -3,13 +3,79 @@
 @section('title', $blog->post_title)
 @section('meta_description', Str::limit(strip_tags($blog->long_descp), 160))
 
+@section('style')
+<style>
+    .page-header {
+        background: linear-gradient(135deg, var(--mp-primary), var(--mp-secondary));
+        padding: 3rem 0;
+    }
+    .display-hero {
+        font-size: clamp(2rem,4vw,3rem);
+        font-weight: 800;
+    }
+    .blog-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--mp-on-surface);
+    }
+    .blog-content img {
+        max-width: 100%;
+        border-radius: 0.5rem;
+        margin: 1rem 0;
+    }
+    .blog-content p {
+        margin-bottom: 1.5rem;
+    }
+    .author-box {
+        background: var(--mp-surface-low);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+    }
+    .author-avatar {
+        width: 50px;
+        height: 50px;
+        background: var(--mp-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+    .popular-post-item {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--mp-surface-low);
+    }
+    .popular-post-item:last-child {
+        border-bottom: none;
+    }
+    .popular-post-item img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 0.5rem;
+    }
+    .category-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--mp-surface-low);
+    }
+    .category-item:last-child {
+        border-bottom: none;
+    }
+</style>
+@endsection
+
 @section('content')
 <!-- Page Header -->
-<section class="bg-primary py-4">
+<section class="page-header">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6">
-                <h1 class="text-white mb-0">Health Blog</h1>
+                <h1 class="text-white mb-0 display-hero">Health Blog</h1>
             </div>
             <div class="col-md-6">
                 <nav aria-label="breadcrumb">
@@ -38,11 +104,11 @@
                         <span class="badge bg-primary">{{ $blog->category->category_name }}</span>
                         @endif
                         <div>
-                            <small class="text-muted me-3"><i class="bi bi-calendar me-1"></i>{{ $blog->created_at->format('M d, Y') }}</small>
+                            <small class="text-on-surface-variant me-3"><i class="bi bi-calendar me-1"></i>{{ $blog->created_at->format('M d, Y') }}</small>
                         </div>
                     </div>
 
-                    <h2 class="mb-4">{{ $blog->post_title }}</h2>
+                    <h2 class="mb-4 fw-bold ff-heading">{{ $blog->post_title }}</h2>
 
                     <div class="blog-content">
                         {!! $blog->long_descp !!}
@@ -51,13 +117,13 @@
                     <!-- Tags -->
                     @if($blog->post_tags)
                     <div class="mt-4">
-                        <h6>Tags:</h6>
+                        <h6 class="fw-bold ff-heading">Tags:</h6>
                         <div class="d-flex flex-wrap gap-2">
                             @php $tagIds = explode(',', $blog->post_tags); @endphp
                             @foreach($tagIds as $tagId)
                             @php $tag = \App\Models\Blogtag::find(trim($tagId)) @endphp
                             @if($tag)
-                            <a href="{{ route('blogs.index', ['tag' => $tag->id]) }}" class="badge bg-light text-dark text-decoration-none">{{ $tag->tag_name }}</a>
+                            <a href="{{ route('blogs.index', ['tag' => $tag->id]) }}" class="badge bg-surface-low text-on-surface-variant text-decoration-none">{{ $tag->tag_name }}</a>
                             @endif
                             @endforeach
                         </div>
@@ -66,7 +132,7 @@
 
                     <!-- Share -->
                     <div class="mt-4 pt-4 border-top">
-                        <h6>Share this article:</h6>
+                        <h6 class="fw-bold ff-heading">Share this article:</h6>
                         <div class="d-flex gap-2">
                             <button class="btn btn-outline-primary btn-sm"><i class="bi bi-facebook"></i> Facebook</button>
                             <button class="btn btn-outline-primary btn-sm"><i class="bi bi-twitter-x"></i> Twitter</button>
@@ -78,14 +144,14 @@
 
                 <!-- Author Box -->
                 @if($blog->user)
-                <div class="card mt-4">
-                    <div class="card-body d-flex align-items-center">
-                        <div class="bg-primary text-white rounded-circle p-3 me-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                            <i class="bi bi-person"></i>
+                <div class="author-box mt-4">
+                    <div class="d-flex align-items-center">
+                        <div class="author-avatar me-3">
+                            <i class="bi bi-person fs-4"></i>
                         </div>
                         <div>
-                            <h6 class="mb-0">{{ $blog->user->name ?? 'Admin' }}</h6>
-                            <small class="text-muted">Healthcare Expert</small>
+                            <h6 class="mb-0 fw-bold">{{ $blog->user->name ?? 'Admin' }}</h6>
+                            <small class="text-on-surface-variant">Healthcare Expert</small>
                         </div>
                     </div>
                 </div>
@@ -96,17 +162,17 @@
             <div class="col-lg-4">
                 <!-- Related Posts -->
                 @if($relatedBlogs->isNotEmpty())
-                <div class="card mb-4">
+                <div class="card-premium mb-4">
                     <div class="card-body">
-                        <h5 class="mb-3">Related Articles</h5>
+                        <h5 class="mb-3 fw-bold ff-heading">Related Articles</h5>
                         @foreach($relatedBlogs as $related)
-                        <div class="d-flex mb-3">
-                            <img src="{{ $related->post_image ? asset($related->post_image) : asset('upload/no_image.jpg') }}" alt="{{ $related->post_title }}" class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
-                            <div>
+                        <div class="popular-post-item">
+                            <img src="{{ $related->post_image ? asset($related->post_image) : asset('upload/no_image.jpg') }}" alt="{{ $related->post_title }}">
+                            <div class="ms-3">
                                 <a href="{{ route('blogs.show', $related->post_slug) }}" class="text-decoration-none text-dark">
-                                    <h6 class="mb-1 small">{{ Str::limit($related->post_title, 40) }}</h6>
+                                    <h6 class="mb-1 small fw-bold">{{ Str::limit($related->post_title, 40) }}</h6>
                                 </a>
-                                <small class="text-muted">{{ $related->created_at->format('M d, Y') }}</small>
+                                <small class="text-on-surface-variant">{{ $related->created_at->format('M d, Y') }}</small>
                             </div>
                         </div>
                         @endforeach
@@ -115,34 +181,32 @@
                 @endif
 
                 <!-- Categories -->
-                <div class="card mb-4">
+                <div class="card-premium mb-4">
                     <div class="card-body">
-                        <h5 class="mb-3">Categories</h5>
-                        <ul class="list-unstyled">
-                            @foreach($categories as $category)
-                            <li class="mb-2">
-                                <a href="{{ route('blogs.index', ['category' => $category->id]) }}" class="text-decoration-none d-flex justify-content-between align-items-center">
-                                    <span>{{ $category->category_name }}</span>
-                                    <span class="badge bg-light text-dark">{{ $category->blogs->count() }}</span>
-                                </a>
-                            </li>
-                            @endforeach
-                        </ul>
+                        <h5 class="mb-3 fw-bold ff-heading">Categories</h5>
+                        @foreach($categories as $category)
+                        <div class="category-item">
+                            <a href="{{ route('blogs.index', ['category' => $category->id]) }}" class="text-decoration-none text-on-surface">
+                                <span>{{ $category->category_name }}</span>
+                            </a>
+                            <span class="badge bg-surface-low text-on-surface-variant">{{ $category->blogs->count() }}</span>
+                        </div>
+                        @endforeach
                     </div>
                 </div>
 
                 <!-- Recent Posts -->
-                <div class="card">
+                <div class="card-premium">
                     <div class="card-body">
-                        <h5 class="mb-3">Recent Posts</h5>
+                        <h5 class="mb-3 fw-bold ff-heading">Recent Posts</h5>
                         @foreach($recentBlogs as $recent)
-                        <div class="d-flex mb-3">
-                            <img src="{{ $recent->post_image ? asset($recent->post_image) : asset('upload/no_image.jpg') }}" alt="{{ $recent->post_title }}" class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
-                            <div>
+                        <div class="popular-post-item">
+                            <img src="{{ $recent->post_image ? asset($recent->post_image) : asset('upload/no_image.jpg') }}" alt="{{ $recent->post_title }}">
+                            <div class="ms-3">
                                 <a href="{{ route('blogs.show', $recent->post_slug) }}" class="text-decoration-none text-dark">
-                                    <h6 class="mb-1 small">{{ Str::limit($recent->post_title, 40) }}</h6>
+                                    <h6 class="mb-1 small fw-bold">{{ Str::limit($recent->post_title, 40) }}</h6>
                                 </a>
-                                <small class="text-muted">{{ $recent->created_at->format('M d, Y') }}</small>
+                                <small class="text-on-surface-variant">{{ $recent->created_at->format('M d, Y') }}</small>
                             </div>
                         </div>
                         @endforeach

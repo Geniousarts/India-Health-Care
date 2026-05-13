@@ -22,7 +22,7 @@ class LocationDataTable extends DataTable
             ->setRowClass(function ($row) {
                 return 'location-'.$row->id;
             })
-              ->addColumn('checkbox', function ($row) {
+            ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
             ->addColumn('status', function ($row) {

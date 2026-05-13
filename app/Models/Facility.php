@@ -11,7 +11,7 @@ class Facility extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['name','icon', 'description', 'status'];
+    protected $fillable = ['name', 'icon', 'description', 'status'];
 
     protected $casts = [
         'status' => 'boolean',

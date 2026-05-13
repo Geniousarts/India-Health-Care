@@ -22,7 +22,7 @@ class ImagePresetsController extends Controller
     public function index(ImagePresetsDataTable $dataTable)
     {
 
-          return $this->executeWithNotification(
+        return $this->executeWithNotification(
             function () use ($dataTable) {
                 return $dataTable->render('backend.image_preset.all_image_pre');
             },

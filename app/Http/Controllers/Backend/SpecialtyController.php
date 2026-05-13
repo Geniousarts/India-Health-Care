@@ -18,7 +18,7 @@ class SpecialtyController extends Controller
      */
     public function index(SpecialtyDataTable $dataTable)
     {
-         return $this->executeWithNotification(
+        return $this->executeWithNotification(
             function () use ($dataTable) {
                 return $dataTable->render('backend.specialty.all_specialty');
             },

@@ -12,5 +12,6 @@ class Service extends Model
         'text',
         'status',
     ];
-      public $timestamps = false;
+
+    public $timestamps = false;
 }

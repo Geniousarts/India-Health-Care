@@ -16,7 +16,7 @@ class FacilityDataTable extends DataTable
             ->setRowClass(function ($row) {
                 return 'facility-'.$row->id;
             })
-             ->addColumn('checkbox', function ($row) {
+            ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
             ->addColumn('icon', function ($row) {
@@ -45,7 +45,7 @@ class FacilityDataTable extends DataTable
                             <i data-feather="trash-2"></i>
                         </a>';
             })
-            ->rawColumns(['checkbox','icon','action', 'status'])
+            ->rawColumns(['checkbox', 'icon', 'action', 'status'])
             ->setRowId('id');
     }
 
@@ -141,7 +141,7 @@ class FacilityDataTable extends DataTable
     public function getColumns(): array
     {
         return [
-             Column::computed('checkbox')
+            Column::computed('checkbox')
                 ->exportable(false)
                 ->printable(false)
                 ->width(50)
@@ -154,8 +154,8 @@ class FacilityDataTable extends DataTable
         ];
     }
 
-     protected function filename(): string
+    protected function filename(): string
     {
-        return 'Facility_' . date('YmdHis');
+        return 'Facility_'.date('YmdHis');
     }
 }

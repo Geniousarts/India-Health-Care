@@ -5,11 +5,7 @@ namespace App\DataTables;
 use App\Models\Specialty;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Yajra\DataTables\EloquentDataTable;
-use Yajra\DataTables\Html\Builder as HtmlBuilder;
-use Yajra\DataTables\Html\Button;
 use Yajra\DataTables\Html\Column;
-use Yajra\DataTables\Html\Editor\Editor;
-use Yajra\DataTables\Html\Editor\Fields;
 use Yajra\DataTables\Services\DataTable;
 
 class SpecialtyDataTable extends DataTable
@@ -155,6 +151,6 @@ class SpecialtyDataTable extends DataTable
      */
     protected function filename(): string
     {
-        return 'Specialty_' . date('YmdHis');
+        return 'Specialty_'.date('YmdHis');
     }
 }

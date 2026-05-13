@@ -37,7 +37,7 @@ class HospitalController extends Controller
 
     public function index(HospitalDataTable $dataTable)
     {
-          return $this->executeWithNotification(
+        return $this->executeWithNotification(
             function () use ($dataTable) {
                 return $dataTable->render('backend.hospital.index');
             },

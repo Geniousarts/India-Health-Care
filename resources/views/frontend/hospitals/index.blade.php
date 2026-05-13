@@ -2,13 +2,46 @@
 
 @section('title', 'Hospitals - Find Best Hospitals Near You')
 
+@section('style')
+<style>
+    .page-header {
+        background: linear-gradient(135deg, var(--mp-primary), var(--mp-secondary));
+        padding: 3rem 0;
+    }
+    .display-hero {
+        font-size: clamp(2rem,4vw,3rem);
+        font-weight: 800;
+    }
+    .filter-card {
+        background: var(--mp-surface);
+        border: 1px solid rgba(194,198,212,0.3);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+    }
+    .hospital-card .hospital-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    .view-toggle .btn {
+        border-color: var(--mp-outline);
+        color: var(--mp-on-surface-variant);
+    }
+    .view-toggle .btn.active {
+        background: var(--mp-primary);
+        color: white;
+        border-color: var(--mp-primary);
+    }
+</style>
+@endsection
+
 @section('content')
 <!-- Page Header -->
-<section class="bg-primary py-4">
+<section class="page-header">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6">
-                <h1 class="text-white mb-0">Hospitals</h1>
+                <h1 class="text-white mb-0 display-hero">Hospitals</h1>
             </div>
             <div class="col-md-6">
                 <nav aria-label="breadcrumb">
@@ -23,9 +56,9 @@
 </section>
 
 <!-- Search & Filter Section -->
-<section class="py-4 bg-light">
+<section class="py-4 bg-surface-low">
     <div class="container">
-        <form action="{{ route('hospitals.index') }}" method="GET" class="card p-4">
+        <form action="{{ route('hospitals.index') }}" method="GET" class="filter-card">
             <div class="row g-3">
                 <div class="col-md-3">
                     <input type="text" name="search" class="form-control" placeholder="Search hospitals..." value="{{ request('search') }}">
@@ -79,7 +112,7 @@
 <section class="py-3">
     <div class="container">
         <div class="d-flex flex-wrap gap-2 align-items-center">
-            <span class="text-muted">Active Filters:</span>
+            <span class="text-on-surface-variant">Active Filters:</span>
             @if(request('search'))
             <span class="badge bg-primary">Search: {{ request('search') }}</span>
             @endif
@@ -102,13 +135,12 @@
     <div class="container">
         <div class="row mb-4">
             <div class="col">
-                <p class="text-muted">Showing {{ $hospitals->count() }} of {{ $hospitals->total() }} hospitals</p>
+                <p class="text-on-surface-variant">Showing {{ $hospitals->count() }} of {{ $hospitals->total() }} hospitals</p>
             </div>
-            <div class="col-auto">
-                <span class="text-muted me-2">View:</span>
+            <div class="col-auto view-toggle">
                 <div class="btn-group" role="group">
-                    <button class="btn btn-outline-secondary btn-sm active"><i class="bi bi-grid-3x3-gap"></i></button>
-                    <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-list"></i></button>
+                    <button class="btn btn-sm active"><i class="bi bi-grid-3x3-gap"></i></button>
+                    <button class="btn btn-sm"><i class="bi bi-list"></i></button>
                 </div>
             </div>
         </div>
@@ -116,30 +148,30 @@
         <div class="row g-4">
             @forelse($hospitals as $hospital)
             <div class="col-md-6 col-lg-4">
-                <div class="card hospital-card h-100">
+                <div class="card-premium card h-100">
                     <div class="position-relative">
                         <img src="{{ $hospital->image ? asset($hospital->image) : asset('upload/no_image.jpg') }}" class="hospital-img" alt="{{ $hospital->name }}">
                         @if($hospital->featured)
-                        <span class="position-absolute top-0 end-0 bg-warning text-dark px-2 py-1 small fw-bold m-2 rounded">Featured</span>
+                        <span class="position-absolute top-0 start-0 badge bg-danger m-2"><i class="bi bi-star-fill me-1"></i>Featured</span>
                         @endif
                     </div>
                     <div class="card-body">
-                        <h5 class="card-title mb-2">{{ $hospital->name }}</h5>
-                        <p class="text-muted small mb-2">
+                        <h5 class="fw-bold ff-heading mb-2">{{ $hospital->name }}</h5>
+                        <p class="text-on-surface-variant small mb-2">
                             <i class="bi bi-geo-alt me-1"></i>{{ $hospital->address ?? 'Address not specified' }}
                         </p>
                         @if($hospital->short_description)
-                        <p class="card-text small text-muted">{{ Str::limit($hospital->short_description, 100) }}</p>
+                        <p class="card-text small text-on-surface-variant">{{ Str::limit($hospital->short_description, 100) }}</p>
                         @endif
                         <div class="d-flex justify-content-between align-items-center mt-3">
                             <div class="rating-stars">
                                 @for($i = 1; $i <= 5; $i++)
                                 <i class="bi bi-star{{ $i <= $hospital->rating ? '-fill' : '' }}" style="font-size: 0.8rem;"></i>
                                 @endfor
-                                <span class="text-muted small">({{ $hospital->rating }})</span>
+                                <span class="text-on-surface-variant small">({{ $hospital->rating }})</span>
                             </div>
                             @if($hospital->number_of_beds)
-                            <small class="text-muted"><i class="bi bi-hospital me-1"></i>{{ $hospital->number_of_beds }} Beds</small>
+                            <small class="text-on-surface-variant"><i class="bi bi-hospital me-1"></i>{{ $hospital->number_of_beds }} Beds</small>
                             @endif
                         </div>
                     </div>
@@ -152,7 +184,7 @@
             <div class="col-12 text-center py-5">
                 <i class="bi bi-building display-1 text-muted"></i>
                 <h4 class="mt-3">No hospitals found</h4>
-                <p class="text-muted">Try adjusting your search criteria</p>
+                <p class="text-on-surface-variant">Try adjusting your search criteria</p>
                 <a href="{{ route('hospitals.index') }}" class="btn btn-primary">Clear Filters</a>
             </div>
             @endforelse

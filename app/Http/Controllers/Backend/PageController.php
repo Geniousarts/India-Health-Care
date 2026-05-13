@@ -33,9 +33,9 @@ class PageController extends Controller
      */
     public function index(PageDataTable $dataTable)
     {
-         return $this->executeWithNotification(
+        return $this->executeWithNotification(
             function () use ($dataTable) {
-                 return $dataTable->render('backend.pages.all_pages');
+                return $dataTable->render('backend.pages.all_pages');
             },
             '', // No success message needed
             'Failed to load blog categories.'

@@ -17,7 +17,7 @@ class DoctorDataTable extends DataTable
             ->setRowClass(function ($row) {
                 return 'doctor-'.$row->id;
             })
-             ->addColumn('checkbox', function ($row) {
+            ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
             // Doctor Name

@@ -82,7 +82,7 @@ class BlogSeeder extends Seeder
                 'user_id' => $blog['user_id'],
                 'post_title' => $blog['post_title'],
                 'post_slug' => Str::slug($blog['post_title']),
-                'post_image' => $blog['post_image'],
+                'post_image' => $blog['post_image'] ?? 'upload/blog/default.jpg',
                 'short_descp' => $blog['short_descp'],
                 'long_descp' => $blog['long_descp'],
                 'post_tags' => $blog['post_tags'],

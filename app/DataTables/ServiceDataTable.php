@@ -17,7 +17,7 @@ class ServiceDataTable extends DataTable
             ->setRowClass(function ($row) {
                 return 'service-'.$row->id;
             })
-              ->addColumn('checkbox', function ($row) {
+            ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
             // Status toggle button
@@ -151,7 +151,7 @@ class ServiceDataTable extends DataTable
     public function getColumns(): array
     {
         return [
-              Column::computed('checkbox')
+            Column::computed('checkbox')
                 ->exportable(false)
                 ->printable(false)
                 ->width(50)
