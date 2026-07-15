@@ -6,7 +6,19 @@
 <style>
     .page-header {
         background: linear-gradient(135deg, var(--mp-primary), var(--mp-secondary));
-        padding: 3rem 0;
+        padding: 4rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+    .page-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        border-radius: 50%;
     }
     .display-hero {
         font-size: clamp(2rem,4vw,3rem);
@@ -56,6 +68,12 @@
         color: white;
         border-color: var(--mp-primary);
     }
+    .breadcrumb-item a {
+        color: rgba(255,255,255,0.85);
+    }
+    .breadcrumb-item.active {
+        color: white;
+    }
 </style>
 @endsection
 
@@ -64,14 +82,15 @@
 <section class="page-header">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-md-6">
-                <h1 class="text-white mb-0 display-hero">Find a Doctor</h1>
+            <div class="col-md-8">
+                <h1 class="text-white mb-2 display-hero"><i class="bi bi-person-check me-3"></i>Find a Doctor</h1>
+                <p class="text-white opacity-75 mb-0">Connect with world-class specialists</p>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-4 text-md-end">
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb mb-0 justify-content-md-end">
-                        <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-white">Home</a></li>
-                        <li class="breadcrumb-item active text-white">Doctors</li>
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-white"><i class="bi bi-house me-1"></i>Home</a></li>
+                        <li class="breadcrumb-item active text-white"><i class="bi bi-person-check me-1"></i>Doctors</li>
                     </ol>
                 </nav>
             </div>
@@ -82,7 +101,7 @@
 <!-- Search & Filter Section -->
 <section class="py-4 bg-surface-low">
     <div class="container">
-        <form action="{{ route('doctors.index') }}" method="GET" class="filter-card">
+        <form action="{{ route('front.doctors.index') }}" method="GET" class="filter-card">
             <div class="row g-3">
                 <div class="col-md-3">
                     <input type="text" name="search" class="form-control" placeholder="Search by name..." value="{{ request('search') }}">
@@ -135,7 +154,7 @@
                 </div>
                 <div class="col-md-4">
                     <button type="submit" class="btn btn-primary fw-semibold">Apply Filters</button>
-                    <a href="{{ route('doctors.index') }}" class="btn btn-outline-secondary ms-2">Clear</a>
+                    <a href="{{ route('front.doctors.index') }}" class="btn btn-outline-secondary ms-2">Clear</a>
                 </div>
             </div>
         </form>
@@ -233,7 +252,7 @@
                             @else
                             <span class="text-on-surface-variant">Price on request</span>
                             @endif
-                            <a href="{{ route('doctors.show', $doctor->slug) }}" class="btn btn-sm btn-primary">Book Now</a>
+                            <a href="{{ route('front.doctors.show', $doctor->slug) }}" class="btn btn-sm btn-primary">Book Now</a>
                         </div>
                     </div>
                 </div>
@@ -243,14 +262,14 @@
                 <i class="bi bi-person display-1 text-muted"></i>
                 <h4 class="mt-3">No doctors found</h4>
                 <p class="text-on-surface-variant">Try adjusting your search criteria</p>
-                <a href="{{ route('doctors.index') }}" class="btn btn-primary">Clear Filters</a>
+                <a href="{{ route('front.doctors.index') }}" class="btn btn-primary">Clear Filters</a>
             </div>
             @endforelse
         </div>
 
         <!-- Pagination -->
         <div class="mt-5">
-            {{ $doctors->appends(request()->query())->links('components.pagination.tailwind') }}
+            {{ $doctors->appends(request()->query())->links('components.pagination.bootstrap-5') }}
         </div>
     </div>
 </section>

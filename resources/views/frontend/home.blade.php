@@ -188,7 +188,7 @@
                     </ul>
                     <div class="tab-content" id="searchTabContent">
                         <div class="tab-pane fade show active" id="doctor-search" role="tabpanel">
-                            <form action="{{ route('doctors.index') }}" method="GET" class="row g-3">
+                            <form action="{{ route('front.doctors.index') }}" method="GET" class="row g-3">
                                 <div class="col-12">
                                     <label>Search for</label>
                                     <input type="text" name="search" class="form-control" placeholder="Doctor name, specialty...">
@@ -210,7 +210,7 @@
                             </form>
                         </div>
                         <div class="tab-pane fade" id="hospital-search" role="tabpanel">
-                            <form action="{{ route('hospitals.index') }}" method="GET" class="row g-3">
+                            <form action="{{ route('front.hospitals.index') }}" method="GET" class="row g-3">
                                 <div class="col-12">
                                     <label>Search for</label>
                                     <input type="text" name="search" class="form-control" placeholder="Hospital name, location...">
@@ -273,7 +273,7 @@
         <div class="row g-4">
             @foreach($specialties as $specialty)
             <div class="col-6 col-md-4 col-lg-3 reveal">
-                <a href="{{ route('doctors.index', ['specialty' => $specialty->id]) }}" class="text-decoration-none">
+                <a href="{{ route('front.doctors.index', ['specialty' => $specialty->id]) }}" class="text-decoration-none">
                     <div class="category-card">
                         <div class="category-icon">
                             <i class="{{ $specialty->icon ?? 'bi bi-heart-pulse' }}"></i>
@@ -304,7 +304,7 @@
                 <h2 class="fw-bold ff-heading mt-1">Featured Hospitals</h2>
                 <div class="section-divider" style="margin:0.5rem 0 0 0;"></div>
             </div>
-            <a href="{{ route('hospitals.index') }}" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3 d-none d-sm-inline-flex">
+            <a href="{{ route('front.hospitals.index') }}" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3 d-none d-sm-inline-flex">
                 View All <i class="bi bi-arrow-right ms-1"></i>
             </a>
         </div>
@@ -332,7 +332,7 @@
                             <span><i class="bi bi-hospital me-1"></i>{{ $hospital->number_of_beds }} Beds</span>
                             @endif
                         </div>
-                        <a href="{{ route('hospitals.show', $hospital->slug) }}" class="btn btn-primary w-100 btn-sm fw-semibold mt-2">View Details</a>
+                        <a href="{{ route('front.hospitals.show', $hospital->slug) }}" class="btn btn-primary w-100 btn-sm fw-semibold mt-2">View Details</a>
                     </div>
                 </div>
             </div>
@@ -347,7 +347,7 @@
         </div>
 
         <div class="text-center mt-3 d-sm-none">
-            <a href="{{ route('hospitals.index') }}" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-4">View All Hospitals <i class="bi bi-arrow-right ms-1"></i></a>
+            <a href="{{ route('front.hospitals.index') }}" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-4">View All Hospitals <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
     </div>
 </section>
@@ -393,7 +393,7 @@
                             @if($doctor->consultation_price)
                             <span class="text-success fw-bold">${{ $doctor->consultation_price }}</span>
                             @endif
-                            <a href="{{ route('doctors.show', $doctor->slug) }}" class="btn btn-sm btn-primary">Book</a>
+                            <a href="{{ route('front.doctors.show', $doctor->slug) }}" class="btn btn-sm btn-primary">Book</a>
                         </div>
                     </div>
                 </div>
@@ -409,7 +409,7 @@
         </div>
 
         <div class="text-center mt-4 reveal">
-            <a href="{{ route('doctors.index') }}" class="btn btn-outline-primary fw-semibold rounded-pill px-4">View All Doctors <i class="bi bi-arrow-right ms-2"></i></a>
+            <a href="{{ route('front.doctors.index') }}" class="btn btn-outline-primary fw-semibold rounded-pill px-4">View All Doctors <i class="bi bi-arrow-right ms-2"></i></a>
         </div>
     </div>
 </section>
@@ -586,7 +586,7 @@
     <div class="container text-center text-white">
         <h2 class="mb-3 fw-bold ff-heading">Ready to Book Your Appointment?</h2>
         <p class="mb-4 opacity-75">Find the best doctors and book your appointment today.</p>
-        <a href="{{ route('doctors.index') }}" class="btn btn-light btn-lg fw-semibold rounded-pill px-4">Find a Doctor <i class="bi bi-arrow-right ms-2"></i></a>
+        <a href="{{ route('front.doctors.index') }}" class="btn btn-light btn-lg fw-semibold rounded-pill px-4">Find a Doctor <i class="bi bi-arrow-right ms-2"></i></a>
     </div>
 </section>
 @endsection

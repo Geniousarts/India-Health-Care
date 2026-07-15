@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
 <head>
+     @php
+    $template = App\Models\SiteSetting::select(     
+        'site_title','logo'        
+         )->find(1);
+    @endphp
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'MediPrecise') - Find Best Doctors & Hospitals</title>
+    <title>@yield('title') | {{ $template->site_title }} </title>
     <meta name="description" content="@yield('meta_description', 'Find the best doctors, hospitals and healthcare services. Book appointments online.')">
 
     <!-- Bootstrap 5 CSS -->
@@ -21,7 +26,7 @@
             --mp-primary-dark: #003063;
             --mp-secondary: #006a6a;
             --mp-secondary-light: #87f4f4;
-            --mp-bg: #f6faff;
+            --mp-bg: #f6faff;`
             --mp-surface: #ffffff;
             --mp-surface-low: #f0f4fa;
             --mp-surface-high: #e4e8ef;
@@ -376,7 +381,7 @@
     <nav class="navbar navbar-expand-lg navbar-premium fixed-top">
         <div class="container">
             <a class="navbar-brand fw-bold ff-heading fs-4" href="{{ route('home') }}">
-                <span class="gradient-text">MediPrecise</span>
+                <span class="gradient-text">{{ $template->site_title }} </span>
             </a>
 
             <div class="d-flex align-items-center gap-2 d-lg-none">
@@ -393,12 +398,12 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Find Hospitals</a>
                         <ul class="dropdown-menu border shadow-sm rounded-3 p-2">
-                            <li><a class="dropdown-item rounded-2" href="{{ route('hospitals.index') }}"><i class="bi bi-building me-2 text-primary"></i>Nearby Hospitals</a></li>
-                            <li><a class="dropdown-item rounded-2" href="{{ route('hospitals.index') }}"><i class="bi bi-star me-2 text-primary"></i>Top Rated</a></li>
+                            <li><a class="dropdown-item rounded-2" href="{{ route('front.hospitals.index') }}"><i class="bi bi-building me-2 text-primary"></i>Nearby Hospitals</a></li>
+                            <li><a class="dropdown-item rounded-2" href="{{ route('front.hospitals.index') }}"><i class="bi bi-star me-2 text-primary"></i>Top Rated</a></li>
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('doctors.index') ? 'active' : '' }}" href="{{ route('doctors.index') }}">Find Doctors</a>
+                        <a class="nav-link {{ request()->routeIs('front.doctors.index') ? 'active' : '' }}" href="{{ route('front.doctors.index') }}">Find Doctors</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Services</a>
@@ -418,7 +423,7 @@
                 </ul>
 
                 <div class="d-flex align-items-center gap-2 d-none d-lg-flex">
-                    <form action="{{ route('doctors.index') }}" method="GET" class="d-flex">
+                    <form action="{{ route('front.doctors.index') }}" method="GET" class="d-flex">
                         <input type="search" name="search" class="form-control form-control-sm me-2" placeholder="Search doctors..." style="border-radius: 20px;">
                     </form>
                     <a href="#" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3">Login</a>
@@ -451,8 +456,8 @@
                     <h6 class="mb-4">Quick Links</h6>
                     <ul class="list-unstyled">
                         <li class="mb-2"><a href="{{ route('home') }}">Home</a></li>
-                        <li class="mb-2"><a href="{{ route('hospitals.index') }}">Hospitals</a></li>
-                        <li class="mb-2"><a href="{{ route('doctors.index') }}">Doctors</a></li>
+                        <li class="mb-2"><a href="{{ route('front.hospitals.index') }}">Hospitals</a></li>
+                        <li class="mb-2"><a href="{{ route('front.doctors.index') }}">Doctors</a></li>
                         <li class="mb-2"><a href="{{ route('blogs.index') }}">Blog</a></li>
                         <li class="mb-2"><a href="#">About Us</a></li>
                     </ul>

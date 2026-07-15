@@ -1,0 +1,702 @@
+================================================================================
+  WORDPRESS HOSPITAL & DOCTOR PORTAL — BUILD PROMPT
+  Using Kadence Theme (Free) + Kadence Blocks (Free)
+================================================================================
+
+BUILD A COMPLETE Hospital & Doctor Portal in WordPress using Kadence Theme +
+Kadence Blocks (both free). This prompt covers a full-featured healthcare
+directory with appointment booking, testimonials, galleries, videos, blogs,
+and a comprehensive admin system.
+
+================================================================================
+SECTION 1: REQUIRED PLUGINS (ALL FREE)
+================================================================================
+
+1. Kadence Theme (free) — https://wordpress.org/themes/kadence/
+2. Kadence Blocks (free) — https://wordpress.org/plugins/kadence-blocks/
+3. Custom Post Type UI (CPT UI) — https://wordpress.org/plugins/custom-post-type-ui/
+4. Advanced Custom Fields (ACF) — https://wordpress.org/plugins/advanced-custom-fields/
+5. Contact Form 7 (CF7) — https://wordpress.org/plugins/contact-form-7/
+6. Flamingo (to store CF7 submissions in DB) — https://wordpress.org/plugins/flamingo/
+7. User Role Editor — https://wordpress.org/plugins/user-role-editor/
+8. WP Mail SMTP (lite) — https://wordpress.org/plugins/wp-mail-smtp/
+9. Really Simple SSL (optional) — for HTTPS
+
+================================================================================
+SECTION 2: CUSTOM POST TYPES (via CPT UI)
+================================================================================
+
+--- CPT: Hospitals ---
+  Singular Label       : Hospital
+  Plural Label         : Hospitals
+  Slug                 : hospital
+  Supports             : title, editor, thumbnail, excerpt, custom-fields
+  Has Archive          : true
+  Show in Menu         : true
+  Public               : true
+  Show in REST API     : true
+
+--- CPT: Doctors ---
+  Singular Label       : Doctor
+  Plural Label         : Doctors
+  Slug                 : doctor
+  Supports             : title, editor, thumbnail, excerpt, custom-fields
+  Has Archive          : true
+  Show in Menu         : true
+  Public               : true
+  Show in REST API     : true
+
+--- CPT: Testimonials ---
+  Singular Label       : Testimonial
+  Plural Label         : Testimonials
+  Slug                 : testimonial
+  Supports             : title, editor, thumbnail, custom-fields
+  Has Archive          : false
+  Show in Menu         : true
+  Public               : true
+  Show in REST API     : true
+
+--- CPT: Videos ---
+  Singular Label       : Video
+  Plural Label         : Videos
+  Slug                 : video
+  Supports             : title, editor, thumbnail, excerpt, custom-fields
+  Has Archive          : true
+  Show in Menu         : true
+  Public               : true
+  Show in REST API     : true
+
+================================================================================
+SECTION 3: CUSTOM TAXONOMIES (via CPT UI)
+================================================================================
+
+--- Taxonomy: Specialties ---
+  Attached to          : Hospitals, Doctors
+  Slug                 : specialty
+  Hierarchical         : false (tags-like)
+  Show in Menu         : true
+  Show in REST API     : true
+
+--- Taxonomy: Facilities ---
+  Attached to          : Hospitals
+  Slug                 : facility
+  Hierarchical         : false
+  Show in Menu         : true
+  Show in REST API     : true
+
+--- Taxonomy: Services ---
+  Attached to          : Doctors
+  Slug                 : service
+  Hierarchical         : false
+  Show in Menu         : true
+  Show in REST API     : true
+
+--- Taxonomy: Locations ---
+  Attached to          : Hospitals
+  Slug                 : location
+  Hierarchical         : true (parent/child — e.g. City > Area)
+  Show in Menu         : true
+  Show in REST API     : true
+
+--- Taxonomy: Video Categories ---
+  Attached to          : Videos
+  Slug                 : video_category
+  Hierarchical         : true
+  Show in Menu         : true
+
+--- Taxonomy: Education Levels (optional) ---
+  Attached to          : Doctors
+  Slug                 : education_level
+  Hierarchical         : true
+
+--- NOTE: Blog categories & tags ---
+  Use native WordPress Categories and Tags for blog posts.
+
+================================================================================
+SECTION 4: ACF FIELD GROUPS
+================================================================================
+
+--- Field Group: Hospital Details ---
+  Location Rule        : Post Type equals Hospital
+  Fields:
+    hospital_phone         (Text)
+    hospital_email         (Email)
+    hospital_address       (Textarea)
+    hospital_website       (URL)
+    hospital_logo          (Image)
+    hospital_image         (Image)       — main featured image
+    hospital_small_image   (Image)       — thumbnail variant
+    hospital_year_established (Number)
+    hospital_number_of_beds (Number)
+    hospital_rating        (Number, 0-5, step 0.1)
+    hospital_featured      (True/False)  — mark as featured
+    hospital_gallery       (Gallery)     — multiple images for lightbox
+    hospital_video_url     (URL)         — YouTube/Vimeo embed URL for hospital tour
+    hospital_short_description (Textarea)
+    hospital_facilities    (Taxonomy, type: checkbox)  — attach Facility terms
+    hospital_specialties   (Taxonomy, type: checkbox)  — attach Specialty terms
+    hospital_locations     (Taxonomy, type: select)    — attach Location term
+    hospital_contact_form_shortcode (Text) — CF7 shortcode for this hospital's form
+
+--- Field Group: Doctor Details ---
+  Location Rule        : Post Type equals Doctor
+  Fields:
+    doctor_first_name      (Text)
+    doctor_middle_name     (Text)
+    doctor_last_name       (Text)
+    doctor_email           (Email)
+    doctor_phone           (Text)
+    doctor_gender          (Select: Male, Female, Other)
+    doctor_hospital        (Post Object / Relationship, filter by Hospital)
+    doctor_profile_image   (Image)
+    doctor_short_description (Textarea)
+    doctor_bio             (WYSIWYG)
+    doctor_consultation_price (Number, step 0.01)
+    doctor_rating          (Number, 0-5, step 0.1)
+    doctor_featured        (True/False)
+    doctor_specialties     (Taxonomy, type: checkbox)
+    doctor_services        (Taxonomy, type: checkbox)
+    doctor_video_url       (URL) — doctor introduction video
+    -- Repater: Education --
+    doctor_education       (Repeater)
+      education_degree         (Text) — e.g. MD, PhD
+      education_institution    (Text)
+      education_field_of_study (Text)
+      education_year_completed (Number)
+      education_description    (Textarea)
+
+--- Field Group: Testimonial Details ---
+  Location Rule        : Post Type equals Testimonial
+  Fields:
+    testimonial_patient_name  (Text)
+    testimonial_designation   (Text) — e.g. "Patient", "Cardiac Patient"
+    testimonial_photo         (Image)
+    testimonial_rating        (Number, 1-5)
+    testimonial_text          (Textarea)
+    testimonial_doctor        (Post Object / Relationship, filter by Doctor)
+    testimonial_social_link   (URL)
+    testimonial_featured      (True/False)
+
+--- Field Group: Video Details ---
+  Location Rule        : Post Type equals Video
+  Fields:
+    video_url                (URL) — YouTube or Vimeo URL
+    video_duration           (Text) — e.g. "12:30"
+    video_featured           (True/False)
+    video_related_doctor     (Post Object, filter by Doctor, optional)
+    video_related_hospital   (Post Object, filter by Hospital, optional)
+
+--- Field Group: Blog Video (optional enhancement) ---
+  Location Rule        : Post Type equals Post
+  Fields:
+    blog_video_url           (URL) — embed a video in the blog post
+
+--- Field Group: Site Settings ---
+  Location Rule        : Options Page (add via ACF Options page)
+  Fields:
+    site_logo                (Image)
+    site_favicon             (Image)
+    site_phone               (Text)
+    site_email               (Email)
+    site_address             (Textarea)
+    site_about               (WYSIWYG)
+    site_facebook            (URL)
+    site_twitter             (URL)
+    site_instagram           (URL)
+    site_youtube             (URL)
+    site_pinterest           (URL)
+    site_copyright           (Text)
+    site_analytics_script    (Textarea) — header/footer scripts
+    site_appointment_form_shortcode (Text) — global CF7 booking form shortcode
+
+================================================================================
+SECTION 5: CONTACT FORM 7 — APPOINTMENT & ENQUIRY FORMS
+================================================================================
+
+--- FORM 1: Appointment Booking Form ---
+  Form name           : Appointment Booking
+  Form tag            : [book-appointment]
+  Fields:
+    [text* patient-name placeholder "Full Name"]
+    [email* patient-email placeholder "Email Address"]
+    [tel* patient-phone placeholder "Phone Number (including area code)"]
+    [date* appointment-date min:tomorrow placeholder "Preferred Date"]
+    [select* appointment-time "9:00 AM" "9:30 AM" "10:00 AM" "10:30 AM" "11:00 AM" "11:30 AM" "12:00 PM" "12:30 PM" "1:00 PM" "1:30 PM" "2:00 PM" "2:30 PM" "3:00 PM" "3:30 PM" "4:00 PM" "4:30 PM" "5:00 PM"]
+    [textarea reason placeholder "Reason for Visit / Describe your symptoms"]
+    [hidden doctor-name]
+    [hidden doctor-id]
+    [hidden hospital-name]
+    [submit "Confirm Booking"]
+  Mail to admin       : Doctor's email (dynamic via CF7 hook) + admin notification
+  Mail to patient     : Confirmation with appointment details
+
+--- FORM 2: Hospital Enquiry Form ---
+  Form name           : Hospital Enquiry
+  Form tag            : [hospital-enquiry]
+  Fields:
+    [text* enquiry-name placeholder "Your Name"]
+    [email* enquiry-email placeholder "Your Email"]
+    [tel* enquiry-phone placeholder "Your Phone"]
+    [textarea* enquiry-message placeholder "Your Message / Question"]
+    [hidden hospital-name]
+    [hidden hospital-id]
+    [submit "Send Enquiry"]
+  Mail to admin       : Hospital's email (dynamic via CF7 hook)
+  Mail to patient     : Auto-reply with hospital contact info
+
+--- FLAMINGO ---
+  Install Flamingo plugin to store all form submissions in the WordPress
+  database for admin review.
+
+NOTE: For dynamic email routing (sending to the doctor/hospital's email
+address based on hidden fields), use CF7's wpcf7_mail_components filter
+or the "Conditional Fields for CF7" plugin.
+
+================================================================================
+SECTION 6: KADENCE THEME SETUP
+================================================================================
+
+--- Theme Settings ---
+  - Colors: Set primary/secondary colors to match healthcare branding
+            (e.g. Primary: #005eb8 medical blue)
+  - Typography: Use clean medical-friendly fonts (Inter, Roboto, Poppins)
+  - Layout: Max-width 1290px, boxed content
+  - Header: Standard header with logo, primary menu, call-to-action button
+            ("Book Appointment" / "Find a Doctor")
+  - Footer: 3-column footer with contact info, quick links, social icons
+
+--- Kadence Blocks Features to Use ---
+  - Row Layout Block         — for page sections
+  - Advanced Gallery Block   — for hospital galleries
+  - Video Popup Block        — for doctor/hospital video introductions
+  - Icon Block               — for specialty icons, facility icons
+  - Testimonial Block        — for patient testimonials
+  - Lottie Block             — optional, for animated medical icons
+  - Count Up Block           — for statistics counters (doctors, hospitals, etc.)
+  - Advanced Form Block      — alternative to CF7 (if needed)
+  - Tabs Block               — for organizing hospital/doctor info
+  - Accordion Block          — for FAQs
+  - Post Grid/Carousel Block — for displaying doctors, hospitals, blogs
+  - Info Box Block           — for feature highlights
+  - Call to Action Block     — for banners
+
+================================================================================
+SECTION 7: TEMPLATES & PAGE STRUCTURE
+================================================================================
+
+--- HOMEPAGE (Front Page) ---
+
+  SECTION 1 — Hero
+    Kadence Row Layout: full-width, background image (hospital interior),
+    dark overlay. Left side: headline "Your Health, Measured with Absolute
+    Precision", sub-text with doctor/hospital counts, CTA buttons
+    ("Find a Doctor" → /doctors, "Find a Hospital" → /hospitals).
+    Right side: Search card (tabs for Search Doctors / Search Hospitals)
+    using Kadence Form or embedded search form.
+
+  SECTION 2 — Statistics Bar
+    Kadence Row Layout with Count Up Blocks:
+    - Total Doctors count
+    - Total Hospitals count
+    - Total Specialties count
+    - Patient Satisfaction (99%)
+
+  SECTION 3 — Medical Specialties Grid
+    Kadence Post Grid (custom query: Specialties taxonomy terms display as
+    cards with icons). Link to doctors filtered by that specialty.
+
+  SECTION 4 — Featured Hospitals
+    Kadence Post Grid/Carousel: query Hospitals where
+    hospital_featured = true. Card layout with image, name, address,
+    rating stars, "View Details" button.
+
+  SECTION 5 — Featured Doctors
+    Kadence Post Grid/Carousel: query Doctors where
+    doctor_featured = true. Card layout with photo, name, specialties,
+    hospital, rating, consultation price, "Book Now" button.
+
+  SECTION 6 — Services / Care Sections
+    Custom Kadence Row Layout with icon cards showing care services:
+    Advanced Diagnostics, Surgical Excellence, Mental Wellness,
+    Telehealth & Home Care.
+
+  SECTION 7 — Emergency Support Banner
+    Kadence Call to Action block: 24/7 Emergency hotline number,
+    "Call Now" button.
+
+  SECTION 8 — How It Works
+    3-step process: Find Specialist → Instant Booking → Visit & Recover
+
+  SECTION 9 — Latest Blog Posts
+    Kadence Post Grid: 3 latest posts with category badge, title,
+    excerpt, "Read More" link.
+
+  SECTION 10 — Insurance Partners
+    Kadence Row Layout: logo bar of insurance companies.
+
+  SECTION 11 — Testimonial Carousel
+    Kadence Testimonial Block / Post Grid: query Testimonials where
+    testimonial_featured = true.
+
+  SECTION 12 — Final CTA
+    Kadence Call to Action: "Ready to Book Your Appointment?"
+
+--- HOSPITAL ARCHIVE ( /hospitals ) ---
+  Kadence Post Grid with Advanced Filtering:
+  - Search box (search hospital title + content)
+  - Filter by Location (taxonomy dropdown)
+  - "Featured Only" toggle
+  - Sort: Name, Rating, Beds, Latest
+  - Grid cards: image, name, address, rating, beds count, "View Details"
+  - Pagination (12 per page)
+
+--- HOSPITAL SINGLE ( /hospitals/{slug} ) ---
+  Kadence Single Post template:
+  - Header: Banner with hospital logo, name, address, rating, featured badge,
+    "View Doctors" button
+  - Quick Stats Row: Phone, Email, Beds, Year Established
+  - Main Content (2 columns):
+    LEFT:
+      - About Hospital (WYSIWYG content)
+      - Specialties (linked taxonomy terms)
+      - Facilities (grid of facility icons)
+      - Image Gallery (Kadence Advanced Gallery with lightbox)
+      - Video Tour Section (if hospital_video_url exists, show Kadence
+        Video Popup Block)
+      - Doctors at this Hospital (Kadence Post Grid querying Doctors
+        where doctor_hospital = current hospital)
+    RIGHT (sidebar):
+      - Contact Card: phone, email, address
+      - Contact Form 7 — Hospital Enquiry Form (embedded using the
+        hospital_contact_form_shortcode field)
+      - Featured badge (if featured)
+      - Quick Links
+
+--- DOCTOR ARCHIVE ( /doctors ) ---
+  Kadence Post Grid with Advanced Filtering:
+  - Search box (search doctor name + bio)
+  - Filter by Specialty (taxonomy dropdown)
+  - Filter by Hospital (post object dropdown)
+  - Filter by Gender (select Male/Female/All)
+  - "Featured Only" toggle
+  - Price Range: min/max consultation price inputs
+  - Sort: Rating (high-low), Price (low-high), Price (high-low), Name,
+    Latest
+  - Grid cards: photo, name, specialties, hospital, rating, price,
+    "View Profile" / "Book Now"
+  - Pagination (12 per page)
+
+--- DOCTOR SINGLE ( /doctors/{slug} ) ---
+  Kadence Single Post template:
+  - Header: Banner with profile photo, name, specialties, hospital name,
+    rating, consultation fee, "Book Now" button
+  - Main Content (2 columns):
+    LEFT:
+      - Appointment Booking Form (CF7 or Kadence Form embedded)
+      - About Doctor (bio WYSIWYG)
+      - Video Introduction (Kadence Video Popup Block if doctor_video_url)
+      - Specializations (specialty taxonomy terms as badges)
+      - Services Offered (service taxonomy terms as check list)
+      - Education & Qualifications (ACF repeater displayed as timeline/list)
+      - Hospital Information (linked hospital card with logo, address, rating)
+      - Contact Information (email, phone, address)
+      - Patient Testimonials (Kadence Post Grid querying Testimonials
+        where testimonial_doctor = current doctor)
+    RIGHT (sidebar):
+      - Booking Card (price, "Book Now" quick link, trust badges:
+        "100% Secure Booking", "Instant Confirmation", "Free Cancellation")
+      - Quick Info (gender, hospital, rating)
+      - Share Profile (social share buttons)
+
+--- SERVICES PAGE ( /services ) ---
+  Kadence Post Grid featuring all Service taxonomy terms as cards with
+  description and optional icon.
+
+--- LOCATIONS PAGE ( /locations ) ---
+  Hierarchical list / grid of Location taxonomy terms showing parent
+  locations and their children. Each location links to hospitals filtered
+  by that location.
+
+--- BLOG ARCHIVE ( /blog ) ---
+  Standard Kadence Blog layout with:
+  - Category filter sidebar
+  - Tag cloud
+  - Recent posts widget
+  - Video posts badge (if blog_video_url exists, show a "▶ Video" label)
+  - Search
+
+--- BLOG SINGLE ( /blog/{slug} ) ---
+  Standard Kadence Single Post with:
+  - Featured image
+  - Category badge
+  - Title, date, author
+  - Content with optional embedded video (if blog_video_url exists,
+    show video block at top)
+  - Tags
+  - Share buttons
+  - Author box
+  - Related posts (same category)
+  - Sidebar: categories, recent posts, tag cloud
+
+--- VIDEO LIBRARY PAGE ( /videos ) ---
+  Kadence Post Grid querying Videos CPT:
+  - Filter by Video Category
+  - Search
+  - Grid cards: thumbnail, play icon overlay, title, duration, category
+  - Click opens video in a lightbox/modal using Kadence Video Popup Block
+  - Pagination
+
+--- APPOINTMENT SUCCESS PAGE ---
+  Custom page with confirmation message. Can use CF7 redirect to this page
+  with dynamic parameters in URL.
+
+================================================================================
+SECTION 8: NAVIGATION & MENUS
+================================================================================
+
+--- Primary Menu ---
+  - Home
+  - Hospitals → /hospitals
+  - Doctors → /doctors
+  - Services → /services
+  - Locations → /locations
+  - Videos → /videos
+  - Blog → /blog
+  - Book Appointment (button-style link)
+
+--- Footer Menu ---
+  - Quick Links: Hospitals, Doctors, Services, Locations
+  - Patient Resources: Blog, FAQs, Insurance Info
+  - Contact: Phone, Email, Address (from Site Settings)
+
+--- Mega Menu (optional via Kadence) ---
+  Use Kadence's built-in mega menu support to create a dropdown with
+  specialties icons, featured doctors, etc.
+
+================================================================================
+SECTION 9: ROLE MANAGEMENT (via User Role Editor)
+================================================================================
+
+--- Roles to Create ---
+
+  1. Super Admin (already exists in WordPress)
+     - Full access to everything
+
+  2. Hospital Manager
+     - Can edit/publish/delete their assigned Hospitals only
+     - Can view/edit Doctors assigned to their hospital
+     - Can view/edit Testimonials
+     - Can view bookings from their hospital's enquiry form
+     - No access to plugins, themes, users, settings
+
+  3. Doctor
+     - Can view their own profile
+     - Can view appointments made to them
+     - No publishing rights
+
+  4. Editor
+     - Can manage Blog posts, categories, tags
+     - Can manage Testimonials
+     - Can manage Videos
+     - Can manage Services, Specialties, Facilities, Locations taxonomies
+     - Cannot manage plugins, themes, users, settings
+
+  5. Receptionist
+     - Can view/manage all appointments
+     - Can view Hospital and Doctor profiles (read-only)
+     - No publishing rights
+
+--- Capabilities Mapping (permissions) ---
+  Use User Role Editor plugin to assign capabilities per role. Examples:
+  - edit_hospitals, edit_others_hospitals, publish_hospitals, delete_hospitals
+  - edit_doctors, edit_others_doctors, publish_doctors, delete_doctors
+  - edit_testimonials, publish_testimonials, delete_testimonials
+  - edit_videos, publish_videos, delete_videos
+  - manage_categories, manage_specialty, manage_facility, etc.
+
+  For granular per-user access (e.g., a Hospital Manager can only edit
+  their own hospital), use the "Edit Author Slug" or "PublishPress
+  Permissions" plugin, or implement custom capabilities via code.
+
+================================================================================
+SECTION 10: SITE-WIDE FEATURES & INTEGRATIONS
+================================================================================
+
+--- Dynamic Site Settings ---
+  Use ACF Options Page to create a "Site Settings" page under WordPress
+  admin. Fields include:
+  - Logo, Favicon
+  - Site Title, App Name
+  - Contact: Phone, Email, Address
+  - Social Links: Facebook, Twitter, Instagram, YouTube, Pinterest
+  - Copyright text
+  - Analytics / tracking scripts (header/footer)
+  - Default appointment form CF7 shortcode
+
+--- SMTP Settings ---
+  Use WP Mail SMTP (lite) to configure:
+  - Mailer: SMTP (or SendGrid, Mailgun, etc.)
+  - Host, Port, Username, Password, Encryption
+  - From Name, From Email
+  - This ensures all CF7 emails, password resets, and notifications
+    are delivered reliably.
+
+--- SEO ---
+  Kadence Theme has built-in SEO support (title tags, meta descriptions,
+  Open Graph). Optionally install Rank Math SEO (free) for advanced
+  schema markup (MedicalBusiness, Physician schema).
+
+--- Schema Markup ---
+  Use Rank Math or a dedicated schema plugin to add:
+  - Hospital: MedicalBusiness / Hospital schema
+  - Doctor: Physician schema with specialty, hospital affiliation
+  - Blog: Article schema
+  - Testimonials: Review schema
+
+--- Performance ---
+  - Enable Kadence Theme's built-in Performance settings (disable
+    emojis, dashicons, etc.)
+  - Use a caching plugin: Flying Press, WP Rocket (paid), or
+    WP Super Cache (free)
+  - Optimize images via ShortPixel or Smush
+  - Enable CDN via Cloudflare
+
+--- Security ---
+  - Use Wordfence (free) or Solid Security (free)
+  - Limit login attempts
+  - Enable 2FA for admin users
+  - Regular backups via UpdraftPlus (free)
+
+================================================================================
+SECTION 11: DESIGN NOTES
+================================================================================
+
+--- Color Palette (Healthcare Theme) ---
+  - Primary Blue:       #005eb8
+  - Secondary Blue:     #004a8f
+  - Accent Green:       #22c55e  (available/confirmed)
+  - Warning:            #ffc107
+  - Surface:            #ffffff
+  - Surface Low:        #f6f8fc
+  - On Surface:         #1a1a2e
+  - On Surface Variant: #6b7280
+  - Outline:            #c2c6d4
+
+--- Typography ---
+  - Headings: Inter (sans-serif font weights 600-800)
+  - Body: Inter or system-ui, 16px base
+  - Use Kadence Theme Typography controls for heading hierarchy
+
+--- Card Design ---
+  - Cards: white background, rounded corners (0.75rem), subtle border
+    (1px solid rgba(194,198,212,0.3))
+  - Hover: slight lift (translateY -2px) with increased shadow
+  - Use Kadence's built-in card/box styling in Post Grid/Carousel blocks
+
+--- Responsive ---
+  - Kadence Theme is fully responsive out of the box
+  - On mobile: sticky bottom bar for "Book Appointment" CTA
+  - Reduce grid columns: 4 col → 2 col → 1 col on mobile
+  - Hero section: stack text and form vertically on mobile
+
+--- Animations ---
+  - Use Kadence Blocks reveal animations (fade up on scroll)
+  - Subtle hover effects on cards and buttons
+  - Floating background orbs on hero section (CSS-only)
+
+================================================================================
+SECTION 12: IMPLEMENTATION STEPS (BUILD ORDER)
+================================================================================
+
+PHASE 1 — Foundation
+  1. Install WordPress + Kadence Theme + all required plugins
+  2. Create CPTs (Hospital, Doctor, Testimonial, Video) via CPT UI
+  3. Create Taxonomies (Specialty, Facility, Service, Location,
+     Video Category) via CPT UI
+  4. Create all ACF Field Groups
+  5. Create ACF Options Page for Site Settings
+  6. Configure Kadence Theme (colors, typography, layout, header, footer)
+
+PHASE 2 — Templates
+  7. Build Kadence Single Post template for Hospitals
+  8. Build Kadence Single Post template for Doctors
+  9. Build Kadence Post Grid templates for Hospital Archive
+  10. Build Kadence Post Grid templates for Doctor Archive
+  11. Build Kadence Single Post template for Blog
+  12. Build Kadence Blog Archive template
+  13. Build Kadence Post Grid for Testimonials (displayed on Doctor pages)
+  14. Build Kadence Post Grid for Videos page
+  15. Build Services page, Locations page
+
+PHASE 3 — Homepage
+  16. Build full homepage with all sections listed above
+  17. Configure Kadence Post Grid queries for dynamic content
+
+PHASE 4 — Forms & Booking
+  18. Create CF7 Appointment Booking Form
+  19. Create CF7 Hospital Enquiry Form
+  20. Embed forms in appropriate templates
+  21. Set up email routing (appointment → doctor, enquiry → hospital)
+  22. Set up Flamingo for submission storage
+  23. Create Appointment Success page
+
+PHASE 5 — Users & Roles
+  24. Create custom roles via User Role Editor
+  25. Assign capabilities per role
+  26. Create sample admin, hospital manager, editor users
+
+PHASE 6 — Content & Testing
+  27. Create sample data: hospitals, doctors, specialties, facilities,
+      services, locations, testimonials, videos, blog posts
+  28. Test all forms (appointment booking, hospital enquiry)
+  29. Test all filters and search functionality
+  30. Test all user roles and permissions
+  31. Test responsive design (mobile, tablet, desktop)
+  32. Test page load speed and optimize
+
+PHASE 7 — Launch Prep
+  33. Configure SMTP (WP Mail SMTP)
+  34. Configure SEO (titles, meta descriptions, schema)
+  35. Configure security (firewall, login protection, backups)
+  36. Configure caching
+  37. Final QA pass
+
+================================================================================
+SECTION 13: SAMPLE CONTENT TYPES
+================================================================================
+
+--- Sample Specialties ---
+  Cardiology, Neurology, Orthopedics, Pediatrics, Dermatology,
+  Ophthalmology, Gastroenterology, Pulmonology, Psychiatry,
+  Radiology, Oncology, Urology, Endocrinology, Nephrology
+
+--- Sample Facilities ---
+  Emergency Room, ICU, NICU, Operation Theatre, Diagnostic Imaging,
+  Pharmacy, Blood Bank, Laboratory, Ambulance Service,
+  Outpatient Clinic, Maternity Ward, Physiotherapy
+
+--- Sample Services ---  
+  General Checkup, Health Screening, Vaccination, Dental Care,
+  Eye Examination, Physiotherapy, Nutrition Counseling,
+  Mental Health Counseling, Diagnostic Tests
+
+--- Sample Locations (hierarchical) ---
+  New York (parent)
+    Manhattan (child)
+    Brooklyn (child)
+    Queens (child)
+  Los Angeles (parent)
+    Downtown LA (child)
+    Beverly Hills (child)
+  Chicago (parent)
+  Houston (parent)
+  Miami (parent)
+
+--- Sample Education (repeater) ---
+  - MD, Harvard Medical School
+  - Residency in Cardiology, Johns Hopkins Hospital
+  - Fellowship in Interventional Cardiology, Cleveland Clinic
+
+================================================================================
+END OF PROMPT
+================================================================================

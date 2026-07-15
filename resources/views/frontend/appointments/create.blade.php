@@ -62,8 +62,8 @@
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb mb-0 justify-content-md-end">
                         <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-white">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('doctors.index') }}" class="text-white">Doctors</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('doctors.show', $doctor->slug) }}" class="text-white">{{ $doctor->full_name }}</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('front.doctors.index') }}" class="text-white">Doctors</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('front.doctors.show', $doctor->slug) }}" class="text-white">{{ $doctor->full_name }}</a></li>
                         <li class="breadcrumb-item active text-white">Book</li>
                     </ol>
                 </nav>

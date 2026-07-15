@@ -6,7 +6,19 @@
 <style>
     .page-header {
         background: linear-gradient(135deg, var(--mp-primary), var(--mp-secondary));
-        padding: 3rem 0;
+        padding: 4rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+    .page-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        border-radius: 50%;
     }
     .display-hero {
         font-size: clamp(2rem,4vw,3rem);
@@ -20,7 +32,7 @@
     }
     .hospital-card .hospital-img {
         width: 100%;
-        height: 200px;
+        height: 220px;
         object-fit: cover;
     }
     .view-toggle .btn {
@@ -32,6 +44,12 @@
         color: white;
         border-color: var(--mp-primary);
     }
+    .breadcrumb-item a {
+        color: rgba(255,255,255,0.85);
+    }
+    .breadcrumb-item.active {
+        color: white;
+    }
 </style>
 @endsection
 
@@ -40,14 +58,15 @@
 <section class="page-header">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-md-6">
-                <h1 class="text-white mb-0 display-hero">Hospitals</h1>
+            <div class="col-md-8">
+                <h1 class="text-white mb-2 display-hero"><i class="bi bi-building me-3"></i>Hospitals</h1>
+                <p class="text-white opacity-75 mb-0">Find the best hospitals near you</p>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-4 text-md-end">
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb mb-0 justify-content-md-end">
-                        <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-white">Home</a></li>
-                        <li class="breadcrumb-item active text-white">Hospitals</li>
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-white"><i class="bi bi-house me-1"></i>Home</a></li>
+                        <li class="breadcrumb-item active text-white"><i class="bi bi-building me-1"></i>Hospitals</li>
                     </ol>
                 </nav>
             </div>
@@ -58,7 +77,7 @@
 <!-- Search & Filter Section -->
 <section class="py-4 bg-surface-low">
     <div class="container">
-        <form action="{{ route('hospitals.index') }}" method="GET" class="filter-card">
+        <form action="{{ route('front.hospitals.index') }}" method="GET" class="filter-card">
             <div class="row g-3">
                 <div class="col-md-3">
                     <input type="text" name="search" class="form-control" placeholder="Search hospitals..." value="{{ request('search') }}">
@@ -100,7 +119,7 @@
             </div>
             @if(request()->anyFilled(['search', 'location', 'specialty', 'featured']))
             <div class="mt-3">
-                <a href="{{ route('hospitals.index') }}" class="btn btn-sm btn-outline-secondary">Clear All Filters</a>
+                <a href="{{ route('front.hospitals.index') }}" class="btn btn-sm btn-outline-secondary">Clear All Filters</a>
             </div>
             @endif
         </form>
@@ -176,7 +195,7 @@
                         </div>
                     </div>
                     <div class="card-footer bg-white border-top-0">
-                        <a href="{{ route('hospitals.show', $hospital->slug) }}" class="btn btn-primary w-100">View Details</a>
+                        <a href="{{ route('front.hospitals.show', $hospital->slug) }}" class="btn btn-primary w-100">View Details</a>
                     </div>
                 </div>
             </div>
@@ -185,14 +204,14 @@
                 <i class="bi bi-building display-1 text-muted"></i>
                 <h4 class="mt-3">No hospitals found</h4>
                 <p class="text-on-surface-variant">Try adjusting your search criteria</p>
-                <a href="{{ route('hospitals.index') }}" class="btn btn-primary">Clear Filters</a>
+                <a href="{{ route('front.hospitals.index') }}" class="btn btn-primary">Clear Filters</a>
             </div>
             @endforelse
         </div>
 
         <!-- Pagination -->
         <div class="mt-5">
-            {{ $hospitals->appends(request()->query())->links('components.pagination.tailwind') }}
+            {{ $hospitals->appends(request()->query())->links('components.pagination.bootstrap-5') }}
         </div>
     </div>
 </section>

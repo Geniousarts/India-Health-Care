@@ -81,35 +81,42 @@ class DoctorDataTable extends DataTable
             ->setTableId('doctor-table')
             ->columns($this->getColumns())
             ->minifiedAjax()
-            ->orderBy(0)
+             ->orderBy(0, 'asc')
             ->parameters([
                 'processing' => true,
                 'serverSide' => true,
-                'pageLength' => 25,
+                'pageLength' => 10,
                 'lengthMenu' => [10, 25, 50, 100],
                 'drawCallback' => 'function() { feather.replace(); }',
 
-                'dom' => "<'dt--top-section'<'row' ".
-                    "<'col-sm-12 col-md-6 d-flex justify-content-md-start justify-content-center'lB>".
-                    "<'col-sm-12 col-md-6 d-flex justify-content-md-end justify-content-center mt-md-0 mt-3'f>".
-                    '>>'.
-                    "<'table-responsive'tr>".
-                    "<'dt--bottom-section d-sm-flex justify-content-sm-between text-center' ".
-                    "<'dt--pages-count mb-sm-0 mb-3'i>".
-                    "<'dt--pagination'p>".
-                    '>',
+                'dom' => "<'dt--top-section'<'row'
+                    <'col-md-6'lB>
+                    <'col-md-6'f>
+                >>
+                <'table-responsive'tr>
+                <'dt--bottom-section d-flex justify-content-between'
+                    <'dt--pages-count'i>
+                    <'dt--pagination'p>
+                >",
 
                 'buttons' => [
-                    ['extend' => 'copy', 'className' => 'btn btn-sm btn-light'],
-                    ['extend' => 'csv', 'className' => 'btn btn-sm btn-light'],
+                    ['extend' => 'copy',  'className' => 'btn btn-sm btn-light'],
+                    ['extend' => 'csv',   'className' => 'btn btn-sm btn-light'],
                     ['extend' => 'excel', 'className' => 'btn btn-sm btn-light'],
                     ['extend' => 'print', 'className' => 'btn btn-sm btn-light'],
                 ],
 
-                'oLanguage' => [
-                    'sInfo' => 'Showing page _PAGE_ of _PAGES_',
-                    'sSearchPlaceholder' => 'Search...',
-                    'sLengthMenu' => 'Results : _MENU_',
+                'language' => [
+                    'info' => 'Showing _START_ to _END_ of _TOTAL_ entries',
+                    'infoEmpty' => 'Showing 0 to 0 of 0 entries',
+                    'infoFiltered' => '(filtered from _MAX_ total entries)',
+                    'lengthMenu' => 'Show _MENU_ entries',
+                    'search' => '',
+                    'searchPlaceholder' => 'Search...',
+                    'paginate' => [
+                        'previous' => '<i data-feather="arrow-left"></i>',
+                        'next' => '<i data-feather="arrow-right"></i>',
+                    ],
                 ],
             ]);
     }

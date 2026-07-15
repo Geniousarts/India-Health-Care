@@ -67,81 +67,43 @@ class HospitalDataTable extends DataTable
             ->setTableId('hospital-table')
             ->columns($this->getColumns())
             ->minifiedAjax()
-            ->orderBy(0)
+             ->orderBy(0, 'asc')
             ->parameters([
                 'processing' => true,
                 'serverSide' => true,
-                'pageLength' => 25,
+                'pageLength' => 10,
                 'lengthMenu' => [10, 25, 50, 100],
                 'drawCallback' => 'function() { feather.replace(); }',
 
-                // Custom DOM layout
-                'dom' =>
-                // Top section
-                "<'dt--top-section'<'row' ".
-                "<'col-sm-12 col-md-6 d-flex justify-content-md-start justify-content-center'lB>".
-                "<'col-sm-12 col-md-6 d-flex justify-content-md-end justify-content-center mt-md-0 mt-3'f>".
-                '>>'.
+                'dom' => "<'dt--top-section'<'row'
+                    <'col-md-6'lB>
+                    <'col-md-6'f>
+                >>
+                <'table-responsive'tr>
+                <'dt--bottom-section d-flex justify-content-between'
+                    <'dt--pages-count'i>
+                    <'dt--pagination'p>
+                >",
 
-                // Table
-                "<'table-responsive' tr>".
-
-                // Bottom section
-                "<'dt--bottom-section d-sm-flex justify-content-sm-between text-center' ".
-                "<'dt--pages-count mb-sm-0 mb-3'i>".
-                "<'dt--pagination'p>".
-                '>',
-
-                // Export Buttons
                 'buttons' => [
-                    [
-                        'extend' => 'copy',
-                        'className' => 'btn btn-sm btn-light',
-                    ],
-                    [
-                        'extend' => 'csv',
-                        'className' => 'btn btn-sm btn-light',
-                    ],
-                    [
-                        'extend' => 'excel',
-                        'className' => 'btn btn-sm btn-light',
-                    ],
-                    [
-                        'extend' => 'print',
-                        'className' => 'btn btn-sm btn-light',
-                    ],
+                    ['extend' => 'copy',  'className' => 'btn btn-sm btn-light'],
+                    ['extend' => 'csv',   'className' => 'btn btn-sm btn-light'],
+                    ['extend' => 'excel', 'className' => 'btn btn-sm btn-light'],
+                    ['extend' => 'print', 'className' => 'btn btn-sm btn-light'],
                 ],
 
-                // Custom language options
-                'oLanguage' => [
-                    'oPaginate' => [
-                        'sPrevious' => '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                        class="feather feather-arrow-left">
-                                        <line x1="19" y1="12" x2="5" y2="12"></line>
-                                        <polyline points="12 19 5 12 12 5"></polyline>
-                                    </svg>',
-                        'sNext' => '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                    class="feather feather-arrow-right">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>',
+                'language' => [
+                    'info' => 'Showing _START_ to _END_ of _TOTAL_ entries',
+                    'infoEmpty' => 'Showing 0 to 0 of 0 entries',
+                    'infoFiltered' => '(filtered from _MAX_ total entries)',
+                    'lengthMenu' => 'Show _MENU_ entries',
+                    'search' => '',
+                    'searchPlaceholder' => 'Search...',
+                    'paginate' => [
+                        'previous' => '<i data-feather="arrow-left"></i>',
+                        'next' => '<i data-feather="arrow-right"></i>',
                     ],
-                    'sInfo' => 'Showing page _PAGE_ of _PAGES_',
-                    'sSearch' => '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                    class="feather feather-search">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                </svg>',
-                    'sSearchPlaceholder' => 'Search...',
-                    'sLengthMenu' => 'Results : _MENU_',
                 ],
-                'pageLength' => 10,
             ]);
     }
 

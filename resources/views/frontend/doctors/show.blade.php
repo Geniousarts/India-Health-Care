@@ -245,7 +245,7 @@
                                     </span>
                                     <span class="text-on-surface-variant small">{{ $doctor->hospital->rating }} Rating</span>
                                 </div>
-                                <a href="{{ route('hospitals.show', $doctor->hospital->slug) }}" class="btn btn-sm btn-outline-primary mt-2">View Hospital</a>
+                                <a href="{{ route('front.hospitals.show', $doctor->hospital->slug) }}" class="btn btn-sm btn-outline-primary mt-2">View Hospital</a>
                             </div>
                         </div>
                     </div>
@@ -415,7 +415,7 @@
                         </div>
                     </div>
                     <div class="card-footer bg-white border-top-0">
-                        <a href="{{ route('doctors.show', $related->slug) }}" class="btn btn-outline-primary w-100">View Profile</a>
+                        <a href="{{ route('front.doctors.show', $related->slug) }}" class="btn btn-outline-primary w-100">View Profile</a>
                     </div>
                 </div>
             </div>

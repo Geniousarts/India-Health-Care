@@ -18,12 +18,12 @@ use Illuminate\Support\Facades\Route;
 
 // Frontend Routes
 Route::get('/', [FrontendController::class, 'index'])->name('home');
-Route::get('/hospitals', [FrontendController::class, 'hospitals'])->name('hospitals.index');
-Route::get('/hospitals/{slug}', [FrontendController::class, 'hospitalShow'])->name('hospitals.show');
-Route::get('/doctors', [FrontendController::class, 'doctors'])->name('doctors.index');
-Route::get('/doctors/{slug}', [FrontendController::class, 'doctorShow'])->name('doctors.show');
-Route::get('/services', [FrontendController::class, 'services'])->name('services.index');
-Route::get('/locations', [FrontendController::class, 'locations'])->name('locations.index');
+Route::get('/hospitals', [FrontendController::class, 'hospitals'])->name('front.hospitals.index');
+Route::get('/hospitals/{slug}', [FrontendController::class, 'hospitalShow'])->name('front.hospitals.show');
+Route::get('/doctors', [FrontendController::class, 'doctors'])->name('front.doctors.index');
+Route::get('/doctors/{slug}', [FrontendController::class, 'doctorShow'])->name('front.doctors.show');
+Route::get('/services', [FrontendController::class, 'services'])->name('front.services.index');
+Route::get('/locations', [FrontendController::class, 'locations'])->name('front.locations.index');
 
 // Blog Routes
 Route::get('/blog', [FrontendController::class, 'blogs'])->name('blogs.index');
