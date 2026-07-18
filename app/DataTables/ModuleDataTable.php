@@ -6,6 +6,7 @@ use App\Models\Module;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Column;
+use Illuminate\Support\Str;
 use Yajra\DataTables\Services\DataTable;
 
 class ModuleDataTable extends DataTable
@@ -16,13 +17,21 @@ class ModuleDataTable extends DataTable
             ->setRowClass(fn ($row) => 'module-'.$row->id)
             ->addColumn('status', function ($row) {
                 $name = 'module';
-                $badge = $row->status == 1 ? 'success' : 'danger';
-                $statusText = $row->status == 1 ? 'Active' : 'Deactive';
+                $badge = $row->status == 0 ? 'success' : 'danger';
+                $statusText = $row->status == 0 ? 'Active' : 'Deactive';
 
                 return '<button type="button"
                             onClick="statusFunction('.$row->id.', \''.$name.'\')"
                             class="shadow-none badge badge-light-'.$badge.' warning changestatus'.$row->id.' bs-tooltip"
                             data-toggle="tooltip" data-placement="top" title="Status">'.$statusText.'</button>';
+            })
+            ->addColumn('image', function ($row) {
+                 $small_img = !empty($module->image)
+                    ? explode('.', $row->image)[0] . '_thumb.' . explode('.', $row->image)[1]
+                    : '/upload/no_image.jpg';
+                return '<img class="wd-100 rounded-circle"
+                                                    src="' . $small_img . '"
+                                                    alt="image">';
             })
             ->addColumn('action', function ($row) {
                 $name = 'module';

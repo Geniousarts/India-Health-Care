@@ -81,7 +81,7 @@ class DoctorDataTable extends DataTable
             ->setTableId('doctor-table')
             ->columns($this->getColumns())
             ->minifiedAjax()
-             ->orderBy(0, 'asc')
+            ->orderBy(0, 'asc')
             ->parameters([
                 'processing' => true,
                 'serverSide' => true,

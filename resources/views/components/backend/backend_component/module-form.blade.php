@@ -10,6 +10,7 @@
                 <x-form.text-input name="name" :value="$module->name ?? ''" required placeholder="Name" />
                 <x-form.input-error :messages="$errors->get('name')" class="pt-3" />
             </div>
+
         </div>
         <div class="col-6">
             {{-- Heading Input --}}
@@ -17,27 +18,20 @@
                 <x-form.input-label for="heading" value="Heading" />
                 <x-form.text-input name="heading" :value="$module->heading ?? ''" required placeholder="Heading" />
             </div>
-
         </div>
     </div>
 
 
-    <div class="row">
-        <div class="col-12">
-            {{-- Link Input --}}
-            <div class="mb-3">
-                <x-form.input-label for="link" value="Link" />
-                <x-form.text-input name="link" :value="$module->link ?? ''" placeholder="Link" />
-            </div>
-        </div>
-        <div class="col-12">
-            {{-- Small Text Area --}}
-            <div class="mb-3">
-                <x-form.input-label for="small_text" value="Small text" />
-                <x-form.textarea name="small_text" :value="$module->small_text ?? ''" maxlength="255" rows="3"
-                    placeholder="Small Text" />
-            </div>
-        </div>
+    {{-- Link Input --}}
+    <div class="mb-3">
+        <x-form.input-label for="link" value="Link" />
+        <x-form.text-input name="link" :value="$module->link ?? ''" placeholder="Link" />
+    </div>
+
+    {{-- Small Text Area --}}
+    <div class="mb-3">
+        <x-form.input-label for="small_text" value="Small text" />
+        <x-form.textarea name="small_text" :value="$module->small_text ?? ''" maxlength="255" rows="3" placeholder="Small Text" />
     </div>
 
     {{-- Image Input --}}

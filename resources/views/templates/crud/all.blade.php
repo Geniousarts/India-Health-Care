@@ -20,6 +20,10 @@
 
                         <div class="table-responsive">
                              {{ $dataTable->table() }}
+                         <button type="button" data-type="{{ Str::title($name) }}" class="btn btn-danger mt-2"
+                            onclick="deleteAllFunction('{{ Str::title($name) }}')">
+                            Delete All
+                        </button>
                         </div>
                     </div>
                 </div>

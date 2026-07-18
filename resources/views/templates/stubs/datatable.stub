@@ -14,6 +14,12 @@ class {{ModelStudly}}DataTable extends DataTable
     {
         return (new EloquentDataTable($query))
             ->setRowClass(fn($row) => 'row-'.$row->id)
+             ->addColumn('checkbox', function ($row) {
+                return '<input type="checkbox" class="form-check-input row-checkbox" value="'.$row->id.'">';
+            })
+            ->addColumn('select_all', function () {
+                return '<input type="checkbox" class="form-check-input select-all" id="select-all">';
+            })
             ->addColumn('status', function ($row) {
                 $name = '{{ModelLower}}';
                 $badge = $row->status == 1 ? 'success' : 'danger';
@@ -24,6 +30,7 @@ class {{ModelStudly}}DataTable extends DataTable
                             class="shadow-none badge badge-light-'.$badge.' warning changestatus'.$row->id.' bs-tooltip"
                             data-toggle="tooltip" data-placement="top" title="Status">'.$statusText.'</button>';
             })
+
             ->addColumn('action', function ($row) {
                 $name = '{{ModelLower}}';
                 $edit = route('{{ModelLower}}.edit', $row->id);
@@ -36,7 +43,7 @@ class {{ModelStudly}}DataTable extends DataTable
                             <i data-feather="trash-2"></i>
                         </a>';
             })
-            ->rawColumns(['action', 'status'])
+            ->rawColumns(['checkbox', 'select_all', 'action', 'status'])
             ->setRowId('id');
     }
 
@@ -51,7 +58,7 @@ class {{ModelStudly}}DataTable extends DataTable
             ->setTableId('{{ModelLower}}-table')
             ->columns($this->getColumns())
             ->minifiedAjax()
-            ->orderBy(0, 'asc')
+            ->orderBy(1, 'asc')
             ->parameters([
                 'processing' => true,
                 'serverSide' => true,
@@ -78,6 +85,12 @@ class {{ModelStudly}}DataTable extends DataTable
     public function getColumns(): array
     {
         return [
+            Column::computed('select_all')
+                ->title('<input type="checkbox" class="form-check-input" id="select-all">')
+                ->searchable(false)
+                ->orderable(false)
+                ->width(50)
+                ->addClass('text-center select-all'),
 {{Columns}}
         ];
     }

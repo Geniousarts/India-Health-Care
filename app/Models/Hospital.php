@@ -47,6 +47,14 @@ class Hospital extends Model
     }
 
     /**
+     * Get Videos
+     */
+    public function videos()
+    {
+        return $this->morphMany(Video::class, 'type');
+    }
+
+    /**
      * Hospital specialties
      */
     public function specialties()

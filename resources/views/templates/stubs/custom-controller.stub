@@ -4,61 +4,89 @@ namespace App\Http\Controllers\Backend;
 
 use App\DataTables\{{ModelStudly}}DataTable;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Backend\Store{{ModelStudly}}Request;
-use App\Http\Requests\Backend\Update{{ModelStudly}}Request;
 use App\Models\{{ModelStudly}};
-use App\Services\{{ModelStudly}}Service;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\View\View;
+use App\Traits\CommonTrait;
+use Illuminate\Http\Request;
 
 class {{ModelStudly}}Controller extends Controller
 {
-    public function __construct(public {{ModelStudly}}Service $service)
-    {
-    }
+    use CommonTrait;
 
-    public function index({{ModelStudly}}DataTable $dataTable): mixed
+    /**
+     * Display a listing of the resource.
+     */
+    public function index({{ModelStudly}}DataTable $dataTable)
     {
+        $data = {{ModelStudly}}::get();
         return $dataTable->render('backend.{{ModelLower}}.all_{{ModelLower}}');
     }
 
-    public function create(): View
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
     {
         return view('backend.{{ModelLower}}.add_{{ModelLower}}');
     }
 
-    public function store(Store{{ModelStudly}}Request $request): RedirectResponse
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
     {
-        $this->service->create($request->validated());
+        $validated = $request->validate([
+            'name' => 'required',
+        ]);
 
-        return redirect()->route('{{RouteResource}}.index')->with([
+        {{ModelStudly}}::create([
+            'name' => $request->name,
+        ]);
+
+        $notification = [
             'message' => '{{ModelStudly}} Added Successfully',
             'alert-type' => 'success',
-        ]);
+        ];
+
+        return redirect()->back()->with($notification);
     }
 
-    public function edit({{ModelStudly}} ${{ModelLower}}): View
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit({{ModelStudly}} ${{ModelLower}})
     {
         return view('backend.{{ModelLower}}.edit_{{ModelLower}}', compact('{{ModelLower}}'));
     }
 
-    public function update(Update{{ModelStudly}}Request $request, {{ModelStudly}} ${{ModelLower}}): RedirectResponse
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, {{ModelStudly}} ${{ModelLower}})
     {
-        $this->service->update(${{ModelLower}}, $request->validated());
+        ${{ModelLower}}->update([
+            'name' => $request->name,
+        ]);
 
-        return redirect()->route('{{RouteResource}}.index')->with([
+        $notification = [
             'message' => '{{ModelStudly}} Updated Successfully',
             'alert-type' => 'success',
-        ]);
+        ];
+
+        return redirect()->back()->with($notification);
     }
 
-    public function destroy({{ModelStudly}} ${{ModelLower}}): RedirectResponse
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy({{ModelStudly}} ${{ModelLower}})
     {
-        $this->service->delete(${{ModelLower}});
+        ${{ModelLower}}->delete();
 
-        return redirect()->route('{{RouteResource}}.index')->with([
+        $notification = [
             'message' => '{{ModelStudly}} Deleted Successfully',
             'alert-type' => 'success',
-        ]);
+        ];
+
+        return redirect()->back()->with($notification);
     }
 }

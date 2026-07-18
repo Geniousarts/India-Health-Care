@@ -12,6 +12,7 @@ use App\Models\Specialty;
 use App\Traits\CommonTrait;
 use App\Traits\ImageGenTrait;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 class DoctorController extends Controller
@@ -28,6 +29,9 @@ class DoctorController extends Controller
     {
         $this->image_preset = ImagePresets::whereIn('id', [4, 12])->get();
         $this->image_preset_main = ImagePresets::find(14);
+         if (!File::exists($this->path)) {
+            File::makeDirectory($this->path, 0755, true, true);
+        }
     }
 
     public function index(DoctorDataTable $dataTable)

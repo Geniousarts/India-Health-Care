@@ -75,12 +75,18 @@ class Doctor extends Model
     {
         return Education::whereIn('id', $this->education_ids ?? []);
     }
-
+     /**
+     * Get Videos
+     */
+    public function videos()
+    {
+        return $this->morphMany(Video::class, 'type');
+    }
     /**
      * Full name accessor
      */
     public function getFullNameAttribute()
     {
-        return trim($this->first_name.' '.$this->middle_name.' '.$this->last_name);
+        return trim($this->first_name . ' ' . $this->middle_name . ' ' . $this->last_name);
     }
 }

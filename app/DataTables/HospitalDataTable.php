@@ -67,7 +67,7 @@ class HospitalDataTable extends DataTable
             ->setTableId('hospital-table')
             ->columns($this->getColumns())
             ->minifiedAjax()
-             ->orderBy(0, 'asc')
+            ->orderBy(0, 'asc')
             ->parameters([
                 'processing' => true,
                 'serverSide' => true,
