@@ -52,6 +52,7 @@ class SpecialtyController extends Controller
                     'slug' => Str::slug($request->name),
                     'icon' => $request->icon,
                     'color' => $request->color,
+                    'bg_color' => $request->bg_color,
                     'text' => $request->text,
                 ]);
             },
@@ -85,6 +86,7 @@ class SpecialtyController extends Controller
                     'slug' => Str::slug($request->name),
                     'icon' => $request->icon,
                     'color' => $request->color,
+                    'bg_color' => $request->bg_color,
                     'text' => $request->text,
                 ]);
             },

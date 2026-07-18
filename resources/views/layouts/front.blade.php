@@ -3,16 +3,13 @@
 
 <head>
     @php
-    $template = App\Models\SiteSetting::select(     
+    $template = App\Models\SiteSetting::select(
         'site_title',
-        'logo', 
-        'favicon',  
+        'logo',
+        'favicon',
         'email',
-        'support_phone',
-        'facebook',
-        'twitter',
-        'gplus',
-        'linkdin',
+        'phone',
+
          )->find(1);
     $menus=  App\Models\Menu::select('url','title','type')->active(0)->get();
     @endphp
@@ -28,23 +25,21 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- CSS here -->
-   
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins.css') }}">  
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/colors/sky.css') }}">
-   
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/custom.css') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    
+
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+	<link rel="stylesheet" href="{{ asset('frontend/assets/css/portal.css') }}" />
     @yield('style')
     <!-- End layout styles -->
 </head>
 
 <body>
     <div class="content-wrapper">
-  <!-- header-top area start -->
+
+		<div class="top-strip">India Healthcare is a patient-awareness and hospital outreach platform supporting treatment planning with leading hospitals in India.</div>
+
+		<!-- header-top area start -->
         <x-include.header-area :$template :$menus />
         <!-- header-top area end -->
 

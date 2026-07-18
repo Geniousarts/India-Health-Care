@@ -29,7 +29,7 @@ class ModuleController extends Controller
     /**
      * Display a listing of the resource.
      */
-     public function index(ModuleDataTable $dataTable)
+    public function index(ModuleDataTable $dataTable)
     {
         return $this->executeWithNotification(
             function () use ($dataTable) {
@@ -39,7 +39,6 @@ class ModuleController extends Controller
             'Failed to load modules.'
         );
     }
-
 
     /**
      * Show the form for creating a new resource.

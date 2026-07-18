@@ -19,6 +19,7 @@ class VideoController extends Controller
     public function index(VideoDataTable $dataTable)
     {
         $data = Video::get();
+
         return $dataTable->render('backend.video.all_video');
     }
 
@@ -28,6 +29,7 @@ class VideoController extends Controller
     public function create()
     {
         $hospitals = Hospital::where('status', 0)->pluck('name', 'id');
+
         return view('backend.video.add_video', compact('hospitals'));
     }
 
@@ -37,14 +39,14 @@ class VideoController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title'    => 'required|string|max:255',
-            'url'     => 'required',
+            'title' => 'required|string|max:255',
+            'url' => 'required',
             'type_id' => 'required|integer',
         ]);
 
         Video::create([
-            'title'    => $request->title,
-            'url'     => $request->url,
+            'title' => $request->title,
+            'url' => $request->url,
             'type_id' => $request->type_id,
         ]);
 
@@ -60,6 +62,7 @@ class VideoController extends Controller
     public function edit(Video $video)
     {
         $hospitals = Hospital::where('status', 0)->pluck('name', 'id');
+
         return view('backend.video.edit_video', compact('video', 'hospitals'));
     }
 
@@ -70,13 +73,13 @@ class VideoController extends Controller
     {
 
         $validated = $request->validate([
-            'title'    => 'required|string|max:255',
-            'url'     => 'required|url',
+            'title' => 'required|string|max:255',
+            'url' => 'required|url',
             'type_id' => 'required|integer',
         ]);
         $video->update([
-            'title'    => $request->title,
-            'url'     => $request->url,
+            'title' => $request->title,
+            'url' => $request->url,
             'type_id' => $request->type_id,
         ]);
 

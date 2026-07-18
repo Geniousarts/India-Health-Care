@@ -85,11 +85,8 @@ class Hospital extends Model
      */
     public function locations()
     {
-        return $this->belongsToMany(
-            Location::class,
-            'hospital_locations',
-            'hospital_id',
-            'location_id'
-        );
+        $ids = ! empty($this->location_ids) ? explode(',', $this->location_ids) : [];
+
+        return Location::whereIn('id', $ids);
     }
 }

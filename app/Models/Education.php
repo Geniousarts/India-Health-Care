@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Education extends Model
 {
+    protected $table = 'educations';
+
     // ✅ Use fillable instead of guarded (security best practice)
     protected $fillable = [
         'doctor_id',

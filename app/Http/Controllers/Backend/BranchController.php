@@ -9,8 +9,8 @@ use App\Models\Hospital;
 use App\Models\ImagePresets;
 use App\Traits\CommonTrait;
 use App\Traits\ImageGenTrait;
-use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 
 class BranchController extends Controller
 {
@@ -30,7 +30,7 @@ class BranchController extends Controller
         $this->image_preset = ImagePresets::whereIn('id', [4, 12])->get();
         $this->image_preset_main = ImagePresets::find(14);
 
-        if (!File::exists(public_path($this->path))) {
+        if (! File::exists(public_path($this->path))) {
             File::makeDirectory(public_path($this->path), 0755, true, true);
         }
     }
@@ -50,6 +50,7 @@ class BranchController extends Controller
     public function create()
     {
         $hospitals = Hospital::where('status', 0)->pluck('name', 'id');
+
         return view('backend.branch.add_branch', compact('hospitals'));
     }
 
@@ -59,10 +60,10 @@ class BranchController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name'         => 'required|string|max:100',
-            'image'        => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'address'      => 'nullable|string',
-            'hospital_id'  => 'nullable|exists:hospitals,id',
+            'name' => 'required|string|max:100',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'address' => 'nullable|string',
+            'hospital_id' => 'nullable|exists:hospitals,id',
         ]);
         $save_url = null;
         if ($request->hasFile('image')) {
@@ -94,6 +95,7 @@ class BranchController extends Controller
     public function edit(Branch $branch)
     {
         $hospitals = Hospital::where('status', 0)->pluck('name', 'id');
+
         return view('backend.branch.edit_branch', compact('branch', 'hospitals'));
     }
 
@@ -104,10 +106,10 @@ class BranchController extends Controller
     {
 
         $validated = $request->validate([
-            'name'         => 'required|string|max:100',
-            'image'        => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'address'      => 'nullable|string',
-            'hospital_id'  => 'nullable|exists:hospitals,id',
+            'name' => 'required|string|max:100',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'address' => 'nullable|string',
+            'hospital_id' => 'nullable|exists:hospitals,id',
         ]);
         $save_url = null;
         if ($request->hasFile('image')) {

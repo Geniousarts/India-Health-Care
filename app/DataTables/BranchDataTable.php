@@ -4,9 +4,9 @@ namespace App\DataTables;
 
 use App\Models\Branch;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Column;
-use Illuminate\Support\Str;
 use Yajra\DataTables\Services\DataTable;
 
 class BranchDataTable extends DataTable
@@ -14,18 +14,18 @@ class BranchDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->setRowClass(fn($row) => Str::snake(class_basename($row)) . '-' . $row->id)
-             ->addColumn('checkbox', function ($row) {
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
+            ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="form-check-input row-checkbox" value="'.$row->id.'">';
             })
             ->addColumn('select_all', function () {
                 return '<input type="checkbox" class="form-check-input select-all" id="select-all">';
             })
-              ->addColumn('hospital', function ($row) {
-                 return $row->hospital?->name ;
+            ->addColumn('hospital', function ($row) {
+                return $row->hospital?->name;
 
             })
-              ->addColumn('status', function ($row) {
+            ->addColumn('status', function ($row) {
                 $name = 'branch';
                 $badge = $row->status == 1 ? 'danger' : 'success';
                 $status = $row->status == 0 ? 'Active' : 'Deactive';
@@ -36,12 +36,13 @@ class BranchDataTable extends DataTable
                             data-toggle="tooltip" data-placement="top" title="Status"
                             data-original-title="Status">'.$status.'</button>';
             })
-              ->addColumn('image', function ($row) {
-                 $small_img = !empty($row->image)
-                    ? explode('.', $row->image)[0] . '_thumb.' . explode('.', $row->image)[1]
-                    : '/upload/no_image.jpg';
+            ->addColumn('image', function ($row) {
+                $small_img = ! empty($row->image)
+                   ? explode('.', $row->image)[0].'_thumb.'.explode('.', $row->image)[1]
+                   : '/upload/no_image.jpg';
+
                 return '<img class="wd-100 rounded-circle"
-                                                    src="' . $small_img . '"
+                                                    src="'.$small_img.'"
                                                     alt="image">';
             })
             ->addColumn('action', function ($row) {
@@ -80,8 +81,8 @@ class BranchDataTable extends DataTable
                 'buttons' => [
                     ['extend' => 'copy', 'className' => 'btn btn-sm btn-light'],
                     ['extend' => 'csv',  'className' => 'btn btn-sm btn-light'],
-                    ['extend' => 'excel','className' => 'btn btn-sm btn-light'],
-                    ['extend' => 'print','className' => 'btn btn-sm btn-light'],
+                    ['extend' => 'excel', 'className' => 'btn btn-sm btn-light'],
+                    ['extend' => 'print', 'className' => 'btn btn-sm btn-light'],
                 ],
                 'oLanguage' => [
                     'oPaginate' => [

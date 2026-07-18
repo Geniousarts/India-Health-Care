@@ -29,6 +29,10 @@ Route::get('/locations', [FrontendController::class, 'locations'])->name('front.
 Route::get('/blog', [FrontendController::class, 'blogs'])->name('blogs.index');
 Route::get('/blog/{slug}', [FrontendController::class, 'blogShow'])->name('blogs.show');
 
+// Specialties & Contact Routes
+Route::get('/specialties', [FrontendController::class, 'specialties'])->name('front.specialties');
+Route::get('/contact', [FrontendController::class, 'contact'])->name('front.contact');
+
 // Search Route
 Route::get('/search', [FrontendController::class, 'search'])->name('search');
 

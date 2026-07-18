@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('slug');
             $table->string('icon')->nullable();
             $table->string('color')->nullable();
+            $table->string('bg_color')->nullable();
             $table->text('text')->nullable();
             $table->boolean('status')->default(0);
             $table->timestamp('created_at')->useCurrent();

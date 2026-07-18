@@ -56,7 +56,7 @@ class GenerateModelsWithMigration extends Command
             // Keep currently active behavior and include UI generation for add/edit form flow.
             $this->call('make:model', ['name' => $meta['studly']]);
             $this->generateController($meta);
-          //  $this->generateApiController($meta);
+            //  $this->generateApiController($meta);
             $this->generateBladeFiles($meta);
             $this->generateComponent($meta, $fields);
             $this->appendRoutes($meta);
@@ -94,7 +94,7 @@ class GenerateModelsWithMigration extends Command
 
         $templateSource = base_path($this->crudTemplateDir);
 
-        if (!File::isDirectory($templateSource)) {
+        if (! File::isDirectory($templateSource)) {
             $this->error("Blade template directory not found at: {$templateSource}");
 
             return;
@@ -106,7 +106,7 @@ class GenerateModelsWithMigration extends Command
             $templateName = Str::before(basename($file), '.blade.php');
             $destPath = "{$targetDir}/{$templateName}_{$meta['lower']}.blade.php";
 
-            if (File::exists($destPath) && !$this->option('force')) {
+            if (File::exists($destPath) && ! $this->option('force')) {
                 $this->warn("Blade exists: {$templateName}, skipping");
 
                 continue;
@@ -128,13 +128,13 @@ class GenerateModelsWithMigration extends Command
         $path = base_path("{$this->controllerDir}/{$meta['studly']}Controller.php");
         $stub = base_path("{$this->stubDir}/custom-controller.stub");
 
-        if (File::exists($path) && !$this->option('force')) {
+        if (File::exists($path) && ! $this->option('force')) {
             $this->warn('Controller exists, skipping');
 
             return;
         }
 
-        if (!File::exists($stub)) {
+        if (! File::exists($stub)) {
             $this->error("Controller stub missing at: {$stub}");
 
             return;
@@ -154,12 +154,12 @@ class GenerateModelsWithMigration extends Command
     protected function generateDataTable(array $meta, array $fields): void
     {
         $path = base_path("{$this->dataTableDir}/{$meta['studly']}DataTable.php");
-        if (File::exists($path) && !$this->option('force')) {
+        if (File::exists($path) && ! $this->option('force')) {
             return;
         }
 
         $stub = base_path("{$this->stubDir}/datatable.stub");
-        if (!File::exists($stub)) {
+        if (! File::exists($stub)) {
             return;
         }
 
@@ -194,7 +194,7 @@ class GenerateModelsWithMigration extends Command
         ]);
 
         $file = $this->getLastMigrationFile();
-        if (!$file || !File::exists($file)) {
+        if (! $file || ! File::exists($file)) {
             $this->warn('Migration file was not found after generation.');
 
             return;
@@ -229,14 +229,14 @@ class GenerateModelsWithMigration extends Command
             $type = $field['type'];
             $opt = $field['options'] ?? [];
 
-            $col = "\$table->{$type}('{$name}'" . (isset($opt['maxLength']) ? ", {$opt['maxLength']}" : '') . ')';
-            if (!empty($opt['nullable'])) {
+            $col = "\$table->{$type}('{$name}'".(isset($opt['maxLength']) ? ", {$opt['maxLength']}" : '').')';
+            if (! empty($opt['nullable'])) {
                 $col .= '->nullable()';
             }
-            if (!empty($opt['unique'])) {
+            if (! empty($opt['unique'])) {
                 $col .= '->unique()';
             }
-            if (!empty($opt['useCurrent'])) {
+            if (! empty($opt['useCurrent'])) {
                 $col .= '->useCurrent()';
             }
             if (array_key_exists('default', $opt)) {
@@ -246,14 +246,14 @@ class GenerateModelsWithMigration extends Command
             $lines[] = "            {$col};";
         }
 
-        return implode("\n", $lines) . "\n";
+        return implode("\n", $lines)."\n";
     }
 
     protected function generateComponent(array $meta, array $fields): void
     {
         $path = base_path("{$this->componentViewDir}/{$meta['singular_snake']}-form.blade.php");
 
-        if (File::exists($path) && !$this->option('force')) {
+        if (File::exists($path) && ! $this->option('force')) {
             $this->warn('Component exists, skipping');
 
             return;
@@ -262,7 +262,7 @@ class GenerateModelsWithMigration extends Command
         $generatedFieldsHtml = $this->buildFormFields($fields, $meta);
 
         $stubFile = base_path("{$this->stubDir}/component-form.stub");
-        if (!File::exists($stubFile)) {
+        if (! File::exists($stubFile)) {
             $this->error("Stub missing: {$stubFile}");
 
             return;
@@ -296,7 +296,7 @@ class GenerateModelsWithMigration extends Command
     protected function buildFormFields(array $fields, array $meta): string
     {
         $stubPath = base_path("{$this->stubDir}/form-input.stub");
-        if (!File::exists($stubPath)) {
+        if (! File::exists($stubPath)) {
             return '<!-- form-input.stub missing -->';
         }
 
@@ -326,7 +326,7 @@ class GenerateModelsWithMigration extends Command
                 ['{{field}}', '{{label}}', '{{input}}'],
                 [$name, $label, $input],
                 $fieldStub
-            ) . "\n";
+            )."\n";
         }
 
         return $outputHtml;
@@ -335,14 +335,14 @@ class GenerateModelsWithMigration extends Command
     protected function getLastMigrationFile(): ?string
     {
         $files = glob(database_path('migrations/*.php')) ?: [];
-        usort($files, static fn(string $a, string $b): int => filemtime($b) <=> filemtime($a));
+        usort($files, static fn (string $a, string $b): int => filemtime($b) <=> filemtime($a));
 
         return $files[0] ?? null;
     }
 
     protected function ensureDirectoryExists(string $path): void
     {
-        if (!File::exists($path)) {
+        if (! File::exists($path)) {
             File::makeDirectory($path, 0755, true);
         }
     }
@@ -353,7 +353,7 @@ class GenerateModelsWithMigration extends Command
         $permissions = [];
 
         foreach ($actions as $action) {
-            $permissionName = strtolower($model) . '.' . $action;
+            $permissionName = strtolower($model).'.'.$action;
             $permission = Permission::firstOrCreate(['name' => $permissionName, 'group_name' => strtolower($model)]);
             $permissions[] = $permission;
         }
@@ -363,7 +363,7 @@ class GenerateModelsWithMigration extends Command
         if ($user && $user->roles) {
             foreach ($user->roles as $role) {
                 $role->givePermissionTo($permissions);
-                $this->info('Permissions assigned to role: ' . $role->name);
+                $this->info('Permissions assigned to role: '.$role->name);
             }
         } else {
             $this->warn('No authenticated user or user role found.');
@@ -377,13 +377,13 @@ class GenerateModelsWithMigration extends Command
         $path = base_path("{$this->apiControllerDir}/{$meta['studly']}ApiController.php");
         $stub = base_path("{$this->stubDir}/api-controller.stub");
 
-        if (File::exists($path) && !$this->option('force')) {
+        if (File::exists($path) && ! $this->option('force')) {
             $this->warn('API Controller exists, skipping');
 
             return;
         }
 
-        if (!File::exists($stub)) {
+        if (! File::exists($stub)) {
             $this->error("API Controller stub missing at: {$stub}");
 
             return;
@@ -410,8 +410,8 @@ class GenerateModelsWithMigration extends Command
 
         if (File::exists($webPath)) {
             $webContent = File::get($webPath);
-            if (!str_contains($webContent, "{$meta['studly']}Controller")) {
-                File::append($webPath, "\n" . $webRouteString);
+            if (! str_contains($webContent, "{$meta['studly']}Controller")) {
+                File::append($webPath, "\n".$webRouteString);
                 $this->info('Web route added.');
                 $routesChanged = true;
             }
@@ -423,8 +423,8 @@ class GenerateModelsWithMigration extends Command
             $apiRouteString = "Route::apiResource('{$meta['route_resource']}', {$apiController});";
 
             $apiContent = File::get($apiPath);
-            if (!str_contains($apiContent, "{$meta['studly']}ApiController")) {
-                File::append($apiPath, "\n" . $apiRouteString);
+            if (! str_contains($apiContent, "{$meta['studly']}ApiController")) {
+                File::append($apiPath, "\n".$apiRouteString);
                 $this->info('API route added.');
                 $routesChanged = true;
             }

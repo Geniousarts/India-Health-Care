@@ -34,6 +34,15 @@
                 <x-form.input-error :messages="$errors->get('color')" class="mt-2" />
             </div>
         </div>
+         <div class="col-4">
+            {{-- Color --}}
+            <div class="mb-3">
+                <x-form.input-label for="bg_color" value="Background Color Code" />
+                <x-form.text-input name="bg_color" :value="$specialty->bg_color ?? ''"
+                    placeholder="Hex code or color name (e.g., #ff0000)" />
+                <x-form.input-error :messages="$errors->get('bg_color')" class="mt-2" />
+            </div>
+        </div>
     </div>
     {{-- Description --}}
     <div class="mb-3">

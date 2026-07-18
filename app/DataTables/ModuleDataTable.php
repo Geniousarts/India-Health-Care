@@ -6,7 +6,6 @@ use App\Models\Module;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Column;
-use Illuminate\Support\Str;
 use Yajra\DataTables\Services\DataTable;
 
 class ModuleDataTable extends DataTable
@@ -26,11 +25,12 @@ class ModuleDataTable extends DataTable
                             data-toggle="tooltip" data-placement="top" title="Status">'.$statusText.'</button>';
             })
             ->addColumn('image', function ($row) {
-                 $small_img = !empty($module->image)
-                    ? explode('.', $row->image)[0] . '_thumb.' . explode('.', $row->image)[1]
-                    : '/upload/no_image.jpg';
+                $small_img = ! empty($module->image)
+                   ? explode('.', $row->image)[0].'_thumb.'.explode('.', $row->image)[1]
+                   : '/upload/no_image.jpg';
+
                 return '<img class="wd-100 rounded-circle"
-                                                    src="' . $small_img . '"
+                                                    src="'.$small_img.'"
                                                     alt="image">';
             })
             ->addColumn('action', function ($row) {

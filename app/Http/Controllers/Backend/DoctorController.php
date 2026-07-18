@@ -29,7 +29,7 @@ class DoctorController extends Controller
     {
         $this->image_preset = ImagePresets::whereIn('id', [4, 12])->get();
         $this->image_preset_main = ImagePresets::find(14);
-         if (!File::exists($this->path)) {
+        if (! File::exists($this->path)) {
             File::makeDirectory($this->path, 0755, true, true);
         }
     }

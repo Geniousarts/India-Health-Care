@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Branch extends Model
 {
     public $timestamps = false;
+
     protected $fillable = [
         'name',
         'image',
@@ -14,7 +15,6 @@ class Branch extends Model
         'hospital_id',
         'status',
     ];
-
 
     public function hospital()
     {

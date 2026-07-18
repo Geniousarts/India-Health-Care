@@ -84,9 +84,25 @@ class SettingController extends Controller
 
         $siteSetting->update([
             'site_title' => $validated['site_title'],
-            'phone' => $validated['support_phone'] ?? null,
             'app_name' => $validated['app_name'],
+            'phone' => $validated['phone'] ?? null,
             'email' => $validated['email'] ?? null,
+            'address' => $validated['address'] ?? null,
+
+            'meta_description' => $validated['meta_description'] ?? null,
+            'meta_keywords' => $validated['meta_keywords'] ?? null,
+            'about' => $validated['about'] ?? null,
+
+            'facebook' => $validated['facebook'] ?? null,
+            'twitter' => $validated['twitter'] ?? null,
+            'instagram' => $validated['instagram'] ?? null,
+            'youtube' => $validated['youtube'] ?? null,
+            'pinterest' => $validated['pinterest'] ?? null,
+
+            'copywrite' => $validated['copywrite'] ?? null,
+            'pagination' => $validated['pagination'] ?? 10,
+            'script' => $validated['script'] ?? null,
+
             'logo' => $logo,
             'favicon' => $favicon,
         ]);

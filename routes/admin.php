@@ -70,12 +70,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::post('/locations/status', [LocationController::class, 'StatusUpdate'])->middleware('can:locations.status')->name('locations.status');
     Route::post('/locations/delete', [LocationController::class, 'Delete'])->middleware('can:locations.delete')->name('locations.delete');
 
-     // Videos All Routes
+    // Videos All Routes
     Route::resource('videos', VideoController::class)->middleware('can:video.index, video.create, videos.update');
     Route::post('/videos/status', [VideoController::class, 'StatusUpdate'])->middleware('can:video.status')->name('video.status');
     Route::post('/videos/delete', [VideoController::class, 'Delete'])->middleware('can:video.delete')->name('video.delete');
 
-     // Branchs All Routes
+    // Branchs All Routes
     Route::resource('branchs', BranchController::class)->middleware('can:branch.index, branch.create, branch.update');
     Route::post('/branchs/status', [BranchController::class, 'StatusUpdate'])->middleware('can:branch.status')->name('branch.status');
     Route::post('/branchs/delete', [BranchController::class, 'Delete'])->middleware('can:branch.delete')->name('branch.delete');
@@ -201,6 +201,6 @@ Route::get('/admin/logout', [AdminController::class, 'AdminLogout'])->name('admi
 
 Route::resource('facilities', FacilityController::class);
 
-Route::resource('videos', \App\Http\Controllers\Backend\VideoController::class);
+Route::resource('videos', VideoController::class);
 
-Route::resource('branches', \App\Http\Controllers\Backend\BranchController::class);
+Route::resource('branches', BranchController::class);

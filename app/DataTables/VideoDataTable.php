@@ -4,9 +4,9 @@ namespace App\DataTables;
 
 use App\Models\Video;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Column;
-use Illuminate\Support\Str;
 use Yajra\DataTables\Services\DataTable;
 
 class VideoDataTable extends DataTable
@@ -14,9 +14,9 @@ class VideoDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->setRowClass(fn($row) => Str::snake(class_basename($row)) . '-' . $row->id)
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
             ->addColumn('checkbox', function ($row) {
-                return '<input type="checkbox" class="form-check-input row-checkbox" value="' . $row->id . '">';
+                return '<input type="checkbox" class="form-check-input row-checkbox" value="'.$row->id.'">';
             })
             ->addColumn('select_all', function () {
                 return '<input type="checkbox" class="form-check-input select-all" id="select-all">';
@@ -37,11 +37,11 @@ class VideoDataTable extends DataTable
                 $name = 'video';
                 $edit = route('videos.edit', $row->id);
 
-                return '<a href="' . $edit . '" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" title="Edit">
+                return '<a href="'.$edit.'" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" title="Edit">
                             <i data-feather="edit"></i>
                         </a>
-                        <a href="javascript:void(0)" onClick="deleteFunction(' . $row->id . ', \'' . $name . '\')"
-                           class="action-btn btn-edit bs-tooltip delete' . $row->id . '" data-toggle="tooltip" title="Delete">
+                        <a href="javascript:void(0)" onClick="deleteFunction('.$row->id.', \''.$name.'\')"
+                           class="action-btn btn-edit bs-tooltip delete'.$row->id.'" data-toggle="tooltip" title="Delete">
                             <i data-feather="trash-2"></i>
                         </a>';
             })

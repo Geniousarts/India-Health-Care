@@ -11,6 +11,7 @@ use App\Models\Facility;
 use App\Models\Hospital;
 use App\Models\Location;
 use App\Models\Service;
+use App\Models\SiteSetting;
 use App\Models\Specialty;
 use Illuminate\Http\Request;
 
@@ -18,31 +19,32 @@ class FrontendController extends Controller
 {
     public function index()
     {
-        // Get featured hospitals first, then top rated if no featured
-        $featuredHospitals = Hospital::orderByDesc('featured')
-            ->orderByDesc('rating')
-            ->take(6)
-            ->get();
+        $template = SiteSetting::find(1);
+        // // Get featured hospitals first, then top rated if no featured
+        // $featuredHospitals = Hospital::orderByDesc('featured')
+        //     ->orderByDesc('rating')
+        //     ->take(6)
+        //     ->get();
 
-        // Get featured doctors first, then top rated if no featured
-        $featuredDoctors = Doctor::with('hospital')
-            ->orderByDesc('featured')
-            ->orderByDesc('rating')
-            ->take(8)
-            ->get();
+        // // Get featured doctors first, then top rated if no featured
+        // $featuredDoctors = Doctor::with('hospital')
+        //     ->orderByDesc('featured')
+        //     ->orderByDesc('rating')
+        //     ->take(8)
+        //     ->get();
 
-        $specialties = Specialty::where('status', 0)
-            ->latest()
-            ->take(12)
-            ->get();
+        // $specialties = Specialty::where('status', 0)
+        //     ->latest()
+        //     ->take(12)
+        //     ->get();
 
-        $locations = Location::where('status', 0)
-            ->latest()
-            ->take(8)
-            ->get();
+        // $locations = Location::where('status', 0)
+        //     ->latest()
+        //     ->take(8)
+        //     ->get();
 
-        $hospitalsCount = Hospital::where('status', 0)->count();
-        $doctorsCount = Doctor::where('status', 0)->count();
+        // $hospitalsCount = Hospital::where('status', 0)->count();
+        // $doctorsCount = Doctor::where('status', 0)->count();
         $specialtiesCount = Specialty::where('status', 0)->count();
 
         $recentBlogs = Blog::where('status', 0)
@@ -51,12 +53,12 @@ class FrontendController extends Controller
             ->get();
 
         return view('frontend.home', compact(
-            'featuredHospitals',
-            'featuredDoctors',
-            'specialties',
-            'locations',
-            'hospitalsCount',
-            'doctorsCount',
+            // 'featuredHospitals',
+            // 'featuredDoctors',
+            // 'specialties',
+            // 'locations',
+            // 'hospitalsCount',
+            'template',
             'specialtiesCount',
             'recentBlogs'
         ));
@@ -241,7 +243,7 @@ class FrontendController extends Controller
         $tags = Blogtag::where('status', 0)->get();
         $recentBlogs = Blog::where('status', 0)->latest()->take(5)->get();
 
-        return view('frontend.blogs.index', compact('blogs', 'categories', 'tags', 'recentBlogs'));
+        return view('frontend.blog', compact('blogs', 'categories', 'tags', 'recentBlogs'));
     }
 
     public function blogShow($slug)
@@ -258,7 +260,19 @@ class FrontendController extends Controller
         $categories = Blogcategory::where('status', 0)->get();
         $recentBlogs = Blog::where('status', 0)->latest()->take(5)->get();
 
-        return view('frontend.blogs.show', compact('blog', 'relatedBlogs', 'categories', 'recentBlogs'));
+        return view('frontend.blog-details', compact('blog', 'relatedBlogs', 'categories', 'recentBlogs'));
+    }
+
+    public function specialties()
+    {
+        $specialties = Specialty::where('status', 0)->get();
+
+        return view('frontend.specialties', compact('specialties'));
+    }
+
+    public function contact()
+    {
+        return view('frontend.contact');
     }
 
     public function search(Request $request)
