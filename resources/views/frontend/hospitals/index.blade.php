@@ -1,5 +1,5 @@
 <x-front-layout>
-    @section('title', 'Browse Hospitals — ' . ($template->site_title ?? ''))
+    @section('title', 'Browse Hospitals — ' . config('app.name') ?? '')
 
     <section class="portal-hero">
         <div class="hero-orb"></div>
@@ -28,12 +28,49 @@
                                 <input type="text" class="form-control" name="search" value="{{ request('search') }}" placeholder="Hospital name or city..." />
                             </div>
                             <div class="filter-section">
+                                <h6 class="filter-label">Location</h6>
+                                <select class="form-select" name="location">
+                                    <option value="">All Locations</option>
+                                    @foreach ($locations as $location)
+                                        <option value="{{ $location->id }}" @selected(request('location') == $location->id)>{{ $location->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="filter-section">
+                                <h6 class="filter-label">Specialty</h6>
+                                <select class="form-select" name="specialty">
+                                    <option value="">All Specialties</option>
+                                    @foreach ($specialties as $specialty)
+                                        <option value="{{ $specialty->id }}" @selected(request('specialty') == $specialty->id)>{{ $specialty->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="filter-section">
+                                <h6 class="filter-label">Min Rating</h6>
+                                <select class="form-select" name="min_rating">
+                                    <option value="">Any Rating</option>
+                                    <option value="4" @selected(request('min_rating') == 4)>4+ stars</option>
+                                    <option value="3" @selected(request('min_rating') == 3)>3+ stars</option>
+                                    <option value="2" @selected(request('min_rating') == 2)>2+ stars</option>
+                                </select>
+                            </div>
+                            <div class="filter-section">
+                                <h6 class="filter-label">Bed Capacity</h6>
+                                <select class="form-select" name="min_beds">
+                                    <option value="">Any Size</option>
+                                    <option value="500" @selected(request('min_beds') == 500)>500+ Beds</option>
+                                    <option value="200" @selected(request('min_beds') == 200)>200+ Beds</option>
+                                    <option value="100" @selected(request('min_beds') == 100)>100+ Beds</option>
+                                    <option value="50" @selected(request('min_beds') == 50)>50+ Beds</option>
+                                </select>
+                            </div>
+                            <div class="filter-section">
                                 <h6 class="filter-label">Sort By</h6>
                                 <select class="form-select" name="sort">
                                     <option value="">Latest</option>
                                     <option value="rating" @selected(request('sort') === 'rating')>Rating</option>
                                     <option value="name" @selected(request('sort') === 'name')>Name (A-Z)</option>
-                                    <option value="beds" @selected(request('sort') === 'beds')>Beds</option>
+                                    <option value="beds" @selected(request('sort') === 'beds')>Bed Capacity</option>
                                 </select>
                             </div>
                             <div class="filter-section">

@@ -13,13 +13,13 @@
     <x-home.hero />
     <x-home.doctors :$doctors />
     <x-home.hospitals :$hospitals />
-     <x-home.specialty :$specialties />
+    <x-home.specialty :$specialties />
     {{-- <x-home.home-why-choose />
     <x-home.home-logos :$brands />
     <x-home.home-values />
     <x-home.home-service :$categories />
     <x-home.home-testimonials :$testimonials /> --}}
-     <x-home.blog  :blogs='$recentBlogs' />
+    <x-home.blog :blogs='$recentBlogs' />
 
     {{-- <x-home.home-call   /> --}}
     @section('script')

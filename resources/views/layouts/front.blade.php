@@ -3,20 +3,13 @@
 
 <head>
     @php
-    $template = App\Models\SiteSetting::select(
-        'site_title',
-        'logo',
-        'favicon',
-        'email',
-        'phone',
-
-         )->find(1);
+    $template = App\Models\SiteSetting::find(1);
     $menus=  App\Models\Menu::select('url','title','type')->active(0)->get();
     @endphp
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <!-- Place favicon.ico in the root directory -->
-    <title>@yield('title') </title>
+    <title>@yield('title')</title>
     <meta name="description" content="@yield('meta_description')" />
     <meta name="keywords" content="@yield('meta_keywords')" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,7 +41,7 @@
 
     </div>
         <!-- footer area start -->
-        <x-include.footer-area></x-include.footer-area>
+        <x-include.footer-area :$template></x-include.footer-area>
         <!-- footer area end -->
 
              <!-- Extra js for this page -->

@@ -1,5 +1,5 @@
 <x-front-layout>
-    @section('title', $blog->post_title . ' — Health Blog')
+    @section('title', $blog->post_title .'-'. (config('app.name') ?? ''))
     @section('meta_description', Str::limit(strip_tags($blog->short_descp), 160))
 
     <section class="portal-hero">

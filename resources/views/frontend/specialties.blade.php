@@ -1,5 +1,5 @@
 <x-front-layout>
-    @section('title', 'Medical Specialties — ' . ($template->site_title ?? ''))
+    @section('title', 'Medical Specialties — ' . (config('app.name') ?? ''))
 
     @php
         $colorPalette = [

@@ -116,6 +116,7 @@
             </div>
             <!--  BEGIN FOOTER  -->
             @include('admin.body.footer')
+
             <!--  END FOOTER  -->
         </div>
         <!--  END CONTENT AREA  -->

@@ -68,12 +68,21 @@ class FrontendController extends Controller
     {
         $hospitals = Hospital::where('status', 0)
             ->when($request->search, function ($query) use ($request) {
-                $query->where('name', 'like', '%'.$request->search.'%')
-                    ->orWhere('address', 'like', '%'.$request->search.'%')
-                    ->orWhere('short_description', 'like', '%'.$request->search.'%');
+                $query->where('name', 'like', '%' . $request->search . '%')
+                    ->orWhere('address', 'like', '%' . $request->search . '%')
+                    ->orWhere('short_description', 'like', '%' . $request->search . '%');
             })
             ->when($request->location, function ($query) use ($request) {
-                $query->where('location_ids', 'like', '%'.$request->location.'%');
+                $query->where('location_ids', 'like', '%' . $request->location . '%');
+            })
+            ->when($request->specialty, function ($query) use ($request) {
+                $query->where('specialty_ids', 'like', '%' . $request->specialty . '%');
+            })
+            ->when($request->min_rating, function ($query) use ($request) {
+                $query->where('rating', '>=', $request->min_rating);
+            })
+            ->when($request->min_beds, function ($query) use ($request) {
+                $query->where('number_of_beds', '>=', $request->min_beds);
             })
             ->when($request->featured, function ($query) {
                 $query->where('featured', 1);
@@ -109,10 +118,8 @@ class FrontendController extends Controller
             ->where('status', 0)
             ->firstOrFail();
 
-        $doctors = Doctor::where('hospital_id', $hospital->id)
-            ->where('status', 0)
-            ->with('hospital')
-            ->get();
+
+        $doctors = Doctor::whereIn('id', explode(',', $hospital->doctor_ids ?? ''))->get();
 
         $specialties = Specialty::whereIn('id', explode(',', $hospital->specialty_ids ?? ''))->get();
         $facilities = Facility::whereIn('id', explode(',', $hospital->facilities_ids ?? ''))->get();
@@ -127,17 +134,17 @@ class FrontendController extends Controller
             ->when($request->search, function ($query) use ($request) {
                 $search = $request->search;
                 $query->where(function ($q) use ($search) {
-                    $q->where('first_name', 'like', '%'.$search.'%')
-                        ->orWhere('last_name', 'like', '%'.$search.'%')
-                        ->orWhere('middle_name', 'like', '%'.$search.'%')
-                        ->orWhereRaw("CONCAT(first_name, ' ', middle_name, ' ', last_name) LIKE ?", ['%'.$search.'%'])
-                        ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ['%'.$search.'%'])
-                        ->orWhere('email', 'like', '%'.$search.'%')
-                        ->orWhere('short_description', 'like', '%'.$search.'%');
+                    $q->where('first_name', 'like', '%' . $search . '%')
+                        ->orWhere('last_name', 'like', '%' . $search . '%')
+                        ->orWhere('middle_name', 'like', '%' . $search . '%')
+                        ->orWhereRaw("CONCAT(first_name, ' ', middle_name, ' ', last_name) LIKE ?", ['%' . $search . '%'])
+                        ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ['%' . $search . '%'])
+                        ->orWhere('email', 'like', '%' . $search . '%')
+                        ->orWhere('short_description', 'like', '%' . $search . '%');
                 });
             })
             ->when($request->specialty, function ($query) use ($request) {
-                $query->where('specialty_ids', 'like', '%'.$request->specialty.'%');
+                $query->where('specialty_ids', 'like', '%' . $request->specialty . '%');
             })
             ->when($request->hospital, function ($query) use ($request) {
                 $query->where('hospital_id', $request->hospital);
@@ -230,11 +237,11 @@ class FrontendController extends Controller
                 $query->where('blogcat_id', $request->category);
             })
             ->when($request->tag, function ($query) use ($request) {
-                $query->where('post_tags', 'like', '%'.$request->tag.'%');
+                $query->where('post_tags', 'like', '%' . $request->tag . '%');
             })
             ->when($request->search, function ($query) use ($request) {
-                $query->where('post_title', 'like', '%'.$request->search.'%')
-                    ->orWhere('short_descp', 'like', '%'.$request->search.'%');
+                $query->where('post_title', 'like', '%' . $request->search . '%')
+                    ->orWhere('short_descp', 'like', '%' . $request->search . '%');
             })
             ->latest()
             ->paginate(9);
@@ -281,15 +288,15 @@ class FrontendController extends Controller
 
         $doctors = Doctor::where('status', 0)
             ->where(function ($q) use ($query) {
-                $q->where('first_name', 'like', '%'.$query.'%')
-                    ->orWhere('last_name', 'like', '%'.$query.'%');
+                $q->where('first_name', 'like', '%' . $query . '%')
+                    ->orWhere('last_name', 'like', '%' . $query . '%');
             })
             ->with('hospital')
             ->take(5)
             ->get();
 
         $hospitals = Hospital::where('status', 0)
-            ->where('name', 'like', '%'.$query.'%')
+            ->where('name', 'like', '%' . $query . '%')
             ->take(5)
             ->get();
 

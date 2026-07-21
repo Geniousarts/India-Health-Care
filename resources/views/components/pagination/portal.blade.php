@@ -9,7 +9,7 @@
         </div>
 
         <nav aria-label="pagination">
-            <ul class="pagination">
+            <ul class="pagination-custom">
                 {{-- Previous Page Link --}}
                 @if ($paginator->onFirstPage())
                     <li class="page-item disabled" aria-disabled="true">

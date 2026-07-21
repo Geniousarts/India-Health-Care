@@ -1,19 +1,6 @@
 @props(['template'])
 @php
-    $site = App\Models\SiteSetting::select(
-        'site_title',
-        'logo',
-        'email',
-        'phone',
-        'address',
-        'about',
-        'facebook',
-        'twitter',
-        'pinterest',
-        'instagram',
-        'youtube',
-        'copywrite'
-    )->find(1);
+    $site = $template;
 @endphp
 
 <footer class="portal-footer">

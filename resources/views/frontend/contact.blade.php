@@ -1,5 +1,5 @@
 <x-front-layout>
-    @section('title', 'Contact Us — ' . ($template->site_title ?? ''))
+    @section('title', 'Contact Us — ' . (config('app.name') ?? ''))
 
     @php
         $contactPhone = $template->phone ?? '+91-880-009-4414';

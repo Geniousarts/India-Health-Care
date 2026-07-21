@@ -1,6 +1,6 @@
 @if ($paginator->hasPages())
     <nav aria-label="pagination" class="portal-pagination">
-        <ul class="pagination justify-content-center">
+        <ul class="pagination-custom justify-content-center">
             @if ($paginator->onFirstPage())
                 <li class="page-item disabled" aria-disabled="true">
                     <span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left"></i> @lang('pagination.previous')</span>

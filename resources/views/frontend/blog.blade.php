@@ -1,7 +1,5 @@
 <x-front-layout>
-    @section('title', 'Health Blog — Stay Informed with Expert Health Advice')
-    @section('meta_description', 'Read expert health articles, medical insights, and wellness tips from healthcare professionals.')
-
+     @section('title', 'Health Blog — ' . (config('app.name') ?? ''))
     <section class="portal-hero">
         <div class="hero-orb"></div>
         <div class="container hero-content">
