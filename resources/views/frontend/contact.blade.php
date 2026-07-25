@@ -66,24 +66,28 @@
                 <div class="col-lg-7">
                     <div class="profile-main-card fade-up">
                         <h4><i class="bi bi-send me-2 text-primary-custom"></i>Send Us a Message</h4>
-                        <form method="POST" action="#">
+                        <form method="POST" action="{{ route('front.contact.send') }}">
                             @csrf
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label class="form-label">Full Name</label>
                                     <input type="text" class="form-control" name="name" placeholder="Your name" />
+                                    <x-form.input-error :messages="$errors->get('name')" />
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label">Email Address</label>
                                     <input type="email" class="form-control" name="email" placeholder="Your email" />
+                                    <x-form.input-error :messages="$errors->get('email')" />
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label">Subject</label>
                                     <input type="text" class="form-control" name="subject" placeholder="Subject" />
+                                    <x-form.input-error :messages="$errors->get('subject')" />
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label">Message</label>
                                     <textarea class="form-control" name="message" rows="5" placeholder="Write your message here..."></textarea>
+                                     <x-form.input-error :messages="$errors->get('message')" />
                                 </div>
                                 <div class="col-12">
                                     <button type="submit" class="btn btn-primary-custom"><i class="bi bi-send me-2"></i>Send Message</button>

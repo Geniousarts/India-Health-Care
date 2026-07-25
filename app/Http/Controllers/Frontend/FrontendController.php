@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Mail\ContactMail;
+use App\Mail\EnquiryMail;
 use App\Models\Blog;
 use App\Models\Blogcategory;
 use App\Models\Blogtag;
@@ -14,6 +16,8 @@ use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Models\Specialty;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class FrontendController extends Controller
 {
@@ -282,6 +286,122 @@ class FrontendController extends Controller
         return view('frontend.contact');
     }
 
+     public function thankyou()
+    {
+        return view('frontend.thankyou');
+    }
+    public function contactsend(Request $request)
+    {
+        // Validate the incoming request data
+        $validated = $request->validate([
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|max:50',
+            'subject' => 'required',
+            'message' => 'required|string'
+        ]);
+
+        // Retrieve site settings
+        $siteSetting = SiteSetting::select('site_title', 'email')->find(1);
+
+        if (!$siteSetting) {
+            return back()->withErrors(['site' => 'Site settings not found.'])->withInput();
+        }
+
+        // Prepare email data
+        $subject = 'Enquiry Form - ' . $siteSetting->site_title;
+        $data = [
+            'name'            => $validated['name'],
+            'company'         => $validated['company'],
+            'email'           => $validated['email'],
+            'phone'           => $request->phone,
+            'service'         => $validated['service'],
+            'project_details' => $validated['project_details'],
+            'subject'         => $subject,
+        ];
+
+        try {
+            // Send the email
+            $recipient = $siteSetting->email; // Or use $siteSetting->email if dynamic
+            Mail::to($recipient)->send(new ContactMail($data));
+
+            // Return thank you view with notification
+            return view('frontend.thankyou')->with([
+                'message' => 'Thank you for contacting us!',
+                'alert-type' => 'success'
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Contact Mail Error: ' . $e->getMessage());
+
+            return back()->withErrors([
+                'email' => 'Failed to send your message. Please try again later.'
+            ])->withInput();
+        }
+    }
+    public function enquirysend(Request $request)
+    {
+        // Validate the incoming request data
+        $validated = $request->validate(
+            [
+                'patient_name' => 'required|string|min:2|max:100',
+                'whatsapp_number' => ['required', 'regex:/^\+?[1-9]\d{6,14}$/'],
+                'country_name' => 'required|string|max:100',
+                'treatment_history' => 'required|string|min:5',
+            ],
+            [
+                'patient_name.required' => 'Please enter your full name.',
+                'patient_name.min' => 'Please enter your full name (at least 2 characters).',
+
+                'whatsapp_number.required' => 'Please enter your WhatsApp number.',
+                'whatsapp_number.regex' => 'Please enter a valid WhatsApp number (7–15 digits).',
+
+                'country_name.required' => 'Please enter your country.',
+
+                'treatment_history.required' => 'Please describe your condition.',
+                'treatment_history.min' => 'Please describe your condition briefly (at least 5 characters).',
+            ]
+        );
+        if (isset($request->hospital_id)) {
+            $hospital = Hospital::where('id', $request->hospital_id)->value('name') ?? '';
+        } else {
+            $hospital = 'Home Page';
+        }
+
+        // Retrieve site settings
+        $siteSetting = SiteSetting::select('site_title', 'email')->find(1);
+
+        if (!$siteSetting) {
+            return back()->withErrors(['site' => 'Site settings not found.'])->withInput();
+        }
+
+        // Prepare email data
+        $subject = 'Enquiry Form - ' . $hospital;
+        $data = [
+            'patient_name'            => $validated['patient_name'],
+            'whatsapp_number'         => $validated['whatsapp_number'],
+            'country_name'            => $validated['country_name'],
+            'treatment_history'       => $validated['treatment_history'],
+            'hospital'                => $hospital,
+            'subject'                 => $subject,
+        ];
+
+        try {
+            // Send the email
+            $recipient = $siteSetting->email; // Or use $siteSetting->email if dynamic
+            Mail::to($recipient)->send(new EnquiryMail($data));
+
+            // Return thank you view with notification
+            return view('thankyou')->with([
+                'message' => 'Thank you for contacting us!',
+                'alert-type' => 'success'
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Enquiry Mail Error: ' . $e->getMessage());
+
+            return back()->withErrors([
+                'email' => 'Failed to send your message. Please try again later.'
+            ])->withInput();
+        }
+    }
     public function search(Request $request)
     {
         $query = $request->get('q');

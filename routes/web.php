@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [FrontendController::class, 'index'])->name('home');
 Route::get('/hospitals', [FrontendController::class, 'hospitals'])->name('front.hospitals.index');
 Route::get('/hospitals/{slug}', [FrontendController::class, 'hospitalShow'])->name('front.hospitals.show');
+Route::post('/enquiry', [FrontendController::class, 'enquirysend'])->name('front.enquiry.send');
+
 Route::get('/doctors', [FrontendController::class, 'doctors'])->name('front.doctors.index');
 Route::get('/doctors/{slug}', [FrontendController::class, 'doctorShow'])->name('front.doctors.show');
 Route::get('/services', [FrontendController::class, 'services'])->name('front.services.index');
@@ -32,6 +34,7 @@ Route::get('/blog/{slug}', [FrontendController::class, 'blogShow'])->name('blogs
 // Specialties & Contact Routes
 Route::get('/specialties', [FrontendController::class, 'specialties'])->name('front.specialties');
 Route::get('/contact', [FrontendController::class, 'contact'])->name('front.contact');
+Route::post('/contact', [FrontendController::class, 'contactsend'])->name('front.contact.send');
 
 // Search Route
 Route::get('/search', [FrontendController::class, 'search'])->name('search');

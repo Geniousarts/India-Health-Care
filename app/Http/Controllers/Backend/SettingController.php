@@ -65,6 +65,7 @@ class SettingController extends Controller
     // End Method
     public function UpdateSiteSetting(UpdateSiteSettingRequest $request, $id)
     {
+
         $siteSetting = SiteSetting::query()->findOrFail($id);
         $validated = $request->validated();
         $imageSizes = $this->imageSizes();
@@ -82,26 +83,27 @@ class SettingController extends Controller
             $favicon = $this->imageGenrator($request->file('favicon'), $mainImagePreset, $imageSizes, $this->path);
         }
 
-        $siteSetting->update([
-            'site_title' => $validated['site_title'],
-            'app_name' => $validated['app_name'],
-            'phone' => $validated['phone'] ?? null,
-            'email' => $validated['email'] ?? null,
-            'address' => $validated['address'] ?? null,
+        $siteSetting->update(
+           [
+            'site_title' => $request->site_title,
+            'app_name' => $request->app_name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
 
-            'meta_description' => $validated['meta_description'] ?? null,
-            'meta_keywords' => $validated['meta_keywords'] ?? null,
-            'about' => $validated['about'] ?? null,
+            'meta_description' => $request->meta_description,
+            'meta_keywords' => $request->meta_keywords,
+            'about' => $request->about,
 
-            'facebook' => $validated['facebook'] ?? null,
-            'twitter' => $validated['twitter'] ?? null,
-            'instagram' => $validated['instagram'] ?? null,
-            'youtube' => $validated['youtube'] ?? null,
-            'pinterest' => $validated['pinterest'] ?? null,
+            'facebook' => $request->facebook,
+            'twitter' => $request->twitter,
+            'instagram' => $request->instagram,
+            'youtube' => $request->youtube,
+            'pinterest' => $request->pinterest,
 
-            'copywrite' => $validated['copywrite'] ?? null,
-            'pagination' => $validated['pagination'] ?? 10,
-            'script' => $validated['script'] ?? null,
+            'copywrite' => $request->copywrite,
+            'pagination' => $request->pagination ?? 10,
+            'script' => $request->script,
 
             'logo' => $logo,
             'favicon' => $favicon,
