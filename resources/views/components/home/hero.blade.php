@@ -10,23 +10,24 @@
                     trusted hospitals. Your health, our priority.</p>
                 <div class="hero-search fade-up">
                     <div class="search-tabs">
-                        <button class="search-tab active"><i class="bi bi-person-badge me-1"></i>Doctor</button>
-                        <button class="search-tab"><i class="bi bi-building me-1"></i>Hospital</button>
-                        <button class="search-tab"><i class="bi bi-grid-3x3-gap me-1"></i>Specialty</button>
+                        <button class="search-tab active" data-target="doctor"><i class="bi bi-person-badge me-1"></i>Doctor</button>
+                        <button class="search-tab" data-target="hospital"><i class="bi bi-building me-1"></i>Hospital</button>
+                        <button class="search-tab" data-target="specialty"><i class="bi bi-grid-3x3-gap me-1"></i>Specialty</button>
                     </div>
-                    <div class="search-row">
-                        <select class="form-select">
-                            <option>Select City</option>
-                            <option>Delhi</option>
-                            <option>Mumbai</option>
-                            <option>Bangalore</option>
-                            <option>Hyderabad</option>
-                            <option>Noida</option>
+                    <form method="GET" action="{{ route('front.doctors.index') }}" id="heroSearchForm" class="search-row">
+                        <select class="form-select" name="location">
+                            <option value="">Select City</option>
+                            @php
+                                $cities = App\Models\Location::where('status', 0)->get();
+                            @endphp
+                            @foreach ($cities as $city)
+                                <option value="{{ $city->id }}">{{ $city->name }}</option>
+                            @endforeach
                         </select>
-                        <input type="text" class="form-control"
+                        <input type="text" name="search" class="form-control"
                             placeholder="Search doctor, specialty or disease..." />
-                        <a href="doctors.php" class="btn btn-primary-custom"><i class="bi bi-search"></i> Search</a>
-                    </div>
+                        <button type="submit" class="btn btn-primary-custom"><i class="bi bi-search"></i> Search</button>
+                    </form>
                 </div>
                 <div class="hero-stats-row fade-up">
                     <div class="hero-stat-item">
@@ -87,4 +88,36 @@
             </div>
         </div>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tabs = document.querySelectorAll('.search-tab');
+            var form = document.getElementById('heroSearchForm');
+            var input = form.querySelector('input[name="search"]');
+            var actions = {
+                doctor: '{{ route('front.doctors.index') }}',
+                hospital: '{{ route('front.hospitals.index') }}',
+                specialty: '{{ route('front.specialties') }}'
+            };
+            var placeholders = {
+                doctor: 'Search doctors by name, specialty...',
+                hospital: 'Search hospitals by name, location...',
+                specialty: 'Browse medical specialties...'
+            };
+
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    tabs.forEach(function (t) { t.classList.remove('active'); });
+                    tab.classList.add('active');
+
+                    var target = tab.getAttribute('data-target');
+                    if (target === 'specialty') {
+                        window.location.href = actions.specialty;
+                        return;
+                    }
+                    form.action = actions[target];
+                    input.placeholder = placeholders[target];
+                });
+            });
+        });
+    </script>
 </section>
