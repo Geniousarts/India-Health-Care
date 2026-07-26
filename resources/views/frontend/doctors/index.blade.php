@@ -1,5 +1,8 @@
 <x-front-layout>
-    @section('title', 'Find Doctors — ' . config('app.name') ?? '')
+    @php
+        $currentSpecialty = request('specialty') ? $specialties->firstWhere('id', request('specialty')) : null;
+    @endphp
+    @section('title', ($currentSpecialty ? $currentSpecialty->name . ' — ' : '') . 'Find Doctors — ' . config('app.name') ?? '')
 
     <section class="portal-hero">
         <div class="hero-orb"></div>
@@ -7,12 +10,17 @@
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb" style="background:transparent;padding:0;margin-bottom:16px">
                     <li class="breadcrumb-item"><a href="{{ route('home') }}" style="color:rgba(255,255,255,0.5);text-decoration:none;font-weight:500;font-size:13px">Home</a></li>
-                    <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.8);font-size:13px">Find Doctors</li>
+                    <li class="breadcrumb-item"><a href="{{ route('front.doctors.index') }}" style="color:rgba(255,255,255,0.5);text-decoration:none;font-weight:500;font-size:13px">Find Doctors</a></li>
+                    @if ($currentSpecialty)
+                        <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.8);font-size:13px">{{ $currentSpecialty->name }}</li>
+                    @else
+                        <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.8);font-size:13px">All Doctors</li>
+                    @endif
                 </ol>
             </nav>
-            <div class="hero-badge fade-up"><i class="bi bi-person-badge"></i> Find a Specialist</div>
-            <h1 class="hero-title fade-up">Find a Doctor</h1>
-            <p class="hero-subtitle fade-up">Search from India's top specialists and book appointments instantly</p>
+            <div class="hero-badge fade-up"><i class="bi bi-person-badge"></i> {{ $currentSpecialty ? $currentSpecialty->name : 'Find a Specialist' }}</div>
+            <h1 class="hero-title fade-up">{{ $currentSpecialty ? $currentSpecialty->name . ' Specialists' : 'Find a Doctor' }}</h1>
+            <p class="hero-subtitle fade-up">{{ $currentSpecialty ? 'Browse our ' . $currentSpecialty->name . ' specialists and book appointments instantly' : 'Search from India\'s top specialists and book appointments instantly' }}</p>
         </div>
     </section>
 

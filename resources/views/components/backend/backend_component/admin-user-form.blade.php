@@ -9,8 +9,11 @@
             <img src="" id="mainThmb" class="img-thumbnail img-fluid my-3 w-10">
         </div>
         <div class="mt-3 col-sm-2">
-            <img src="{{ asset($user->photo ? preg_replace('/\.(?=[^.]*$)/', '_thumb.', $user->photo) : 'upload/no_image.jpg') }}"
-                class="img-thumbnail img-fluid w-10">
+           @if(!empty($user->photo))
+    <img src="{{ asset(preg_replace('/\.(?=[^.]*$)/', '_thumb.', $user->photo)) }}"
+         class="img-thumbnail img-fluid"
+         width="150">
+@endif
         </div>
     </div>
 
@@ -62,8 +65,12 @@
     {{-- Roles --}}
     <div class="mb-3">
         <x-form.input-label for="roles" value="Role Name" />
-        <x-form.select name="roles" :options="$roles" :selected="isset($user) ? ($user->role == 'admin' ? $user->roles[0]->id : 2) : null" placeholder="Select Roles" />
-        <x-form.input-error :messages="$errors->get('roles')" />
+       <x-form.select
+    name="roles"
+    :options="$roles"
+    :selected="old('roles', $user->roles->first()->id ?? null)"
+    placeholder="Select Roles"
+/> <x-form.input-error :messages="$errors->get('roles')" />
     </div>
 
     {{-- Toggle Top --}}

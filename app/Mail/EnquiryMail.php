@@ -3,7 +3,6 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
@@ -13,11 +12,13 @@ use Illuminate\Queue\SerializesModels;
 class EnquiryMail extends Mailable
 {
     use Queueable, SerializesModels;
-      public $data;
+
+    public $data;
+
     /**
      * Create a new message instance.
      */
-     public function __construct(private $info)
+    public function __construct(private $info)
     {
         $this->data = $info;
     }
@@ -37,7 +38,8 @@ class EnquiryMail extends Mailable
      */
     public function content(): Content
     {
-         $contact = $this->data;
+        $contact = $this->data;
+
         return new Content(
             view: 'mail.enquiry_mail',
             with: ['contact' => $this->data],

@@ -1,6 +1,10 @@
 @props(['template'])
 @php
     $site = $template;
+    $quickLinks = App\Models\Menu::where('group_id', 2)->where('status', 1)->orderBy('position')->get();
+    $legalLinks = App\Models\Menu::where('group_id', 4)->where('status', 1)->orderBy('position')->get();
+    $footerSpecialties = App\Models\Specialty::where('status', 0)->orderBy('name')->take(6)->get();
+    $footerHospitals = App\Models\Hospital::where('status', 0)->orderBy('name')->take(5)->get();
 @endphp
 
 <footer class="portal-footer">
@@ -65,41 +69,31 @@
             </div>
             <div class="col-6 col-lg-2">
                 <h5>Quick Links</h5>
-                <a href="index.html">Home</a>
-                <a href="doctors.html">Find Doctors</a>
-                <a href="hospitals.html">Hospitals</a>
-                <a href="specialties.html">Specialties</a>
-                <a href="health-packages.html">Health Packages</a>
-                <a href="blog.html">Blog</a>
-                <a href="about.html">About Us</a>
-                <a href="contact.html">Contact</a>
+                <a href="{{ route('home') }}">Home</a>
+                @foreach ($quickLinks as $menu)
+                    <a href="{{ $menu->type === 1 ? $menu->url : url($menu->url) }}">{{ $menu->title }}</a>
+                @endforeach
             </div>
             <div class="col-6 col-lg-2">
                 <h5>Doctors</h5>
-                <a href="doctors.html?specialty=cardiology">Cardiology</a>
-                <a href="doctors.html?specialty=neurology">Neurology</a>
-                <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
-                <a href="doctors.html?specialty=oncology">Oncology</a>
-                <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
-                <a href="doctors.html">View All</a>
+                @foreach ($footerSpecialties as $specialty)
+                    <a href="{{ route('front.doctors.specialty', $specialty->slug) }}">{{ $specialty->name }}</a>
+                @endforeach
+                <a href="{{ route('front.doctors.index') }}">View All</a>
             </div>
             <div class="col-6 col-lg-2">
                 <h5>Hospitals</h5>
-                <a href="hospital-profile.html?id=1">Apollo Delhi</a>
-                <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
-                <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
-                <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
-                <a href="hospital-profile.html?id=5">Apollo Noida</a>
-                <a href="hospitals.html">View All</a>
+                @foreach ($footerHospitals as $hospital)
+                    <a href="{{ route('front.hospitals.show', $hospital->slug) }}">{{ $hospital->name }}</a>
+                @endforeach
+                <a href="{{ route('front.hospitals.index') }}">View All</a>
             </div>
             <div class="col-6 col-lg-2">
                 <h5>Support</h5>
-                <a href="contact.html">Contact Us</a>
-                <a href="faq.html">FAQ</a>
-                <a href="privacy-policy.html">Privacy Policy</a>
-                <a href="terms.html">Terms of Use</a>
-                <a href="login.html">Login</a>
-                <a href="register.html">Register</a>
+                <a href="{{ route('front.contact') }}">Contact Us</a>
+                @foreach ($legalLinks as $menu)
+                    <a href="{{ $menu->type === 1 ? $menu->url : url($menu->url) }}">{{ $menu->title }}</a>
+                @endforeach
             </div>
         </div>
         <div class="footer-bottom">
@@ -110,10 +104,10 @@
 
 
 <div class="mobile-bottom-nav">
-    <a href="index.html" class="active"><i class="bi bi-house-door"></i>Home</a>
-    <a href="doctors.html"><i class="bi bi-search"></i>Search</a>
-    <a href="booking.html" class="nav-book-btn"><i class="bi bi-calendar-check"></i>Book</a>
-    <a href="login.html"><i class="bi bi-person"></i>Login</a>
+    <a href="{{ route('home') }}" class="active"><i class="bi bi-house-door"></i>Home</a>
+    <a href="{{ route('front.doctors.index') }}"><i class="bi bi-search"></i>Search</a>
+    <a href="{{ route('front.doctors.index') }}" class="nav-book-btn"><i class="bi bi-calendar-check"></i>Book</a>
+    <a href="{{ route('front.contact') }}"><i class="bi bi-person"></i>Contact</a>
     <a href="tel:+919990366199"><i class="bi bi-telephone"></i>Call</a>
 </div>
 

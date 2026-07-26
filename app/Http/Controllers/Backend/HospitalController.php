@@ -216,8 +216,7 @@ class HospitalController extends Controller
 
         $hospital->update($data);
 
-        return redirect()->route('hospitals.index')
-            ->with('success', 'Hospital updated successfully.');
+        return redirect()->back()->with('success', 'Hospital updated successfully.');
     }
 
     private function serializeIds(array $ids): ?string

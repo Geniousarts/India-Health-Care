@@ -26,7 +26,7 @@
             {{-- First Name --}}
             <div class="mb-3">
                 <x-form.input-label for="first_name" value="First Name" />
-                <x-form.text-input name="first_name" :value="$doctor->first_name ?? ''" required placeholder="First Name" />
+                <x-form.text-input name="first_name" :value="$doctor->first_name ?? ''"  placeholder="First Name" />
                 <x-form.input-error :messages="$errors->get('first_name')" class="mt-2" />
             </div>
         </div>
@@ -42,7 +42,7 @@
             {{-- Last Name --}}
             <div class="mb-3">
                 <x-form.input-label for="last_name" value="Last Name" />
-                <x-form.text-input name="last_name" :value="$doctor->last_name ?? ''" required placeholder="Last Name" />
+                <x-form.text-input name="last_name" :value="$doctor->last_name ?? ''"  placeholder="Last Name" />
                 <x-form.input-error :messages="$errors->get('last_name')" class="mt-2" />
             </div>
         </div>
@@ -56,7 +56,7 @@
             {{-- Email --}}
             <div class="mb-3">
                 <x-form.input-label for="email" value="Email" />
-                <x-form.text-input name="email" type="email" :value="$doctor->email ?? ''" required placeholder="Email" />
+                <x-form.text-input name="email" type="email" :value="$doctor->email ?? ''"  placeholder="Email" />
                 <x-form.input-error :messages="$errors->get('email')" class="mt-2" />
             </div>
         </div>
@@ -84,7 +84,7 @@
             {{-- Hospital --}}
             <div class="mb-3">
                 <x-form.input-label for="hospital_id" value="Hospital" />
-                <x-form.select name="hospital_id" :options="$hospitals" :selected="$doctor->hospital_id ?? ''" required
+                <x-form.select name="hospital_id" :options="$hospitals" :selected="$doctor->hospital_id ?? ''"
                     placeholder="Select Hospital" />
                 <x-form.input-error :messages="$errors->get('hospital_id')" class="mt-2" />
             </div>

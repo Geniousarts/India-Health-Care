@@ -74,7 +74,7 @@ class DoctorController extends Controller
         $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'email' => 'required|email|unique:doctors,email',
+            'email' => 'nullable|email|unique:doctors,email',
             'hospital_id' => 'required|numeric|exists:hospitals,id',
             'profile_image' => 'nullable|mimes:jpeg,jpg,png|max:4096',
             // ... other fields/validation as relevant
@@ -87,9 +87,9 @@ class DoctorController extends Controller
                 if ($request->hasFile('profile_image')) {
                     $data['profile_image'] = $request->file('profile_image')->store('doctors/images', 'public');
                 }
-                $data['specialty_ids'] = json_encode($request->input('specialty_ids', []));
-                $data['service_ids'] = json_encode($request->input('service_ids', []));
-                $data['education_ids'] = json_encode($request->input('education_ids', []));
+                $data['specialty_ids'] = array_map('intval', $request->input('specialty_ids', []));
+                $data['service_ids'] = array_map('intval', $request->input('service_ids', []));
+                $data['education_ids'] = array_map('intval', $request->input('education_ids', []));
                 Doctor::create($data);
             },
             'Doctor Added Successfully',
@@ -129,7 +129,7 @@ class DoctorController extends Controller
         $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'email' => 'required|email|unique:doctors,email,'.$doctor->id,
+            'email' => 'nullable|email|unique:doctors,email,'.$doctor->id,
             'hospital_id' => 'required|numeric|exists:hospitals,id',
             'profile_image' => 'nullable|mimes:jpeg,jpg,png|max:4096',
             // ... other fields/validation as relevant
@@ -144,9 +144,10 @@ class DoctorController extends Controller
                 } else {
                     $data['profile_image'] = $doctor->profile_image;
                 }
-                $data['specialty_ids'] = json_encode($request->input('specialty_ids', []));
-                $data['service_ids'] = json_encode($request->input('service_ids', []));
-                $data['education_ids'] = json_encode($request->input('education_ids', []));
+                $data['specialty_ids'] = array_map('intval', $request->input('specialty_ids', []));
+                $data['service_ids'] = array_map('intval', $request->input('service_ids', []));
+                $data['education_ids'] = array_map('intval', $request->input('education_ids', []));
+                $data['featured'] = $request->boolean('featured');
                 $doctor->update($data);
             },
             'Doctor Updated Successfully',

@@ -17,7 +17,7 @@
         <div class="row g-3">
             @forelse($specialties as $specialty)
                 <div class="col-6 col-md-4 col-lg-3 col-xl">
-                    <a href="#"
+                    <a href="{{ route('front.doctors.specialty', $specialty->slug) }}"
                         class="text-decoration-none">
 
                         <div class="specialty-card fade-up">

@@ -3,6 +3,7 @@
 use App\Http\Controllers\CodeGeneratorController;
 use App\Http\Controllers\Frontend\AppointmentController;
 use App\Http\Controllers\Frontend\FrontendController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -23,6 +24,7 @@ Route::get('/hospitals/{slug}', [FrontendController::class, 'hospitalShow'])->na
 Route::post('/enquiry', [FrontendController::class, 'enquirysend'])->name('front.enquiry.send');
 
 Route::get('/doctors', [FrontendController::class, 'doctors'])->name('front.doctors.index');
+Route::get('/doctors/specialty/{slug}', [FrontendController::class, 'doctorsBySpecialty'])->name('front.doctors.specialty');
 Route::get('/doctors/{slug}', [FrontendController::class, 'doctorShow'])->name('front.doctors.show');
 Route::get('/services', [FrontendController::class, 'services'])->name('front.services.index');
 Route::get('/locations', [FrontendController::class, 'locations'])->name('front.locations.index');
@@ -48,6 +50,7 @@ Route::get('/appointment/success/{id}', [AppointmentController::class, 'success'
 Route::get('/code-generator', [CodeGeneratorController::class, 'showForm'])->name('code-generator.show');
 Route::post('/code-generator', [CodeGeneratorController::class, 'generate'])->name('code-generator.generate');
 
+Route::get('/sitemap.xml', [SitemapController::class, 'index']);
 require __DIR__.'/admin.php';
 
 // require __DIR__ . '/auth.php';

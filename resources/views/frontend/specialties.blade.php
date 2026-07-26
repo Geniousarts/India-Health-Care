@@ -1,24 +1,7 @@
 <x-front-layout>
     @section('title', 'Medical Specialties — ' . (config('app.name') ?? ''))
 
-    @php
-        $colorPalette = [
-            ['bg' => '#FEE2E2', 'c' => '#EF4444', 'i' => 'bi bi-heart-pulse-fill'],
-            ['bg' => '#DBEAFE', 'c' => '#3B82F6', 'i' => 'bi bi-cpu'],
-            ['bg' => '#EDE9FE', 'c' => '#8B5CF6', 'i' => 'bi bi-person-wheelchair'],
-            ['bg' => '#FCE7F3', 'c' => '#EC4899', 'i' => 'bi bi-emoji-smile'],
-            ['bg' => '#FED7AA', 'c' => '#F97316', 'i' => 'bi bi-hand-index-thumb'],
-            ['bg' => '#CCFBF1', 'c' => '#14B8A6', 'i' => 'bi bi-ear'],
-            ['bg' => '#FCE4EC', 'c' => '#E91E63', 'i' => 'bi bi-gender-female'],
-            ['bg' => '#EDE9FE', 'c' => '#7C3AED', 'i' => 'bi bi-capsule'],
-            ['bg' => '#E0F2FE', 'c' => '#0EA5E9', 'i' => 'bi bi-heart'],
-            ['bg' => '#D1FAE5', 'c' => '#10B981', 'i' => 'bi bi-eye'],
-            ['bg' => '#FEF3C7', 'c' => '#F59E0B', 'i' => 'bi bi-brain'],
-            ['bg' => '#E0E7FF', 'c' => '#6366F1', 'i' => 'bi bi-shield-plus'],
-            ['bg' => '#DCFCE7', 'c' => '#22C55E', 'i' => 'bi bi-lungs'],
-            ['bg' => '#CFFAFE', 'c' => '#06B6D4', 'i' => 'bi bi-wind'],
-        ];
-    @endphp
+
 
     <section class="portal-hero">
         <div class="hero-orb"></div>
@@ -39,19 +22,12 @@
         <div class="container">
             @if ($specialties->isNotEmpty())
                 <div class="row g-4">
-                    @foreach ($specialties as $index => $specialty)
-                        @php
-                            $c = $colorPalette[$index % count($colorPalette)];
-                        @endphp
+                    @foreach ($specialties as $specialty)
                         <div class="col-6 col-md-4 col-lg-3 col-xl-2">
-                            <a href="{{ route('front.doctors.index', ['specialty' => $specialty->id]) }}" class="text-decoration-none">
+                            <a href="{{ route('front.doctors.specialty', $specialty->slug) }}" class="text-decoration-none">
                                 <div class="specialty-card fade-up">
-                                    <div class="spec-icon" style="background:{{ $c['bg'] }};color:{{ $c['c'] }}">
-                                        @if ($specialty->icon)
-                                            <img src="{{ asset($specialty->icon) }}" alt="{{ $specialty->name }}" style="width:28px;height:28px;object-fit:contain" />
-                                        @else
-                                            <i class="{{ $c['i'] }}"></i>
-                                        @endif
+                                    <div class="spec-icon" style="background:{{ $specialty->bg_color ?? '#E0F2FE' }};color:{{ $specialty->color ?? '#0EA5E9' }}">
+                                        <i class="{{ $specialty->icon ?? 'bi bi-grid-3x3-gap' }}"></i>
                                     </div>
                                     <h6>{{ $specialty->name }}</h6>
                                     @if ($specialty->text)
