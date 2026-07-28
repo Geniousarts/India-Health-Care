@@ -89,4 +89,12 @@ class Hospital extends Model
 
         return Location::whereIn('id', $ids);
     }
+       /**
+     * Meta tags
+     */
+     public function meta()
+    {
+        return $this->morphOne(Metainfo::class, 'metable');
+    }
+
 }

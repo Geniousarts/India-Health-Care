@@ -1,5 +1,7 @@
 <x-front-layout>
     @section('title', $hospital->name . ' — ' . config('app.name') ?? '')
+    @section('meta_description', $hospital->meta_description ?? $template->meta_description)
+    @section('meta_keywords', $hospital->meta_keywords ?? $template->meta_keywords)
 
     @section('style')
         <style>
@@ -799,28 +801,35 @@
                     <div class="hp-hero-form fade-up" id="enquiryForm">
                         <h4>Free Medical Consultation</h4>
                         <p>Get Expert Opinion Within 24 Hours.</p>
-                        <div class="quick-info justify-content-center d-flex"><i class="bi bi-lightning-charge-fill"></i> Our coordinator contacts you in 2 hrs</div>
+                        <div class="quick-info justify-content-center d-flex"><i
+                                class="bi bi-lightning-charge-fill"></i> Our coordinator contacts you in 2 hrs</div>
                         <form method="POST" action="{{ route('front.enquiry.send') }}">
                             @csrf
                             <div class="mb-3">
                                 <label class="form-label">Patient Name<span class="text-danger">*</span></label>
-                                <input type="hidden" name="hospital_id" class="form-control" value="{{ $hospital->id }}" />
+                                <input type="hidden" name="hospital_id" class="form-control"
+                                    value="{{ $hospital->id }}" />
 
-                                <input type="text" name="patient_name" class="form-control" placeholder="Patient Name*" />
-                                 <x-form.input-error :messages="$errors->get('patient_name')" />
+                                <input type="text" name="patient_name" class="form-control"
+                                    placeholder="Patient Name*" />
+                                <x-form.input-error :messages="$errors->get('patient_name')" />
                             </div>
                             <div class="row">
                                 <div class="col-6">
                                     <div class="mb-3">
-                                        <label class="form-label">WhatsApp Number<span class="text-danger">*</span></label>
-                                        <input type="tel" name="whatsapp_number" class="form-control" placeholder="Enter WhatsApp Number*" />
+                                        <label class="form-label">WhatsApp Number<span
+                                                class="text-danger">*</span></label>
+                                        <input type="tel" name="whatsapp_number" class="form-control"
+                                            placeholder="Enter WhatsApp Number*" />
                                         <x-form.input-error :messages="$errors->get('whatsapp_number')" />
                                     </div>
                                 </div>
                                 <div class="col-6">
                                     <div class="mb-3">
-                                        <label class="form-label">Country Name <span class="text-danger">*</span></label>
-                                        <input type="tel" name="country_name" class="form-control" placeholder="Enter phone number" value="India" />
+                                        <label class="form-label">Country Name <span
+                                                class="text-danger">*</span></label>
+                                        <input type="tel" name="country_name" class="form-control"
+                                            placeholder="Enter phone number" value="India" />
                                         <x-form.input-error :messages="$errors->get('country_name')" />
                                     </div>
                                 </div>
@@ -830,10 +839,11 @@
                             <div class="mb-3">
                                 <label class="form-label">Treatment History</label>
                                 <textarea class="form-control" name="treatment_history" rows="3" placeholder="Describe your condition briefly..."></textarea>
-                              <x-form.input-error :messages="$errors->get('treatment_history')" />
+                                <x-form.input-error :messages="$errors->get('treatment_history')" />
                             </div>
 
-                            <button type="submit" class="hp-btn-submit d-block text-center text-decoration-none">  <i class="bi bi-send me-2"></i> Submit Enquiry</button>
+                            <button type="submit" class="hp-btn-submit d-block text-center text-decoration-none"> <i
+                                    class="bi bi-send me-2"></i> Submit Enquiry</button>
 
                         </form>
                     </div>

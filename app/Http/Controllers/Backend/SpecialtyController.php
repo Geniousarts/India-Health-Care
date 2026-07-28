@@ -89,6 +89,10 @@ class SpecialtyController extends Controller
                     'bg_color' => $request->bg_color,
                     'text' => $request->text,
                 ]);
+                $specialty->meta()->updateOrCreate([], [
+                    'meta_description' => $request->meta_description,
+                    'meta_keywords' => $request->meta_keywords,
+                ]);
             },
             'Specialty Updated Successfully',
             'Failed to update specialty.'

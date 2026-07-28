@@ -1,8 +1,6 @@
 <x-front-layout>
     @section('title', 'Medical Specialties — ' . (config('app.name') ?? ''))
 
-
-
     <section class="portal-hero">
         <div class="hero-orb"></div>
         <div class="container hero-content">

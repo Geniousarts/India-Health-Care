@@ -21,9 +21,15 @@ use Illuminate\Support\Facades\Mail;
 
 class FrontendController extends Controller
 {
+    public ?SiteSetting $template;
+
+    public function __construct()
+    {
+        $this->template = SiteSetting::find(1);
+    }
     public function index()
     {
-        $template = SiteSetting::find(1);
+        $template =  $this->template;
         // // Get featured hospitals first, then top rated if no featured
         // $featuredHospitals = Hospital::orderByDesc('featured')
         //     ->orderByDesc('rating')
@@ -112,7 +118,7 @@ class FrontendController extends Controller
 
         $locations = Location::where('status', 0)->get();
         $specialties = Specialty::where('status', 0)->get();
-
+        $template= $this->template;
         return view('frontend.hospitals.index', compact('hospitals', 'locations', 'specialties'));
     }
 

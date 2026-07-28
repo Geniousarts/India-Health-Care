@@ -91,4 +91,11 @@ class Doctor extends Model
     {
         return trim($this->first_name.' '.$this->middle_name.' '.$this->last_name);
     }
+     /**
+     * Meta tags
+     */
+     public function meta()
+    {
+        return $this->morphOne(Metainfo::class, 'metable');
+    }
 }

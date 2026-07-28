@@ -184,23 +184,23 @@ class RoleController extends Controller
 
     // End Method
 
-    public function AdminRolesUpdate(Request $request, $id)
-    {
-        $role = Role::findOrFail($id);
+public function AdminRolesUpdate(Request $request, $id)
+{
+    $role = Role::findOrFail($id);
 
-        if ($request->filled('permission')) {
-            $permissions = Permission::whereIn('id', $request->permission)->get();
+    if ($request->filled('permission')) {
+        $permissions = Permission::whereIn('id', $request->permission)->get();
 
-            $role->syncPermissions($permissions);
-        } else {
-            $role->syncPermissions([]);
-        }
-
-        return redirect()->route('all.roles.permission')->with([
-            'message' => 'Role Permission Updated Successfully',
-            'alert-type' => 'success',
-        ]);
+        $role->syncPermissions($permissions);
+    } else {
+        $role->syncPermissions([]);
     }
+
+    return redirect()->route('all.roles.permission')->with([
+        'message' => 'Role Permission Updated Successfully',
+        'alert-type' => 'success',
+    ]);
+}
 
     // End Method
     public function AdminDeleteRoles(Request $request)

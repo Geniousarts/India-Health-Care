@@ -1,8 +1,13 @@
 <x-front-layout>
     @php
         $currentSpecialty = request('specialty') ? $specialties->firstWhere('id', request('specialty')) : null;
-    @endphp
+     $meta_description= Cache::get('meta_description');
+     $meta_keywords= Cache::get('meta_keywords');
+   @endphp
+
     @section('title', ($currentSpecialty ? $currentSpecialty->name . ' — ' : '') . 'Find Doctors — ' . config('app.name') ?? '')
+    @section('meta_description', $currentSpecialty->meta_description ?? $meta_description)
+    @section('meta_keywords', $currentSpecialty->meta_keywords ?? $meta_keywords)
 
     <section class="portal-hero">
         <div class="hero-orb"></div>

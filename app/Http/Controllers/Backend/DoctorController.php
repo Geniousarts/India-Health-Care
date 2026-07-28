@@ -83,7 +83,7 @@ class DoctorController extends Controller
         return $this->executeWithNotification(
             function () use ($request) {
                 $data = $request->all();
-                $data['slug'] = Str::slug($request->first_name.' '.$request->last_name);
+                $data['slug'] = Str::slug($request->first_name . ' ' . $request->last_name);
                 if ($request->hasFile('profile_image')) {
                     $data['profile_image'] = $request->file('profile_image')->store('doctors/images', 'public');
                 }
@@ -129,7 +129,7 @@ class DoctorController extends Controller
         $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'email' => 'nullable|email|unique:doctors,email,'.$doctor->id,
+            'email' => 'nullable|email|unique:doctors,email,' . $doctor->id,
             'hospital_id' => 'required|numeric|exists:hospitals,id',
             'profile_image' => 'nullable|mimes:jpeg,jpg,png|max:4096',
             // ... other fields/validation as relevant
@@ -138,7 +138,7 @@ class DoctorController extends Controller
         return $this->executeWithNotification(
             function () use ($request, $doctor) {
                 $data = $request->all();
-                $data['slug'] = Str::slug($request->first_name.' '.$request->last_name);
+                $data['slug'] = Str::slug($request->first_name . ' ' . $request->last_name);
                 if ($request->hasFile('profile_image')) {
                     $data['profile_image'] = $request->file('profile_image')->store('doctors/images', 'public');
                 } else {
@@ -149,6 +149,10 @@ class DoctorController extends Controller
                 $data['education_ids'] = array_map('intval', $request->input('education_ids', []));
                 $data['featured'] = $request->boolean('featured');
                 $doctor->update($data);
+                $doctor->meta()->updateOrCreate([], [
+                    'meta_description' => $request->meta_description,
+                    'meta_keywords' => $request->meta_keywords,
+                ]);
             },
             'Doctor Updated Successfully',
             'Failed to update doctor.'

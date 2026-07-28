@@ -191,7 +191,23 @@
             </div>
         </div>
     </div>
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="mb-3">
+                <x-form.input-label for="type" value="Meta Description" />
+                <x-form.textarea name="meta_description" :value="$blog->meta->meta_description ?? ''" class="meta_des" :rows="5"
+                    placeholder="Meta Description" />
 
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="mb-3">
+                <x-form.input-label for="meta_keywords" value="Meta Keywords" />
+                <x-form.textarea name="meta_keywords" :value="$blog->meta->meta_keywords ?? ''" class="meta_key" :rows="5"
+                    placeholder="Meta Keywords" />
+            </div>
+        </div>
+    </div>
     {{-- Featured --}}
     <div class="mb-3 form-check">
         <x-form.checkbox name="featured" :checked="isset($hospital) ? (bool) $hospital->featured : false" value="1" />

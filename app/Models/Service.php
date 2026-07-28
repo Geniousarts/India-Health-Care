@@ -14,4 +14,12 @@ class Service extends Model
     ];
 
     public $timestamps = false;
+
+    /**
+     * Meta tags
+     */
+    public function meta()
+    {
+        return $this->morphOne(Metainfo::class, 'metable');
+    }
 }

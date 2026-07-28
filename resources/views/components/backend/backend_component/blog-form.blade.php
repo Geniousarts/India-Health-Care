@@ -47,8 +47,8 @@
         </div>
         <div class="col-sm-6">
             <div class="mb-3">
-                <x-form.input-label for="type" value="Meta Keywords" />
-                <x-form.textarea name="meta_keyword" :value="$blog->meta->meta_description ?? ''" class="meta_key" :rows="5"
+                <x-form.input-label for="meta_keywords" value="Meta Keywords" />
+                <x-form.textarea name="meta_keywords" :value="$blog->meta->meta_keywords ?? ''" class="meta_key" :rows="5"
                     placeholder="Meta Keywords" />
             </div>
         </div>
