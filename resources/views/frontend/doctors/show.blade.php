@@ -52,19 +52,19 @@
                             <span class="num">{{ number_format($doctor->rating, 1) }}</span>
                         </div>
                         <div class="sidebar-fee">
-                            ₹{{ number_format($doctor->consultation_price ?? 0) }}
+                            {{ MONEY }}{{ number_format($doctor->consultation_price ?? 0) }}
                             <small>+ Consultation Fee</small>
                         </div>
-                        <a href="{{ route('appointments.create', $doctor->slug) }}"
+                        {{-- <a href="{{ route('appointments.create', $doctor->slug) }}"
                             class="btn btn-primary-custom w-100 justify-content-center mb-3">
                             <i class="bi bi-calendar-check"></i> Book Appointment
-                        </a>
+                        </a> --}}
                         <div class="sidebar-divider"></div>
                         <div class="sidebar-label"><i class="bi bi-info-circle me-1 text-primary-custom"></i>Specialties
                         </div>
                         <div class="d-flex flex-wrap gap-1 mb-3">
                             @foreach ($specialtyNames as $name)
-                                <span class="spec-tag">{{ $name }}</span>
+                                <span class="spec-tag">{!! $name !!}</span>
                             @endforeach
                         </div>
                         @if ($doctor->hospital)
@@ -73,7 +73,7 @@
                             <a href="{{ route('front.hospitals.show', $doctor->hospital->slug) }}"
                                 class="text-decoration-none">
                                 <div class="hospital-mini-card">
-                                    <img src="{{ $doctor->hospital->logo ? asset($doctor->hospital->logo) : 'https://via.placeholder.com/40?text=H' }}"
+                                    <img class="img-fluid"src="{{ $doctor->hospital->logo ? asset($doctor->hospital->logo) : 'https://via.placeholder.com/40?text=H' }}"
                                         alt="{{ $doctor->hospital->name }}" />
                                     <div>
                                         <p class="h-name">{{ $doctor->hospital->name }}</p>
@@ -142,7 +142,7 @@
                             <h4><i class="bi bi-grid-3x3-gap me-2 text-primary-custom"></i>Specializations</h4>
                             <div class="d-flex flex-wrap">
                                 @foreach ($specialtyNames as $name)
-                                    <span class="spec-tag">{{ $name }}</span>
+                                    <span class="spec-tag">{!! $name !!}</span>
                                 @endforeach
                             </div>
                         </div>

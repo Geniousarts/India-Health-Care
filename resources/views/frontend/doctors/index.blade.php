@@ -76,14 +76,14 @@
                                 </div>
                             </div>
                             <div class="filter-section">
-                                <h6 class="filter-label"><i class="bi bi-currency-rupee me-1"></i>Fee Range</h6>
+                                <h6 class="filter-label"><i class="bi bi-currency-dollar me-1"></i>Fee Range</h6>
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="small text-muted">Up to ₹<span id="feeLabel">{{ request('max_price', 2000) }}</span></span>
+                                    <span class="small text-muted">Up to {{ MONEY }}<span id="feeLabel">{{ request('max_price', 2000) }}</span></span>
                                 </div>
-                                <input type="range" class="fee-slider" name="max_price" id="filterFee" min="500" max="5000" step="100" value="{{ request('max_price', 2000) }}" />
+                                <input type="range" class="fee-slider" name="max_price" id="filterFee" min="10" max="5000" step="15" value="{{ request('max_price', 2000) }}" />
                                 <div class="d-flex justify-content-between small text-muted">
-                                    <span>₹500</span>
-                                    <span>₹5,000+</span>
+                                    <span>{{ MONEY }}10</span>
+                                    <span>{{ MONEY }}5,000+</span>
                                 </div>
                             </div>
                             <div class="filter-section">
@@ -145,7 +145,7 @@
                                     </div>
                                     <div class="doc-footer">
                                         <div class="doc-fee">
-                                            ₹{{ number_format($doctor->consultation_price ?? 0) }}
+                                            {{ MONEY }}{{ number_format($doctor->consultation_price ?? 0) }}
                                             <small>+</small>
                                         </div>
                                         <div class="d-flex gap-1">

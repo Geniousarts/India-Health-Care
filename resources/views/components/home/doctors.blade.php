@@ -58,7 +58,7 @@
 
                         <div class="doc-footer">
                             <div class="doc-fee">
-                                ₹{{ number_format($doctor->consultation_price ?? 0) }}
+                               {{ MONEY }}{{ number_format($doctor->consultation_price ?? 0) }}
                                 <small>+</small>
                             </div>
 
