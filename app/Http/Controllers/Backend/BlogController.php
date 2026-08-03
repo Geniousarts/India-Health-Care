@@ -125,7 +125,15 @@ class BlogController extends Controller
                     'long_descp' => $request->long_descp,
                     'post_tags' => $post_tags,
                 ]);
+
                 $blog->meta()->updateOrCreate([], [
+                    'meta_description' => $request->meta_description,
+                    'meta_keywords' => $request->meta_keywords,
+                ]);
+                $blog->meta()->updateOrCreate([
+                    'metable_id' => $blog->id,
+                    'metable_type' => Blog::class,
+                ], [
                     'meta_description' => $request->meta_description,
                     'meta_keywords' => $request->meta_keywords,
                 ]);

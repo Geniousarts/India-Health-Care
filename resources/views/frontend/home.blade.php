@@ -8,7 +8,7 @@
     @section('main')
     @section('title', $template->site_title)
     @section('meta_description', $template->site_title ?? '')
-    @section('meta_keywords', '')
+    @section('meta_keywords', $template->meta_keywords ?? '')
 
     <x-home.hero />
     <x-home.doctors :$doctors />

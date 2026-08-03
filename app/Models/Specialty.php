@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Specialty extends Model
 {
     public $timestamps = false;
-
+    protected $with = ['meta'];
     // ✅ FIX: Use fillable (not guarded)
     protected $fillable = [
         'name',
@@ -22,4 +22,12 @@ class Specialty extends Model
     protected $casts = [
         'status' => 'boolean',
     ];
+
+    /**
+     * Meta tags
+     */
+    public function meta()
+    {
+        return $this->morphOne(Metainfo::class, 'metable');
+    }
 }

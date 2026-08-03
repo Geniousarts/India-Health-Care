@@ -21,15 +21,9 @@ use Illuminate\Support\Facades\Mail;
 
 class FrontendController extends Controller
 {
-    public ?SiteSetting $template;
-
-    public function __construct()
-    {
-        $this->template = SiteSetting::find(1);
-    }
     public function index()
     {
-        $template =  $this->template;
+        $template = SiteSetting::find(1);
         // // Get featured hospitals first, then top rated if no featured
         // $featuredHospitals = Hospital::orderByDesc('featured')
         //     ->orderByDesc('rating')
@@ -118,13 +112,13 @@ class FrontendController extends Controller
 
         $locations = Location::where('status', 0)->get();
         $specialties = Specialty::where('status', 0)->get();
-        $template= $this->template;
+
         return view('frontend.hospitals.index', compact('hospitals', 'locations', 'specialties'));
     }
 
     public function hospitalShow($slug)
     {
-        $hospital = Hospital::where('slug', $slug)
+        $hospital = Hospital::where('slug', $slug)->with('meta')
             ->where('status', 0)
             ->firstOrFail();
 
@@ -132,8 +126,9 @@ class FrontendController extends Controller
 
         $specialties = Specialty::whereIn('id', explode(',', $hospital->specialty_ids ?? ''))->get();
         $facilities = Facility::whereIn('id', explode(',', $hospital->facilities_ids ?? ''))->get();
+        $template = SiteSetting::find(1);
 
-        return view('frontend.hospitals.show', compact('hospital', 'doctors', 'specialties', 'facilities'));
+        return view('frontend.hospitals.show', compact('template', 'hospital', 'doctors', 'specialties', 'facilities'));
     }
 
     public function doctors(Request $request)
@@ -212,7 +207,7 @@ class FrontendController extends Controller
     {
         $doctor = Doctor::where('slug', $slug)
             ->where('status', 0)
-            ->with('hospital')
+            ->with('hospital', 'meta') // Eager load the meta relationship
             ->firstOrFail();
 
         $specialtyNames = [];
@@ -230,8 +225,9 @@ class FrontendController extends Controller
             ->where('status', 0)
             ->take(4)
             ->get();
+        $template = SiteSetting::find(1);
 
-        return view('frontend.doctors.show', compact('doctor', 'specialtyNames', 'serviceNames', 'relatedDoctors'));
+        return view('frontend.doctors.show', compact('template', 'doctor', 'specialtyNames', 'serviceNames', 'relatedDoctors'));
     }
 
     public function services()
@@ -273,7 +269,7 @@ class FrontendController extends Controller
 
     public function blogShow($slug)
     {
-        $blog = Blog::where('post_slug', $slug)->where('status', 0)->firstOrFail();
+        $blog = Blog::where('post_slug', $slug)->with('meta')->where('status', 0)->firstOrFail();
 
         $relatedBlogs = Blog::where('id', '!=', $blog->id)
             ->where('blogcat_id', $blog->blogcat_id)

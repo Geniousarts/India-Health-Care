@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Doctor extends Model
 {
     use HasFactory;
-
+    protected $with = ['meta'];
     // ✅ Fillable (complete + secure)
     protected $fillable = [
         'hospital_id',

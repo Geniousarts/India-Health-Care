@@ -4,6 +4,7 @@ use App\Http\Controllers\CodeGeneratorController;
 use App\Http\Controllers\Frontend\AppointmentController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\SitemapController;
+use App\Models\Doctor;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -46,11 +47,21 @@ Route::get('/book/{slug}', [AppointmentController::class, 'create'])->name('appo
 Route::post('/book', [AppointmentController::class, 'store'])->name('appointments.store');
 Route::get('/appointment/success/{id}', [AppointmentController::class, 'success'])->name('appointments.success');
 
-// Code Generator Routes
-Route::get('/code-generator', [CodeGeneratorController::class, 'showForm'])->name('code-generator.show');
-Route::post('/code-generator', [CodeGeneratorController::class, 'generate'])->name('code-generator.generate');
+// // Code Generator Routes
+// Route::get('/code-generator', [CodeGeneratorController::class, 'showForm'])->name('code-generator.show');
+// Route::post('/code-generator', [CodeGeneratorController::class, 'generate'])->name('code-generator.generate');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
+
+Route::get('/try', function () {
+  $d=Doctor::first();
+  $meta = $d->meta()->updateOrCreate([
+    'meta_description' => 'Test',
+    'meta_keywords' => 'Laravel',
+]);
+
+});
+
 require __DIR__.'/admin.php';
 
 // require __DIR__ . '/auth.php';

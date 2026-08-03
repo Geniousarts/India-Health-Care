@@ -126,6 +126,7 @@ class DoctorController extends Controller
      */
     public function update(Request $request, Doctor $doctor)
     {
+
         $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
@@ -137,6 +138,7 @@ class DoctorController extends Controller
 
         return $this->executeWithNotification(
             function () use ($request, $doctor) {
+
                 $data = $request->all();
                 $data['slug'] = Str::slug($request->first_name . ' ' . $request->last_name);
                 if ($request->hasFile('profile_image')) {
@@ -148,11 +150,15 @@ class DoctorController extends Controller
                 $data['service_ids'] = array_map('intval', $request->input('service_ids', []));
                 $data['education_ids'] = array_map('intval', $request->input('education_ids', []));
                 $data['featured'] = $request->boolean('featured');
-                $doctor->update($data);
-                $doctor->meta()->updateOrCreate([], [
+
+                $doctor->meta()->updateOrCreate([
+                    'metable_id' => $doctor->id,
+                    'metable_type' => Doctor::class,
+                ], [
                     'meta_description' => $request->meta_description,
                     'meta_keywords' => $request->meta_keywords,
                 ]);
+                $doctor->update($data);
             },
             'Doctor Updated Successfully',
             'Failed to update doctor.'

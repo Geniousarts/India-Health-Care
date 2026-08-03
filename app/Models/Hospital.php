@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Hospital extends Model
 {
     use HasFactory;
-
+    protected $with = ['meta'];
     // ✅ FIX: Use fillable (not guarded)
     protected $fillable = [
         'name',
@@ -89,12 +89,11 @@ class Hospital extends Model
 
         return Location::whereIn('id', $ids);
     }
-       /**
+    /**
      * Meta tags
      */
-     public function meta()
+    public function meta()
     {
         return $this->morphOne(Metainfo::class, 'metable');
     }
-
 }
