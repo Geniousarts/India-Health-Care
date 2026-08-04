@@ -4,12 +4,27 @@
 
     {{-- Profile Image --}}
     @php
-        $profileImage = is_array($doctor->profile_image ?? null) ? ($doctor->profile_image[0] ?? '') : ($doctor->profile_image ?? '');
-        $small_img = !empty($profileImage)
-            ? explode('.', $profileImage)[0] . '_thumb.' . explode('.', $profileImage)[1]
-            : '/upload/no_image.jpg';
-    @endphp
+    $profileImage = is_array($doctor->profile_image ?? null)
+        ? ($doctor->profile_image[0] ?? '')
+        : ($doctor->profile_image ?? '');
 
+    if (!empty($profileImage)) {
+        $pathInfo = pathinfo($profileImage);
+
+        $thumbImage = $pathInfo['dirname'] . '/' .
+                      $pathInfo['filename'] . '_thumb.' .
+                      $pathInfo['extension'];
+
+        // Check if thumb file exists
+        if (file_exists(public_path($thumbImage))) {
+            $small_img = $thumbImage;
+        } else {
+            $small_img = $profileImage;
+        }
+    } else {
+        $small_img = '/upload/no_image.jpg';
+    }
+@endphp
     <div class="row">
         <div class="col-sm-10">
             <x-form.input-label for="post_image" value="Image" />

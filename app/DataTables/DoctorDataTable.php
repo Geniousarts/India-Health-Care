@@ -20,18 +20,35 @@ class DoctorDataTable extends DataTable
             ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
+             ->addColumn('image', function ($row) {
+                $img = ! empty($row->profile_image) || file_exists(asset($row->profile_image)) ? asset($row->profile_image) : url('upload/no_image.jpg');
+
+                return '<img style="width: 50px; height: 50px;" class="rounded-circle"
+                                                    src="'.$img.'"
+                                                    alt="profile">';
+            })
+
+             ->addColumn('consultation_price', function ($row) {
+                return '<span class="badge badge-primary"> '.MONEY .abs($row->consultation_price).'</span>';
+            })
+
             // Doctor Name
             ->addColumn('name', function ($row) {
-                return trim($row->first_name.' '.$row->middle_name.' '.$row->last_name);
+                return trim($row->first_name.' '.$row->middle_name.' '.$row->last_name).
+                    '<br><span class="badge badge-light"> '.$row->email.' </span>'.
+                    '<br><span class="badge badge-light"> '.$row->phone.' </span>';
             })
 
             // Hospital
             ->addColumn('hospital', function ($row) {
-                return optional($row->hospital)->name ?? '-';
+               return "<span class='badge badge-success'>" . ($row->hospital?->name ?? '') . "</span>";
             })
 
-            ->addColumn('info', function ($row) {
-                return 'E: '.$row->email.'<br> P: '.$row->phone;
+        ->addColumn('gender', function ($row) {
+                return  "<span class='badge badge-info'>" .ucfirst($row->gender) . "</span>";
+            })
+             ->addColumn('rating', function ($row) {
+                return abs($row->rating) ." / 5" ;
             })
             // Status button
             ->addColumn('status', function ($row) {
@@ -65,14 +82,14 @@ class DoctorDataTable extends DataTable
                         </a>';
             })
 
-            ->rawColumns(['checkbox', 'status', 'action', 'info']);
+            ->rawColumns(['checkbox', 'name', 'gender', 'consultation_price', 'rating', 'image', 'hospital', 'status', 'action']);
     }
 
     public function query(Doctor $model)
     {
         return $model->newQuery()
             ->with('hospital')
-            ->select('id', 'first_name', 'middle_name', 'last_name', 'email', 'phone', 'consultation_price', 'rating', 'status', 'hospital_id', 'created_at');
+            ->select('id', 'first_name', 'profile_image', 'middle_name', 'last_name', 'gender', 'email', 'phone', 'consultation_price', 'rating', 'status', 'hospital_id', 'created_at');
     }
 
     public function html()
@@ -130,11 +147,13 @@ class DoctorDataTable extends DataTable
                 ->width(50)
                 ->title('<input type="checkbox" class="form-check-input" id="select_all_ids">'),
             Column::make('id')->title('ID'),
-            Column::make('name')->name('first_name')->title('Doctor Name'),
-            Column::make('hospital')->name('hospital.name')->title('Hospital'),
-            Column::make('info')->name('email')->title('Info'),
-            Column::make('consultation_price')->title('Consultation Fee'),
-            Column::make('rating')->title('Rating'),
+            Column::computed('image')->title('Profile Image')->orderable(false)->searchable(false),
+            Column::computed('name')->title('Doctor Details'),
+            Column::computed('gender')->title('Gender'),
+            Column::computed('hospital')->name('hospital.name')->title('Hospital'),
+
+            Column::computed('consultation_price')->title('Consultation Fee'),
+            Column::computed('rating')->title('Rating'),
             Column::computed('status')->title('Status')->orderable(false)->searchable(false),
             Column::computed('action')->title('Actions')->exportable(false)->printable(false)->orderable(false)->searchable(false)->width(60)->addClass('text-center'),
         ];

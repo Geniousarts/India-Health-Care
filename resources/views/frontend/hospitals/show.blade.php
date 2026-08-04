@@ -1,8 +1,8 @@
 <x-front-layout>
 
-    @section('title', $doctor->meta->meta_title ?? $doctor->full_name . ' — ' . config('app.name') )
-    @section('meta_description', $doctor->meta->meta_description ?? $template->meta_description)
-    @section('meta_keywords', $doctor->meta->meta_keywords ?? $template->meta_keywords)
+    @section('title', $hospital->meta->meta_title ?? $hospital->name . ' — ' . config('app.name') )
+    @section('meta_description', $hospital->meta->meta_description ?? $template->meta_description)
+    @section('meta_keywords', $hospital->meta->meta_keywords ?? $template->meta_keywords)
 
     @section('style')
         <style>
