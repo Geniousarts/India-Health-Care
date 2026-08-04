@@ -11,14 +11,12 @@
   <div class="container hero-content">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb" style="background:transparent;padding:0;margin-bottom:16px">
-        <li class="breadcrumb-item"><a href="index.php" style="color:rgba(255,255,255,0.5);text-decoration:none;font-weight:500;font-size:13px">Home</a></li>
+        <li class="breadcrumb-item"><a href="{{  route('home') }}" style="color:rgba(255,255,255,0.5);text-decoration:none;font-weight:500;font-size:13px">Home</a></li>
         <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.8);font-size:13px">About Us</li>
       </ol>
     </nav>
-    <div class="hero-badge fade-up"><i class="bi bi-info-circle"></i> About Apollo Health Portal</div>
-    <h1 class="hero-title fade-up">About Apollo Health Portal</h1>
-    <p class="hero-subtitle fade-up">India's most trusted healthcare network since 1983</p>
-  </div>
+   <h1 class="hero-title fade-up">{{  $about->name }}</h1>
+ </div>
 </section>
 
 
