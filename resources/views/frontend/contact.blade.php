@@ -2,9 +2,9 @@
     @section('title', 'Contact Us — ' . (config('app.name') ?? ''))
 
     @php
-        $contactPhone = $template->phone ?? '+91-880-009-4414';
+        $contactPhone = $template->phone ?? '+91-9990366199';
         $contactEmail = $template->email ?? 'info@indihealthcare.com';
-        $whatsappUrl = 'https://wa.me/918800094414';
+        $whatsappUrl = 'https://wa.me/919990366199';
     @endphp
 
     <section class="portal-hero">

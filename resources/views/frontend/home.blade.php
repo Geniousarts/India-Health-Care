@@ -7,7 +7,7 @@
     @endphp
     @section('main')
     @section('title', $template->site_title)
-    @section('meta_description', $template->site_title ?? '')
+    @section('meta_description', $template->meta_description ?? '')
     @section('meta_keywords', $template->meta_keywords ?? '')
 
     <x-home.hero />

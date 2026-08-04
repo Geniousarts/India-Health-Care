@@ -76,7 +76,6 @@ class MenuController extends Controller
         $type = ['Page', 'Url', 'External Page', 'Category'];
         $menugroup = Menugroup::pluck('title', 'id');
         $menus = Menu::pluck('title', 'id');
-
         return view('backend.menu.edit_menu', compact('menu', 'menus', 'type', 'menugroup'));
     }
 

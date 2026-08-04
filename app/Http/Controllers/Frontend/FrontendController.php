@@ -12,9 +12,11 @@ use App\Models\Doctor;
 use App\Models\Facility;
 use App\Models\Hospital;
 use App\Models\Location;
+use App\Models\Menu;
 use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Models\Specialty;
+use App\Models\Page;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -67,20 +69,26 @@ class FrontendController extends Controller
             'recentBlogs'
         ));
     }
-
+    public function about()
+    {
+        $template = SiteSetting::find(1);
+        $menu= Menu::where('url','about-us')->first();
+        $about= Page::where('menu_id',$menu->id)->first();
+        return view('frontend.about', compact('template', 'about'));
+    }
     public function hospitals(Request $request)
     {
         $hospitals = Hospital::where('status', 0)
             ->when($request->search, function ($query) use ($request) {
-                $query->where('name', 'like', '%'.$request->search.'%')
-                    ->orWhere('address', 'like', '%'.$request->search.'%')
-                    ->orWhere('short_description', 'like', '%'.$request->search.'%');
+                $query->where('name', 'like', '%' . $request->search . '%')
+                    ->orWhere('address', 'like', '%' . $request->search . '%')
+                    ->orWhere('short_description', 'like', '%' . $request->search . '%');
             })
             ->when($request->location, function ($query) use ($request) {
-                $query->where('location_ids', 'like', '%'.$request->location.'%');
+                $query->where('location_ids', 'like', '%' . $request->location . '%');
             })
             ->when($request->specialty, function ($query) use ($request) {
-                $query->where('specialty_ids', 'like', '%'.$request->specialty.'%');
+                $query->where('specialty_ids', 'like', '%' . $request->specialty . '%');
             })
             ->when($request->min_rating, function ($query) use ($request) {
                 $query->where('rating', '>=', $request->min_rating);
@@ -138,17 +146,17 @@ class FrontendController extends Controller
             ->when($request->search, function ($query) use ($request) {
                 $search = $request->search;
                 $query->where(function ($q) use ($search) {
-                    $q->where('first_name', 'like', '%'.$search.'%')
-                        ->orWhere('last_name', 'like', '%'.$search.'%')
-                        ->orWhere('middle_name', 'like', '%'.$search.'%')
-                        ->orWhereRaw("CONCAT(first_name, ' ', middle_name, ' ', last_name) LIKE ?", ['%'.$search.'%'])
-                        ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ['%'.$search.'%'])
-                        ->orWhere('email', 'like', '%'.$search.'%')
-                        ->orWhere('short_description', 'like', '%'.$search.'%');
+                    $q->where('first_name', 'like', '%' . $search . '%')
+                        ->orWhere('last_name', 'like', '%' . $search . '%')
+                        ->orWhere('middle_name', 'like', '%' . $search . '%')
+                        ->orWhereRaw("CONCAT(first_name, ' ', middle_name, ' ', last_name) LIKE ?", ['%' . $search . '%'])
+                        ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ['%' . $search . '%'])
+                        ->orWhere('email', 'like', '%' . $search . '%')
+                        ->orWhere('short_description', 'like', '%' . $search . '%');
                 });
             })
             ->when($request->specialty, function ($query) use ($request) {
-                $query->where('specialty_ids', 'like', '%'.$request->specialty.'%');
+                $query->where('specialty_ids', 'like', '%' . $request->specialty . '%');
             })
             ->when($request->hospital, function ($query) use ($request) {
                 $query->where('hospital_id', $request->hospital);
@@ -251,11 +259,11 @@ class FrontendController extends Controller
                 $query->where('blogcat_id', $request->category);
             })
             ->when($request->tag, function ($query) use ($request) {
-                $query->where('post_tags', 'like', '%'.$request->tag.'%');
+                $query->where('post_tags', 'like', '%' . $request->tag . '%');
             })
             ->when($request->search, function ($query) use ($request) {
-                $query->where('post_title', 'like', '%'.$request->search.'%')
-                    ->orWhere('short_descp', 'like', '%'.$request->search.'%');
+                $query->where('post_title', 'like', '%' . $request->search . '%')
+                    ->orWhere('short_descp', 'like', '%' . $request->search . '%');
             })
             ->latest()
             ->paginate(9);
@@ -293,7 +301,8 @@ class FrontendController extends Controller
 
     public function contact()
     {
-        return view('frontend.contact');
+        $template = SiteSetting::find(1);
+        return view('frontend.contact', compact('template'));
     }
 
     public function thankyou()
@@ -319,7 +328,7 @@ class FrontendController extends Controller
         }
 
         // Prepare email data
-        $subject = 'Enquiry Form - '.$siteSetting->site_title;
+        $subject = 'Enquiry Form - ' . $siteSetting->site_title;
         $data = [
             'name' => $validated['name'],
             'company' => $validated['company'],
@@ -341,7 +350,7 @@ class FrontendController extends Controller
                 'alert-type' => 'success',
             ]);
         } catch (\Exception $e) {
-            Log::error('Contact Mail Error: '.$e->getMessage());
+            Log::error('Contact Mail Error: ' . $e->getMessage());
 
             return back()->withErrors([
                 'email' => 'Failed to send your message. Please try again later.',
@@ -386,7 +395,7 @@ class FrontendController extends Controller
         }
 
         // Prepare email data
-        $subject = 'Enquiry Form - '.$hospital;
+        $subject = 'Enquiry Form - ' . $hospital;
         $data = [
             'patient_name' => $validated['patient_name'],
             'whatsapp_number' => $validated['whatsapp_number'],
@@ -407,7 +416,7 @@ class FrontendController extends Controller
                 'alert-type' => 'success',
             ]);
         } catch (\Exception $e) {
-            Log::error('Enquiry Mail Error: '.$e->getMessage());
+            Log::error('Enquiry Mail Error: ' . $e->getMessage());
 
             return back()->withErrors([
                 'email' => 'Failed to send your message. Please try again later.',
@@ -421,15 +430,15 @@ class FrontendController extends Controller
 
         $doctors = Doctor::where('status', 0)
             ->where(function ($q) use ($query) {
-                $q->where('first_name', 'like', '%'.$query.'%')
-                    ->orWhere('last_name', 'like', '%'.$query.'%');
+                $q->where('first_name', 'like', '%' . $query . '%')
+                    ->orWhere('last_name', 'like', '%' . $query . '%');
             })
             ->with('hospital')
             ->take(5)
             ->get();
 
         $hospitals = Hospital::where('status', 0)
-            ->where('name', 'like', '%'.$query.'%')
+            ->where('name', 'like', '%' . $query . '%')
             ->take(5)
             ->get();
 

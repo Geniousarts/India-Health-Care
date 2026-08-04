@@ -16,7 +16,7 @@
     <!-- Favicon -->
     <link rel="shortcut icon" href="{{ asset($template->favicon) }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
+    <link rel="canonical" href="{{ url()->current() }}">
     <!-- CSS here -->
 
 

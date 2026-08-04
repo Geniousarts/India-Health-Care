@@ -47,10 +47,10 @@ class PageController extends Controller
      */
     public function create()
     {
-        $menus = Menu::join('pages', 'pages.id', '!=', 'menus.id')
-            ->where('menus.type', '=', 0)
-            ->pluck('menus.title', 'menus.id');
-
+        $menus = Menu::where('type',0)->whereNotIn('id', function ($query) {
+            $query->select('menu_id')
+                ->from('pages');
+        })->pluck('title', 'id');
         return view('backend.pages.add_pages', compact('menus'));
     }
 
@@ -85,7 +85,7 @@ class PageController extends Controller
             ];
         } catch (\Exception $e) {
             $notification = [
-                'message' => 'Error occurred: '.$e->getMessage(),
+                'message' => 'Error occurred: ' . $e->getMessage(),
                 'alert-type' => 'error',
             ];
         }
@@ -106,7 +106,15 @@ class PageController extends Controller
      */
     public function edit(Page $page)
     {
-        $menus = Menu::with('page')->where('menus.type', 0)->pluck('menus.title', 'menus.id');
+         $menus = Menu::where('type', 0)
+        ->where(function ($query) use ($page) {
+            $query->whereNotIn('id', function ($subQuery) {
+                $subQuery->select('menu_id')
+                    ->from('pages');
+            })
+            ->orWhere('id', $page->menu_id);
+        })
+        ->pluck('title', 'id');
 
         return view('backend.pages.edit_pages', compact('page', 'menus'));
     }
@@ -122,7 +130,7 @@ class PageController extends Controller
         if ($request->file('image') != null) {
             if (file_exists($page->image)) {
                 $img = explode('.', $page->image);
-                $small_img = $img[0].'_'.$this->image_preset[0]->name.'.'.$img[1];
+                $small_img = $img[0] . '_' . $this->image_preset[0]->name . '.' . $img[1];
                 unlink($small_img);
                 unlink($page->image);
             }
@@ -157,7 +165,7 @@ class PageController extends Controller
             }
         } catch (\Exception $e) {
             $notification = [
-                'message' => 'Error occurred: '.$e->getMessage(),
+                'message' => 'Error occurred: ' . $e->getMessage(),
                 'alert-type' => 'error',
             ];
         }
