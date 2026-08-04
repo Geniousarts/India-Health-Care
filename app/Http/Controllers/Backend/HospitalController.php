@@ -248,8 +248,9 @@ class HospitalController extends Controller
 
 
                 $hospital->meta()->updateOrCreate([], [
-                    'meta_description' => $request->meta_description,
-                    'meta_keywords' => $request->meta_keywords,
+                    'meta_title' => $request->meta_title ?? '',
+                    'meta_description' => $request->meta_description ?? '',
+                    'meta_keywords' => $request->meta_keywords ?? '',
                 ]);
             },
             'Hospital Updated Successfully',

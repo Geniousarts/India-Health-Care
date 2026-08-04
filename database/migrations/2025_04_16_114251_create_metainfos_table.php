@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('metable_type');
 
             // Your meta fields
+            $table->string('meta_title')->nullable();
             $table->string('meta_description')->nullable();
             $table->string('meta_keywords')->nullable();
 

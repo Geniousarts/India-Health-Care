@@ -155,8 +155,9 @@ class DoctorController extends Controller
                     'metable_id' => $doctor->id,
                     'metable_type' => Doctor::class,
                 ], [
-                    'meta_description' => $request->meta_description,
-                    'meta_keywords' => $request->meta_keywords,
+                    'meta_title' => $request->meta_title ?? '',
+                    'meta_description' => $request->meta_description ?? '',
+                    'meta_keywords' => $request->meta_keywords ?? '',
                 ]);
                 $doctor->update($data);
             },

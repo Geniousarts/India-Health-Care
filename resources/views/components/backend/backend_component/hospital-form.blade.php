@@ -192,6 +192,15 @@
         </div>
     </div>
     <div class="row">
+        <div class="col-sm-12">
+            <div class="mb-3">
+                <x-form.input-label for="meta_title" value="Meta Title" />
+                <x-form.text-input name="meta_title" :value="$hospital->meta->meta_title ?? ''" placeholder="Meta Title" />
+                <x-form.input-error :messages="$errors->get('meta_title')" class="mt-2" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
         <div class="col-sm-6">
             <div class="mb-3">
                 <x-form.input-label for="type" value="Meta Description" />
