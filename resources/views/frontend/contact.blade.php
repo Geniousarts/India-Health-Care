@@ -48,7 +48,7 @@
                         <div class="contact-icon" style="background:#e8f5ee;color:var(--primary)"><i class="bi bi-geo-alt-fill"></i></div>
                         <div>
                             <h6>Address</h6>
-                            <p>Sarita Vihar, Delhi Mathura Road, New Delhi - 110076</p>
+                            <p>{{ $template->address }}</p>
                         </div>
                     </div>
                 </div>
