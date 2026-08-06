@@ -25,7 +25,7 @@ class FrontendController extends Controller
 {
     public function index()
     {
-        $template = SiteSetting::find(1);
+        $template = SiteSetting::select('site_title', 'meta_description', 'meta_keywords')->find(1);
         // // Get featured hospitals first, then top rated if no featured
         // $featuredHospitals = Hospital::orderByDesc('featured')
         //     ->orderByDesc('rating')
@@ -69,12 +69,19 @@ class FrontendController extends Controller
             'recentBlogs'
         ));
     }
-    public function about()
+    public function pages($slug)
     {
-        $template = SiteSetting::find(1);
-        $menu= Menu::where('url','about-us')->first();
-        $about= Page::where('menu_id',$menu->id)->first();
-        return view('frontend.about', compact('template', 'about'));
+
+        $template = SiteSetting::select('site_title', 'meta_description', 'meta_keywords')->find(1);
+        $menu = Menu::where('url', $slug)->where('status', 0)->first();
+        if (!$menu) {
+            abort(404);
+        }
+        $page = Page::where('menu_id', $menu->id)->where('status', 0)->firstOrFail();
+        if (!$page) {
+            abort(404);
+        }
+        return view('frontend.page', compact('template', 'page'));
     }
     public function hospitals(Request $request)
     {

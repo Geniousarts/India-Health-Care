@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Route;
 
 // Frontend Routes
 Route::get('/', [FrontendController::class, 'index'])->name('home');
-Route::get('/about-us', [FrontendController::class, 'about'])->name('about-us');
+Route::get('/page/{slug}', [FrontendController::class, 'pages']);
 Route::get('/hospitals', [FrontendController::class, 'hospitals'])->name('front.hospitals.index');
 Route::get('/hospitals/{slug}', [FrontendController::class, 'hospitalShow'])->name('front.hospitals.show');
 Route::post('/enquiry', [FrontendController::class, 'enquirysend'])->name('front.enquiry.send');

@@ -16,8 +16,8 @@ class MenuDataTable extends DataTable
             ->setRowClass(fn ($row) => 'row-'.$row->id)
             ->addColumn('status', function ($row) {
                 $name = 'Menu';
-                $badge = $row->status == 1 ? 'success' : 'danger';
-                $statusText = $row->status == 1 ? 'Active' : 'Deactive';
+                $badge = $row->status == 0 ? 'success' : 'danger';
+                $statusText = $row->status == 0 ? 'Active' : 'Deactive';
 
                 return '<button type="button"
                             onClick="statusFunction('.$row->id.', \''.$name.'\')"

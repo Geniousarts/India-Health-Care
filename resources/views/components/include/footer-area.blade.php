@@ -97,7 +97,23 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p class="mb-0">Copyrights &copy;  {{ date('Y')  . ' ' .$site->copywrite }}. All Rights Reserved. </p>
+                <div class="container">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+
+                        <!-- Copyright -->
+                        <div class="mb-2 mb-md-0">
+                            &copy; {{ date('Y') . ' ' . $site->copywrite }}. All Rights Reserved.
+                        </div>
+
+                        <!-- Footer Links -->
+                        <div class="footer-links d-flex gap-2">
+                            <a href="{{ url('page/terms-and-conditions') }}">Terms &amp; Conditions</a> <span class="mt-1">|</span>
+                            <a href="{{ url('page/privacy-policy') }}">Privacy Policy</a>
+                        </div>
+
+                    </div>
+                </div>
+
         </div>
     </div>
 </footer>
@@ -112,8 +128,7 @@
 </div>
 
 <button id="backToTop" class="btn btn-primary-custom rounded-circle position-fixed"
-    style="bottom:80px;right:20px;width:44px;height:44px;padding:0;display:none;z-index:999" aria-label="Back to top"><i
-        class="bi bi-arrow-up"></i></button>
+    style="right:20px;display:none;z-index:999" aria-label="Back to top"><i class="bi bi-arrow-up px-3"></i></button>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{{ asset('frontend/assets/js/data.js') }}"></script>
 <script src="{{ asset('frontend/assets/js/main.js') }}"></script>
