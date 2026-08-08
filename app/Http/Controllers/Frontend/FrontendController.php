@@ -148,6 +148,7 @@ class FrontendController extends Controller
 
     public function doctors(Request $request)
     {
+
         $doctors = Doctor::where('status', 0)
             ->with('hospital')
             ->when($request->search, function ($query) use ($request) {
@@ -195,10 +196,12 @@ class FrontendController extends Controller
                         $query->orderBy('first_name');
                         break;
                     default:
-                        $query->latest();
+                       $query->orderByDesc('rating')->latest();
                 }
             }, function ($query) {
-                $query->latest();
+               $query->orderByDesc('rating')
+      ->latest();
+
             })
             ->paginate(12);
 

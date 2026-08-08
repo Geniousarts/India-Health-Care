@@ -1,6 +1,6 @@
 <x-front-layout>
 
-    @section('title', $hospital->meta->meta_title ?? $hospital->name . ' — ' . config('app.name') )
+    @section('title', $hospital->meta->meta_title ?? $hospital->name . ' — ' . config('app.name'))
     @section('meta_description', $hospital->meta->meta_description ?? $template->meta_description)
     @section('meta_keywords', $hospital->meta->meta_keywords ?? $template->meta_keywords)
 
@@ -897,8 +897,12 @@
             <div class="row g-4 align-items-center">
                 <div class="col-lg-6">
                     <div class="hp-about-visual fade-up">
-                        <img src="{{ $hospital->image ? asset($hospital->image) : ($hospital->small_image ? asset($hospital->small_image) : 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=700&h=500&fit=crop') }}"
-                            alt="{{ $hospital->name }}" />
+                        <img src="{{ $hospital->image
+                            ? asset($hospital->image)
+                            : ($hospital->small_image
+                                ? asset($hospital->small_image)
+                                : asset('upload/no_image_doctor.jpg')) }}"
+                            alt="{{ $hospital->name }}">
                         <div class="hp-about-overlay">
                             @if ($hospital->number_of_beds)
                                 <div class="hp-about-pill">

@@ -1,6 +1,6 @@
 <x-front-layout>
 
-    @section('title', $doctor->meta->meta_title ?? $doctor->full_name . ' — ' . config('app.name') )
+    @section('title', $doctor->meta->meta_title ?? $doctor->full_name . ' — ' . config('app.name'))
     @section('meta_description', $doctor->meta->meta_description ?? $template->meta_description)
     @section('meta_keywords', $doctor->meta->meta_keywords ?? $template->meta_keywords)
 
@@ -74,7 +74,7 @@
                             <a href="{{ route('front.hospitals.show', $doctor->hospital->slug) }}"
                                 class="text-decoration-none">
                                 <div class="hospital-mini-card">
-                                    <img class="img-fluid"src="{{ $doctor->hospital->logo ? asset($doctor->hospital->logo) : 'https://via.placeholder.com/40?text=H' }}"
+                                    <img class="img-fluid"src="{{ $doctor->hospital->logo ? asset($doctor->hospital->logo) : 'upload/no_image_doctor' }}"
                                         alt="{{ $doctor->hospital->name }}" />
                                     <div>
                                         <p class="h-name">{{ $doctor->hospital->name }}</p>
@@ -183,7 +183,9 @@
                                         <div class="doctor-card">
                                             <div class="doc-img-wrap">
                                                 <img class="w-100"
-                                                    src="{{ $related->profile_image ? asset($related->profile_image) : 'upload/no_image_doctor.png' }}"
+                                                    src="{{ $related->profile_image
+                                                        ? asset($related->profile_image)
+                                                        : asset('upload/no_image_doctor.png') }}"
                                                     alt="{{ $related->full_name }}" />
                                             </div>
                                             <div class="doc-body">

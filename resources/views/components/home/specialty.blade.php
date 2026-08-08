@@ -27,7 +27,7 @@
                                 <i class="{{ $specialty->icon ?? 'bi bi-heart-pulse-fill' }}"></i>
                             </div>
 
-                            <h6>{{ $specialty->name }}</h6>
+                            <h6>{!! $specialty->name !!}</h6>
 
                             <p>{{ $specialty->short_description }}</p>
 
