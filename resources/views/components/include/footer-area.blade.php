@@ -1,8 +1,8 @@
 @props(['template'])
 @php
     $site = $template;
-    $quickLinks = App\Models\Menu::where('group_id', 2)->where('status', 1)->orderBy('position')->get();
-    $legalLinks = App\Models\Menu::where('group_id', 4)->where('status', 1)->orderBy('position')->get();
+    $quickLinks = App\Models\Menu::where('group_id', 2)->where('status', 0)->orderBy('position')->get();
+    $legalLinks = App\Models\Menu::where('group_id', 4)->where('status', 0)->orderBy('position')->get();
     $footerSpecialties = App\Models\Specialty::where('status', 0)->orderBy('name')->take(6)->get();
     $footerHospitals = App\Models\Hospital::where('status', 0)->orderBy('name')->take(5)->get();
 @endphp
@@ -71,7 +71,7 @@
                 <h5>Quick Links</h5>
                 <a href="{{ route('home') }}">Home</a>
                 @foreach ($quickLinks as $menu)
-                    <a href="{{ $menu->type === 1 ? $menu->url : url($menu->url) }}">{{ $menu->title }}</a>
+                    <a href="{{ $menu->type === 0 ? '/page/'.$menu->url : url($menu->url) }}">{{ $menu->title }}</a>
                 @endforeach
             </div>
             <div class="col-6 col-lg-2">

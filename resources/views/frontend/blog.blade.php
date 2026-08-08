@@ -19,18 +19,9 @@
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-8">
-                    <div class="d-flex flex-wrap gap-2 mb-4" id="blogCategories">
-                        <a href="{{ route('blogs.index') }}" class="btn btn-sm rounded-pill px-3 py-1 blog-category-btn {{ !request('category') ? 'active' : '' }}" style="border:1px solid var(--gray-200);font-weight:500;font-size:13px">All</a>
-                        @foreach($categories as $cat)
-                            <a href="{{ route('blogs.index', ['category' => $cat->id]) }}"
-                               class="btn btn-sm rounded-pill px-3 py-1 blog-category-btn {{ request('category') == $cat->id ? 'active' : '' }}"
-                               style="border:1px solid var(--gray-200);font-weight:500;font-size:13px">
-                                {{ $cat->category_name }}
-                            </a>
-                        @endforeach
-                    </div>
+                   
 
-                    <div class="row g-4" id="blogGrid">
+                    <div class="row g-4" id="blogGrids">
                         @forelse($blogs as $blog)
                             <div class="col-md-6 col-lg-6">
                                 <div class="blog-card fade-up">
@@ -42,7 +33,7 @@
                                     </div>
                                     <div class="blog-body">
                                         @if($blog->category)
-                                            <span class="blog-category">{{ $blog->category->category_name }}</span>
+                                            <span class="blog-category">{{ $blog->category->name }}</span>
                                         @endif
                                         <h5 class="blog-title">
                                             <a href="{{ route('blogs.show', $blog->post_slug) }}" class="text-decoration-none text-dark">
@@ -99,7 +90,7 @@
                         @foreach($categories as $cat)
                             <a href="{{ route('blogs.index', ['category' => $cat->id]) }}"
                                style="display:inline-block;padding:4px 14px;border-radius:50px;font-size:12px;font-weight:500;background:var(--primary-light);color:var(--primary);margin:3px;text-decoration:none">
-                                {{ $cat->category_name }}
+                                {{ $cat->name }}
                             </a>
                         @endforeach
                     </div>

@@ -730,6 +730,7 @@
         </style>
     @endsection
 
+
     {{-- ===== HERO SECTION ===== --}}
     <section class="hp-hero">
         <div class="hp-hero-pattern"></div>

@@ -393,6 +393,8 @@ class FrontendController extends Controller
         );
         if (isset($request->hospital_id)) {
             $hospital = Hospital::where('id', $request->hospital_id)->value('name') ?? '';
+        }elseif (isset($request->doctor_id)) {
+            $hospital = Doctor::where('id', $request->doctor_id)->value('name') ?? '';
         } else {
             $hospital = 'Home Page';
         }
