@@ -98,7 +98,7 @@
                     </div>
                 </div>
                 <div class="col-lg-9">
-                    <div class="result-count">
+                    <div class="result-count pb-3">
                         Showing <strong>{{ $hospitals->total() }}</strong>
                         hospital{{ $hospitals->total() !== 1 ? 's' : '' }}
                     </div>
