@@ -23,9 +23,15 @@ use Illuminate\Support\Facades\Mail;
 
 class FrontendController extends Controller
 {
+    public ?SiteSetting $template;
+
+    public function __construct()
+    {
+        $this->template = SiteSetting::select('site_title', 'meta_description', 'meta_keywords')->find(1);
+    }
     public function index()
     {
-        $template = SiteSetting::select('site_title', 'meta_description', 'meta_keywords')->find(1);
+        $template = $this->template;
         // // Get featured hospitals first, then top rated if no featured
         // $featuredHospitals = Hospital::orderByDesc('featured')
         //     ->orderByDesc('rating')
@@ -72,8 +78,8 @@ class FrontendController extends Controller
     public function pages($slug)
     {
 
-        $template = SiteSetting::select('site_title', 'meta_description', 'meta_keywords')->find(1);
-        $menu = Menu::where('url', $slug)->where('status', 0)->first();
+        $template = $this->template;
+        $menu = Menu::select('id', 'url')->where('url', $slug)->where('status', 0)->with('meta')->first();
         if (!$menu) {
             abort(404);
         }
@@ -81,10 +87,12 @@ class FrontendController extends Controller
         if (!$page) {
             abort(404);
         }
-        return view('frontend.page', compact('template', 'page'));
+        return view('frontend.page', compact('template', 'menu', 'page'));
     }
     public function hospitals(Request $request)
     {
+        $menu = Menu::select('id', 'url')->where('url', 'hospitals')->where('status', 0)->with('meta')->first();
+        $template = $this->template;
         $hospitals = Hospital::where('status', 0)
             ->when($request->search, function ($query) use ($request) {
                 $query->where('name', 'like', '%' . $request->search . '%')
@@ -128,7 +136,7 @@ class FrontendController extends Controller
         $locations = Location::where('status', 0)->get();
         $specialties = Specialty::where('status', 0)->get();
 
-        return view('frontend.hospitals.index', compact('hospitals', 'locations', 'specialties'));
+        return view('frontend.hospitals.index', compact('hospitals', 'template', 'menu', 'locations', 'specialties'));
     }
 
     public function hospitalShow($slug)
@@ -148,7 +156,8 @@ class FrontendController extends Controller
 
     public function doctors(Request $request)
     {
-
+        $menu = Menu::select('id', 'url')->where('url', 'doctors')->where('status', 0)->with('meta')->first();
+        $template = $this->template;
         $doctors = Doctor::where('status', 0)
             ->with('hospital')
             ->when($request->search, function ($query) use ($request) {
@@ -196,12 +205,11 @@ class FrontendController extends Controller
                         $query->orderBy('first_name');
                         break;
                     default:
-                       $query->orderByDesc('rating')->latest();
+                        $query->orderByDesc('rating')->latest();
                 }
             }, function ($query) {
-               $query->orderByDesc('rating')
-      ->latest();
-
+                $query->orderByDesc('rating')
+                    ->latest();
             })
             ->paginate(12);
 
@@ -209,7 +217,7 @@ class FrontendController extends Controller
         $specialties = Specialty::where('status', 0)->get();
         $locations = Location::where('status', 0)->get();
 
-        return view('frontend.doctors.index', compact('doctors', 'hospitals', 'specialties', 'locations'));
+        return view('frontend.doctors.index', compact('doctors', 'template', 'menu', 'hospitals', 'specialties', 'locations'));
     }
 
     public function doctorsBySpecialty($slug)
@@ -264,6 +272,9 @@ class FrontendController extends Controller
 
     public function blogs(Request $request)
     {
+        $template = $this->template;
+        $menu = Menu::select('id', 'url')->where('url', 'blogs')->where('status', 0)->with('meta')->first();
+
         $blogs = Blog::where('status', 0)
             ->when($request->category, function ($query) use ($request) {
                 $query->where('blogcat_id', $request->category);
@@ -282,7 +293,7 @@ class FrontendController extends Controller
         $tags = Blogtag::where('status', 0)->get();
         $recentBlogs = Blog::where('status', 0)->latest()->take(5)->get();
 
-        return view('frontend.blog', compact('blogs', 'categories', 'tags', 'recentBlogs'));
+        return view('frontend.blog', compact('blogs', 'template', 'menu', 'categories', 'tags', 'recentBlogs'));
     }
 
     public function blogShow($slug)
@@ -304,20 +315,27 @@ class FrontendController extends Controller
 
     public function specialties()
     {
+        $template = $this->template;
+        $menu = Menu::select('id', 'url')->where('url', 'specialties')->where('status', 0)->with('meta')->first();
+
         $specialties = Specialty::where('status', 0)->get();
 
-        return view('frontend.specialties', compact('specialties'));
+        return view('frontend.specialties', compact('specialties', 'template', 'menu'));
     }
 
     public function contact()
     {
         $template = SiteSetting::find(1);
-        return view('frontend.contact', compact('template'));
+        $menu = Menu::select('id', 'url')->where('url', 'specialties')->where('status', 0)->with('meta')->first();
+        return view('frontend.contact', compact('template', 'menu'));
     }
 
     public function thankyou()
     {
-        return view('frontend.thankyou');
+        $template = $this->template;
+        $menu = Menu::select('id', 'url')->where('url', 'thankyou')->where('status', 0)->with('meta')->first();
+
+        return view('frontend.thankyou', compact('template', 'menu'));
     }
 
     public function contactsend(Request $request)
@@ -393,15 +411,15 @@ class FrontendController extends Controller
                 'treatment_history.min' => 'Please describe your condition briefly (at least 5 characters).',
             ]
         );
-        $type=0;
+        $type = 0;
         if (isset($request->hospital_id)) {
-            $type=1;
+            $type = 1;
             $hospital = Hospital::where('id', $request->hospital_id)->value('name') ?? '';
-        }elseif (isset($request->doctor_id)) {
-             $type=2;
+        } elseif (isset($request->doctor_id)) {
+            $type = 2;
             $hospital = Doctor::where('id', $request->doctor_id)->first()->full_name ?? '';
         } else {
-             $type=0;
+            $type = 0;
             $hospital = 'Home Page';
         }
 

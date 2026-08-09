@@ -4,7 +4,12 @@
 <head>
     @php
     $template = App\Models\SiteSetting::find(1);
-    $menus=  App\Models\Menu::select('url','title','type')->active(0)->get();
+    $menus=  App\Models\Menu::select('url', 'title', 'type')
+    ->group(1)
+    ->active(0)
+    ->orderBy('position')
+    ->get();
+
     @endphp
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">

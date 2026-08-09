@@ -2,7 +2,7 @@
 @php
     $site = $template;
     $quickLinks = App\Models\Menu::where('group_id', 2)->where('status', 0)->orderBy('position')->get();
-    $legalLinks = App\Models\Menu::where('group_id', 4)->where('status', 0)->orderBy('position')->get();
+    $legalLinks = App\Models\Menu::where('group_id', 3)->where('status', 0)->orderBy('position')->get();
     $footerSpecialties = App\Models\Specialty::where('status', 0)->orderBy('name')->take(6)->get();
     $footerHospitals = App\Models\Hospital::where('status', 0)->orderBy('name')->take(5)->get();
 @endphp
@@ -90,7 +90,7 @@
             </div>
             <div class="col-6 col-lg-2">
                 <h5>Support</h5>
-                <a href="{{ route('front.contact') }}">Contact Us</a>
+
                 @foreach ($legalLinks as $menu)
                     <a href="{{ $menu->type === 1 ? $menu->url : url($menu->url) }}">{{ $menu->title }}</a>
                 @endforeach

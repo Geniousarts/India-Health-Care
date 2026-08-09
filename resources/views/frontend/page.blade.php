@@ -1,9 +1,8 @@
 <x-front-layout>
 
-    @section('main')
-    @section('title', $template->site_title)
-    @section('meta_description', $template->site_title ?? '')
-    @section('meta_keywords', $template->meta_keywords ?? '')
+    @section('title', $menu->meta->meta_title ?? $page->name . ' — ' . config('app.name'))
+    @section('meta_description', $menu->meta->meta_description ?? $template->meta_description)
+    @section('meta_keywords', $menu->meta->meta_keywords ?? $template->meta_keywords)
 
 
 <section class="portal-hero">
