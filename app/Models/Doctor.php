@@ -89,12 +89,16 @@ class Doctor extends Model
      */
     public function getFullNameAttribute()
     {
-        return trim($this->first_name.' '.$this->middle_name.' '.$this->last_name);
+        return implode(' ', array_filter([
+            trim($this->first_name),
+            trim($this->middle_name),
+            trim($this->last_name),
+        ]));
     }
-     /**
+    /**
      * Meta tags
      */
-     public function meta()
+    public function meta()
     {
         return $this->morphOne(Metainfo::class, 'metable');
     }

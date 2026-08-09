@@ -1,6 +1,6 @@
 <x-front-layout>
 
-    @section('title', $doctor->meta->meta_title ?? $doctor->first_name . ' — ' . config('app.name'))
+    @section('title', $doctor->meta->meta_title ?? $doctor->full_name . ' — ' . config('app.name'))
     @section('meta_description', $doctor->meta->meta_description ?? $template->meta_description)
     @section('meta_keywords', $doctor->meta->meta_keywords ?? $template->meta_keywords)
 
@@ -1291,14 +1291,14 @@
                         <span class="sep">/</span>
                         <a href="{{ route('front.doctors.index') }}">Doctors</a>
                         <span class="sep">/</span>
-                        <span class="here">{{ $doctor->first_name }}</span>
+                        <span class="here">{{ $doctor->full_name }}</span>
                     </div>
                 </nav>
 
                 <div class="row g-4 align-items-center">
                     <div class="col-lg-7">
                         <div class="dp-eyebrow fade-up">Doctor profile</div>
-                        <h1 class="dp-hero-name fade-up">{{ $doctor->first_name }}</h1>
+                        <h1 class="dp-hero-name fade-up">{{ $doctor->full_name }}</h1>
 
                         @if ($specialtyNames)
                             <div class="dp-hero-designation fade-up">
@@ -1353,7 +1353,7 @@
                             <div class="dp-portrait-frame">
                                 <img class="dp-portrait-img"
                                     src="{{ $doctor->profile_image ? asset($doctor->profile_image) : asset('upload/no_image_doctor.png') }}"
-                                    alt="{{ $doctor->first_name }}" />
+                                    alt="{{ $doctor->full_name }}" />
                             </div>
                             <div class="dp-portrait-verified"><i class="bi bi-patch-check-fill"></i> Verified</div>
                             <div class="dp-consult-card">
@@ -1498,7 +1498,7 @@
                             <div class="dp-card fade-up">
                                 <div class="dp-card-head">
                                     <span class="ic"><i class="bi bi-person-badge"></i></span>
-                                    <h3>About {{ $doctor->first_name }}</h3>
+                                    <h3>About {{ $doctor->full_name }}</h3>
                                 </div>
                                 <p class="dp-prose">
                                     {{ $doctor->short_description ? strip_tags($doctor->short_description) : Str::limit(strip_tags($doctor->bio), 600) }}
@@ -1576,7 +1576,7 @@
 
                         {{-- CTA band --}}
                         <div class="dp-cta fade-up">
-                            <h2>Ready to consult {{ $doctor->first_name }}?</h2>
+                            <h2>Ready to consult {{ $doctor->full_name }}?</h2>
                             <p>Tell us about the condition and a coordinator will arrange the consultation, shortlist the
                                 right specialists, and guide the next step.</p>
                             <div class="dp-cta-actions">
@@ -1606,7 +1606,7 @@
                                             <img src="{{ $related->profile_image
                                                 ? asset($related->profile_image)
                                                 : asset('upload/no_image_doctor.png') }}"
-                                                alt="{{ $related->first_name }}" />
+                                                alt="{{ $related->full_name }}" />
                                             @php
                                                 $relSpec = $related->specialties()->first()?->name;
                                             @endphp
@@ -1615,7 +1615,7 @@
                                             @endif
                                         </div>
                                         <div class="dp-rel-body">
-                                            <div class="dp-rel-name">{{ $related->first_name }}</div>
+                                            <div class="dp-rel-name">{{ $related->full_name }}</div>
                                             <div class="dp-rel-meta">
                                                 @if ($related->rating)
                                                     <span class="stars">
@@ -1653,7 +1653,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <span class="ic"><i class="bi bi-chat-heart"></i></span>
-                    <div class="modal-title" id="dpRequestModalLabel">Talk to {{ $doctor->first_name }}'s care team</div>
+                    <div class="modal-title" id="dpRequestModalLabel">Talk to {{ $doctor->full_name }}'s care team</div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -1661,11 +1661,11 @@
                         within 2 hours to confirm your consultation.</div>
                     <form method="POST" action="{{ route('front.enquiry.send') }}">
                         @csrf
-                        <input type="hidden" name="hospital_id" value="{{ $doctor->hospital_id }}" />
+                        <input type="hidden" name="doctor_id" value="{{ $doctor->id }}" />
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label class="form-label">Patient name</label>
-                                <input type="hidden" name="doctor_id" value="{{ $doctor->id }}" />
+
                                 <input type="text" name="patient_name" class="form-control"
                                     placeholder="Full name" />
                                 <x-form.input-error :messages="$errors->get('patient_name')" />

@@ -83,9 +83,15 @@
                                                                                         role="presentation"
                                                                                         style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
                                                                                         <tbody>
-                                                                                            @if($contact['hospital']=='')
+                                                                                            @if(!empty($contact['hospital']) && $contact['type']==1)
                                                                                             <tr>
                                                                                                 <td>Hospital Name:</td>
+                                                                                                <td>{{ $contact['hospital'] }}
+                                                                                                </td>
+                                                                                            </tr>
+                                                                                            @elseif(!empty($contact['hospital']) && $contact['type']==2)
+                                                                                             <tr>
+                                                                                                <td>Doctor Name:</td>
                                                                                                 <td>{{ $contact['hospital'] }}
                                                                                                 </td>
                                                                                             </tr>

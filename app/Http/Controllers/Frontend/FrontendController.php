@@ -322,6 +322,7 @@ class FrontendController extends Controller
 
     public function contactsend(Request $request)
     {
+
         // Validate the incoming request data
         $validated = $request->validate([
             'name' => 'required|string|max:100',
@@ -370,6 +371,7 @@ class FrontendController extends Controller
 
     public function enquirysend(Request $request)
     {
+
         // Validate the incoming request data
         $validated = $request->validate(
             [
@@ -391,11 +393,15 @@ class FrontendController extends Controller
                 'treatment_history.min' => 'Please describe your condition briefly (at least 5 characters).',
             ]
         );
+        $type=0;
         if (isset($request->hospital_id)) {
+            $type=1;
             $hospital = Hospital::where('id', $request->hospital_id)->value('name') ?? '';
         }elseif (isset($request->doctor_id)) {
-            $hospital = Doctor::where('id', $request->doctor_id)->value('name') ?? '';
+             $type=2;
+            $hospital = Doctor::where('id', $request->doctor_id)->first()->full_name ?? '';
         } else {
+             $type=0;
             $hospital = 'Home Page';
         }
 
@@ -413,6 +419,7 @@ class FrontendController extends Controller
             'whatsapp_number' => $validated['whatsapp_number'],
             'country_name' => $validated['country_name'],
             'treatment_history' => $validated['treatment_history'],
+            'type' => $type,
             'hospital' => $hospital,
             'subject' => $subject,
         ];
