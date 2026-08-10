@@ -1,5 +1,7 @@
 <x-front-layout>
-    @section('title', 'Browse Hospitals — ' . config('app.name') ?? '')
+     @section('title', $menu->meta->meta_title ?? 'Browse Hospitals — ' . $template->meta_title ?? config('app.name') ?? '')
+    @section('meta_description', $menu->meta->meta_description ?? $template->meta_description)
+    @section('meta_keywords', $menu->meta->meta_keywords ?? $template->meta_keywords)
 
     <section class="portal-hero">
         <div class="hero-orb"></div>
@@ -96,7 +98,7 @@
                     </div>
                 </div>
                 <div class="col-lg-9">
-                    <div class="result-count">
+                    <div class="result-count pb-3">
                         Showing <strong>{{ $hospitals->total() }}</strong>
                         hospital{{ $hospitals->total() !== 1 ? 's' : '' }}
                     </div>

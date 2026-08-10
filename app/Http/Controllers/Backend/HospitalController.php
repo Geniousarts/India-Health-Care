@@ -245,9 +245,10 @@ class HospitalController extends Controller
                 }
 
                 $hospital->update($data);
-
-
-                $hospital->meta()->updateOrCreate([], [
+                $hospital->meta()->updateOrCreate([
+                    'metable_id' => $hospital->id,
+                    'metable_type' => Hospital::class,
+                ], [
                     'meta_title' => $request->meta_title ?? '',
                     'meta_description' => $request->meta_description ?? '',
                     'meta_keywords' => $request->meta_keywords ?? '',

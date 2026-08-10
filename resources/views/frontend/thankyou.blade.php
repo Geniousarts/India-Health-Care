@@ -1,84 +1,185 @@
 <x-front-layout>
-    @section('title', 'Contact Us — ' . (config('app.name') ?? ''))
+    @section('title', 'Thank You — ' . (config('app.name') ?? ''))
 
     @php
-        $contactPhone = $template->phone ?? '+91-880-009-4414';
-        $contactEmail = $template->email ?? 'info@indihealthcare.com';
-        $message = $template->message ?? 'info@indihealthcare.com';
+        $patientName = $patient_name ?? null;
+        $message = $message ?? $template->message ?? 'Your enquiry has been received. A care coordinator will reach out on WhatsApp within 2 hours.';
     @endphp
 
-
-    <div class="container">
-        <div class="row justify-content-center align-items-center vh-100">
-            <div class="col-md-6">
-                <div class="card shadow border-0 text-center">
-                    <div class="card-body p-5">
-                        <div class="display-1 text-success mb-3">✓</div>
-
-                        <h2 class="fw-bold">Thank You!</h2>
-
-                        <p class="text-muted mt-3">
-                            Your enquiry has been submitted successfully.
-                            Our team will contact you shortly.
-                        </p>
-
-                        <div class="ty-redirect">
-                            Redirecting to home in <span id="countdown">15</span>s &nbsp;·&nbsp;
-                            <a href="{{ route('home') }}">Go now →</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-
-    @section('script')
-
-        <script>
-            let secs = 15;
-            const el = document.getElementById('countdown');
-            const timer = setInterval(() => {
-                secs--;
-                el.textContent = secs;
-                if (secs <= 0) {
-                    clearInterval(timer);
-                    window.location.href = {{ route('home') }};
-                }
-            }, 1000);
-
-            (function spawnConfetti() {
-                const colors = ['#0f6cba', '#1490d9', '#f5a623', '#25D366', '#1e3a5f'];
-                const container = document.body;
-                for (let i = 0; i < 60; i++) {
-                    const d = document.createElement('div');
-                    const size = Math.random() * 8 + 5;
-                    Object.assign(d.style, {
-                        position: 'fixed',
-                        top: '-10px',
-                        left: Math.random() * 100 + 'vw',
-                        width: size + 'px',
-                        height: size + 'px',
-                        background: colors[Math.floor(Math.random() * colors.length)],
-                        borderRadius: Math.random() > .5 ? '50%' : '2px',
-                        opacity: Math.random() * .8 + .2,
-                        zIndex: 9999,
-                        animation: `fall ${Math.random() * 3 + 2}s linear ${Math.random() * 2}s forwards`,
-                        transform: `rotate(${Math.random() * 360}deg)`,
-                    });
-                    container.appendChild(d);
-                    setTimeout(() => d.remove(), 6000);
-                }
-            })();
-        </script>
+    @section('style')
         <style>
-            @keyframes fall {
-                to {
-                    transform: translateY(110vh) rotate(720deg);
+            .ty-check {
+                width: 88px;
+                height: 88px;
+                margin: 0 auto 26px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(135deg, var(--secondary), var(--primary));
+                color: #fff;
+                font-size: 44px;
+                box-shadow: 0 12px 30px rgba(0, 135, 81, 0.35);
+                position: relative;
+            }
+
+            .ty-check::before {
+                content: '';
+                position: absolute;
+                inset: -10px;
+                border-radius: 50%;
+                border: 2px solid rgba(85, 230, 161, 0.55);
+                animation: ty-pulse 2s ease-out infinite;
+            }
+
+            @keyframes ty-pulse {
+                0% {
+                    transform: scale(0.92);
+                    opacity: 0.9;
+                }
+
+                100% {
+                    transform: scale(1.25);
                     opacity: 0;
                 }
             }
+
+            .ty-step {
+                text-align: center;
+                padding: 30px 20px;
+                background: #fff;
+                border: 1px solid var(--gray-100);
+                border-radius: var(--radius);
+                height: 100%;
+                position: relative;
+                overflow: hidden;
+                box-shadow: var(--shadow-sm);
+            }
+
+            .ty-step::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 3px;
+                background: linear-gradient(90deg, var(--primary), var(--accent));
+                opacity: 0;
+                transition: opacity var(--transition);
+            }
+
+            .ty-step:hover::before {
+                opacity: 1;
+            }
+
+            .ty-step-num {
+                font-family: var(--font-display);
+                font-size: 2rem;
+                font-weight: 500;
+                color: var(--primary);
+                line-height: 1;
+                margin-bottom: 10px;
+            }
+
+            .ty-step-title {
+                font-weight: 800;
+                font-size: 1.05rem;
+                color: var(--dark);
+                margin-bottom: 6px;
+            }
+
+            .ty-step-text {
+                font-size: 0.9rem;
+                color: var(--gray-500);
+                margin: 0;
+                line-height: 1.6;
+            }
+
+            .ty-btn-outline {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 14px 32px;
+                border-radius: 50px;
+                font-weight: 800;
+                font-size: 14px;
+                color: var(--primary);
+                border: 2px solid var(--primary);
+                background: #fff;
+                text-decoration: none;
+                transition: var(--transition);
+            }
+
+            .ty-btn-outline:hover {
+                background: var(--primary);
+                color: #fff;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 24px rgba(0, 135, 81, 0.25);
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .ty-check::before {
+                    animation: none;
+                    opacity: 0.3;
+                }
+
+                .fade-up {
+                    transition: none;
+                    transform: none;
+                }
+            }
         </style>
-    @stop
+    @endsection
+
+    {{-- ===== CONFIRMATION HERO ===== --}}
+    <section class="portal-hero">
+        <div class="hero-orb"></div>
+        <div class="container hero-content text-center">
+            <div class="ty-check fade-up"><i class="bi bi-check-lg"></i></div>
+            <span class="hero-badge fade-up" style="transition-delay: 80ms;"><i class="bi bi-patch-check-fill"></i>
+                Enquiry received</span>
+            <h1 class="hero-title fade-up" style="transition-delay: 160ms;">Thank You{{ $patientName ? ', ' . $patientName : '' }}!</h1>
+            <p class="hero-subtitle mx-auto fade-up" style="transition-delay: 240ms;">{{ $message }}</p>
+        </div>
+    </section>
+
+    {{-- ===== WHAT HAPPENS NEXT ===== --}}
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5 fade-up">
+                <span class="section-badge"><i class="bi bi-lightning-charge"></i> What happens next</span>
+            </div>
+
+            <ol class="ty-steps row g-4 list-unstyled mb-0">
+                <li class="col-md-4 fade-up">
+                    <div class="ty-step">
+                        <div class="ty-step-num">01</div>
+                        <h3 class="ty-step-title">Enquiry received</h3>
+                        <p class="ty-step-text">Your details reached our care desk.</p>
+                    </div>
+                </li>
+                <li class="col-md-4 fade-up" style="transition-delay: 100ms;">
+                    <div class="ty-step">
+                        <div class="ty-step-num">02</div>
+                        <h3 class="ty-step-title">Coordinator reaches out</h3>
+                        <p class="ty-step-text">Expect a call on WhatsApp within 2 hours.</p>
+                    </div>
+                </li>
+                <li class="col-md-4 fade-up" style="transition-delay: 200ms;">
+                    <div class="ty-step">
+                        <div class="ty-step-num">03</div>
+                        <h3 class="ty-step-title">Treatment plan shared</h3>
+                        <p class="ty-step-text">Receive an expert opinion and next steps.</p>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="text-center mt-5 fade-up">
+                <a href="{{ route('front.hospitals.index') }}" class="btn btn-primary-custom me-2 mb-2"><i
+                        class="bi bi-hospital me-1"></i> Explore hospitals</a>
+                <a href="{{ route('home') }}" class="ty-btn-outline mb-2"><i class="bi bi-arrow-left me-1"></i> Back to
+                    home</a>
+            </div>
+        </div>
+    </section>
 </x-front-layout>

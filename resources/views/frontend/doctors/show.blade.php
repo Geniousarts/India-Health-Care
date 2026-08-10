@@ -1302,7 +1302,7 @@
 
                         @if ($specialtyNames)
                             <div class="dp-hero-designation fade-up">
-                                {{ $specialtyNames[0] }}
+                                {!! $specialtyNames[0] !!}
                                 @if (count($specialtyNames) > 1)
                                     <span class="dot">&middot;</span>
                                     {{ implode(' · ', array_slice($specialtyNames, 1)) }}
@@ -1311,9 +1311,9 @@
                         @endif
 
                         <p class="dp-hero-desc fade-up">
-                            {{ $doctor->short_description
+                            {!! $doctor->short_description
                                 ? Str::limit(strip_tags($doctor->short_description), 220)
-                                : 'Consultant physician committed to accurate diagnosis and personalised treatment, working with a coordinated specialist team.' }}
+                                : 'Consultant physician committed to accurate diagnosis and personalised treatment, working with a coordinated specialist team.' !!}
                         </p>
 
                         <div class="dp-chip-row fade-up">

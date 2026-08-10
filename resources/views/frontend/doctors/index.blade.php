@@ -1,15 +1,15 @@
 <x-front-layout>
+    @section('title',$menu->meta->meta_title ?? 'Find Doctors —' . (config('app.name') ?? ''))
+    @section('meta_description', $menu->meta->meta_description ?? $template->meta_description)
+    @section('meta_keywords', $menu->meta->meta_keywords ?? $template->meta_keywords)
+
     @php
         $currentSpecialty = request('specialty') ? $specialties->firstWhere('id', request('specialty')) : null;
         $meta_description = Cache::get('meta_description');
         $meta_keywords = Cache::get('meta_keywords');
     @endphp
 
-    @section('title', ($currentSpecialty ? $currentSpecialty->name . ' — ' : '') . 'Find Doctors — ' .
-        config('app.name') ?? '')
-    @section('meta_description', $currentSpecialty->meta_description ?? $meta_description)
-    @section('meta_keywords', $currentSpecialty->meta_keywords ?? $meta_keywords)
-
+   
     <section class="portal-hero">
         <div class="hero-orb"></div>
         <div class="container hero-content">

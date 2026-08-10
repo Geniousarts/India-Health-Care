@@ -26,6 +26,7 @@ class SiteSetting extends Model
         'copywrite',
         'pagination',
         'script',
+        'disclaimer',
     ];
 
     protected $casts = [

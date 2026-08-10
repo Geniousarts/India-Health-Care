@@ -214,7 +214,7 @@ class AdminController extends Controller
     // End Method
     public function Ajax_Load(Request $request, User $user)
     {
-        $query = User::select('id', 'photo', 'name', 'email', 'phone', 'top', 'role')->where('role', 'user')->get();
+        $query = User::select('id', 'photo', 'name', 'email', 'phone', 'role')->where('role', 'user')->get();
 
         return DataTables::of($query)
             ->setRowClass(function (User $user) {

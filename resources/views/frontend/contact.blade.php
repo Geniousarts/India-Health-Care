@@ -1,5 +1,9 @@
 <x-front-layout>
-    @section('title', 'Contact Us — ' . (config('app.name') ?? ''))
+    @section('title',$menu->meta->meta_title ?? 'Contact Us — ' . (config('app.name') ?? ''))
+    @section('meta_description', $menu->meta->meta_description ?? $template->meta_description)
+    @section('meta_keywords', $menu->meta->meta_keywords ?? $template->meta_keywords)
+
+
 
     @php
         $contactPhone = $template->phone ?? '+91-9990366199';

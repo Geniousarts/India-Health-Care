@@ -85,11 +85,11 @@ class MenuController extends Controller
     public function update(Request $request, Menu $menu)
     {
         $validated = $request->validate([
-            'title' => 'required|unique:menus,title,'.$menu->id,
+            'title' => 'required',
         ]);
 
         try {
-            $updatd = $menu->update([
+            $update = $menu->update([
                 'parent_id' => ($request->parent_id != null) ? $request->parent_id : 0,
                 'title' => $request->title,
                 'url' => $request->url,
@@ -98,7 +98,15 @@ class MenuController extends Controller
                 'group_id' => $request->group_id,
 
             ]);
-            if ($updatd) {
+               $menu->meta()->updateOrCreate([
+                    'metable_id' => $menu->id,
+                    'metable_type' => Menu::class,
+                ], [
+                    'meta_title' => $request->meta_title ?? '',
+                    'meta_description' => $request->meta_description ?? '',
+                    'meta_keywords' => $request->meta_keywords ?? '',
+                ]);
+            if ($update) {
                 $notification = [
                     'message' => 'Menu Updated Successfully',
                     'alert-type' => 'success',
