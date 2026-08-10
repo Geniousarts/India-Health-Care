@@ -5,11 +5,14 @@
 
     @php
         $currentSpecialty = request('specialty') ? $specialties->firstWhere('id', request('specialty')) : null;
-        $meta_description = Cache::get('meta_description');
-        $meta_keywords = Cache::get('meta_keywords');
+
     @endphp
 
-   
+    @section('title', ($currentSpecialty ? $currentSpecialty->name . ' — ' : '') . 'Find Doctors — ' .
+        config('app.name') ?? '')
+    @section('meta_description', $currentSpecialty->meta_description ?? $meta_description)
+    @section('meta_keywords', $currentSpecialty->meta_keywords ?? $meta_keywords)
+
     <section class="portal-hero">
         <div class="hero-orb"></div>
         <div class="container hero-content">
@@ -136,9 +139,7 @@
                             <div class="col-6 col-md-6 col-lg-4 col-xl-4">
                                 <div class="doctor-card fade-up">
                                     <div class="doc-img-wrap img-wrap">
-                                        <img src="{{ $doctor->profile_image
-                                            ? asset($doctor->profile_image)
-                                            : asset('upload/no_image_doctor.png') }}"
+                                        <img src="{{ $doctor->profile_image ? asset($doctor->profile_image) : asset('upload/no_image_doctor.png') }}"
                                             alt="{{ $doctor->full_name }}" loading="lazy" class="doc-img" />
                                         <div class="doc-specialty-label">
                                             {{ $doctor->specialties()->first()?->name ?? '' }}

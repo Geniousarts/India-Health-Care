@@ -24,7 +24,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-
         Paginator::defaultView('components.pagination.portal');
         Paginator::defaultSimpleView('components.pagination.simple');
         if (Schema::hasTable('site_settings')) {
@@ -38,11 +37,9 @@ class AppServiceProvider extends ServiceProvider
             }
         } // End If
         if (Schema::hasTable('smtp_settings')) {
-
             $smtpsetting = SmtpSetting::first();
             if ($smtpsetting) {
                 $data = [
-
                     'driver' => $smtpsetting->mailer,
                     'host' => $smtpsetting->host,
                     'port' => $smtpsetting->port,

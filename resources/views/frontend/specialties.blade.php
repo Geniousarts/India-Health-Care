@@ -1,8 +1,9 @@
 <x-front-layout>
-    @section('title',$menu->meta->meta_title ?? 'Medical Specialties —' . (config('app.name') ?? ''))
+    @section('title', 'Medical Specialties — ' . (config('app.name') ?? ''))
+
+    @section('title', $menu->meta->meta_title ?? 'Medical Specialties — ' . $template->meta_title ?? config('app.name') ?? '')
     @section('meta_description', $menu->meta->meta_description ?? $template->meta_description)
     @section('meta_keywords', $menu->meta->meta_keywords ?? $template->meta_keywords)
-
     <section class="portal-hero">
         <div class="hero-orb"></div>
         <div class="container hero-content">

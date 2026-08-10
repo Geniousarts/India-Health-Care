@@ -1,5 +1,5 @@
 <x-front-layout>
-    @section('title', 'Thank You — ' . (config('app.name') ?? ''))
+    @section('title', 'Contact Us — ' . (config('app.name') ?? ''))
 
     @php
         $patientName = $patient_name ?? null;

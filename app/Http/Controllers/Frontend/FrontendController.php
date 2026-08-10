@@ -78,9 +78,8 @@ class FrontendController extends Controller
     public function pages($slug)
     {
 
-        $template = $this->template;
-        $menu = Menu::select('id', 'url','group_id')->where('url', $slug)->where('status', 0)->with('meta')->first();
-      
+        $template = SiteSetting::select('site_title', 'meta_description', 'meta_keywords')->find(1);
+        $menu = Menu::where('url', $slug)->where('status', 0)->first();
         if (!$menu) {
             abort(404);
         }
@@ -157,9 +156,7 @@ class FrontendController extends Controller
 
     public function doctors(Request $request)
     {
-        $menu = Menu::select('id', 'url')->where('url', 'doctors')->where('status', 0)->with('meta')->first();
-        
-        $template = $this->template;
+
         $doctors = Doctor::where('status', 0)
             ->with('hospital')
             ->when($request->search, function ($query) use ($request) {
@@ -317,9 +314,6 @@ class FrontendController extends Controller
 
     public function specialties()
     {
-        $template = $this->template;
-        $menu = Menu::select('id', 'url')->where('url', 'specialties')->where('status', 0)->with('meta')->first();
-        
         $specialties = Specialty::where('status', 0)->get();
 
         return view('frontend.specialties', compact('specialties', 'template', 'menu'));
@@ -328,9 +322,7 @@ class FrontendController extends Controller
     public function contact()
     {
         $template = SiteSetting::find(1);
-        $menu = Menu::select('id', 'url')->where('url', 'contact-us')->where('status', 0)->with('meta')->first();
-        
-        return view('frontend.contact', compact('template', 'menu'));
+        return view('frontend.contact', compact('template'));
     }
 
     public function thankyou()
