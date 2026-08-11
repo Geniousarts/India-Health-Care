@@ -8,8 +8,11 @@
         $meta_description = Cache::get('meta_description');
         $meta_keywords = Cache::get('meta_keywords');
     @endphp
+    @section('title', $menu->meta->meta_title ?? ('Find Doctors — ' . $template->meta_title ?? (config('app.name') ??
+        '')))
+    @section('meta_description', $menu->meta->meta_description ?? $template->meta_description)
+    @section('meta_keywords', $menu->meta->meta_keywords ?? $template->meta_keywords)
 
-   
     <section class="portal-hero">
         <div class="hero-orb"></div>
         <div class="container hero-content">

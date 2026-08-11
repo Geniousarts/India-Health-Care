@@ -1,13 +1,21 @@
+@php
+    $template = App\Models\SiteSetting::find(1);
+    $name = $contact['name'] ?? '';
+    $email = $contact['email'] ?? '';
+    $userSubject = $contact['user_subject'] ?? '';
+    $message = $contact['message'] ?? '';
+@endphp
+
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
-    <title>India Health Care</title>
+    <title>New Website Message — {{ $template->site_title }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="color-scheme" content="light">
     <meta name="supported-color-schemes" content="light">
     <style>
-        @media only screen and (max-width: 600px) {
+        @media only screen and (max-width: 620px) {
             .inner-body {
                 width: 100% !important;
             }
@@ -15,125 +23,57 @@
             .footer {
                 width: 100% !important;
             }
-        }
 
-        @media only screen and (max-width: 500px) {
-            .button {
+            .btn {
                 width: 100% !important;
             }
         }
     </style>
 </head>
-@php
-    $template = App\Models\SiteSetting::find(1);
-@endphp
 
 <body
-    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -webkit-text-size-adjust: none; background-color: #ffffff; color: #718096; height: 100%; line-height: 1.4; margin: 0; padding: 0; width: 100% !important;">
+    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; -webkit-text-size-adjust: none; background-color: #f1f6f2; color: #475569; height: 100%; line-height: 1.5; margin: 0; padding: 0; width: 100% !important;">
 
     <table class="wrapper" width="100%" cellpadding="0" cellspacing="0" role="presentation"
-        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; background-color: #edf2f7; margin: 0; padding: 0; width: 100%;">
+        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; background-color: #f1f6f2; margin: 0; padding: 0; width: 100%;">
         <tbody>
             <tr>
                 <td align="center"
-                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
-                    <table class="content" width="100%" cellpadding="0" cellspacing="0" role="presentation"
-                        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; margin: 0; padding: 0; width: 100%;">
+                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; padding: 32px 12px;">
+                    <table class="inner-body" align="center" width="600" cellpadding="0" cellspacing="0" role="presentation"
+                        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 600px; background-color: #ffffff; border-radius: 12px; margin: 0 auto; overflow: hidden; padding: 0; width: 600px;">
                         <tbody>
+                            {{-- ===== HEADER ===== --}}
                             <tr>
-                                <td class="header"
-                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; padding: 25px 0; text-align: center;">
-                                    <a target="_blank" rel="noopener noreferrer" href="#"
-                                        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; color: #3d4852; font-size: 19px; font-weight: bold; text-decoration: none; display: inline-block;">
-                                        {{ $template->site_title }}
+                                <td align="center"
+                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; background-color: #06281a; padding: 36px 40px 30px;">
+                                    <a target="_blank" rel="noopener noreferrer" href="{{ route('home') }}"
+                                        style="box-sizing: border-box; font-family: 'Courier New', Courier, monospace; color: #ffffff; font-size: 14px; font-weight: 700; letter-spacing: 0.18em; text-decoration: none; text-transform: uppercase;">
+                                        <span style="color: #fbbf24;">+</span> {{ $template->site_title }}
                                     </a>
-                                </td>
-                            </tr>
-
-                            <!-- Email Body -->
-                            <tr>
-                                <td class="body" width="100%" cellpadding="0" cellspacing="0"
-                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; background-color: #edf2f7; border-bottom: 1px solid #edf2f7; border-top: 1px solid #edf2f7; margin: 0; padding: 0; width: 100%; border: hidden !important;">
-                                    <table class="inner-body" align="center" width="570" cellpadding="0"
-                                        cellspacing="0" role="presentation"
-                                        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 570px; background-color: #ffffff; border-color: #e8e5ef; border-radius: 2px; border-width: 1px; box-shadow: 0 2px 0 rgba(0, 0, 150, 0.025), 2px 4px 0 rgba(0, 0, 150, 0.015); margin: 0 auto; padding: 0; width: 570px;">
-                                        <!-- Body content -->
+                                    <table width="100%" cellpadding="0" cellspacing="0" role="presentation"
+                                        style="box-sizing: border-box; margin: 22px 0 0; padding: 0;">
                                         <tbody>
                                             <tr>
-                                                <td class="content-cell"
-                                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; max-width: 100vw; padding: 32px;">
-
-
-                                                    <table class="action" align="center" width="100%" cellpadding="0"
-                                                        cellspacing="0" role="presentation"
-                                                        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; margin: 30px auto; padding: 0; text-align: center; width: 100%;">
+                                                <td align="center">
+                                                    <p
+                                                        style="box-sizing: border-box; font-family: 'Courier New', Courier, monospace; color: #fbbf24; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; margin: 0 0 8px; text-transform: uppercase;">
+                                                        Website Contact
+                                                    </p>
+                                                    <h1
+                                                        style="box-sizing: border-box; font-family: Georgia, 'Times New Roman', serif; color: #ffffff; font-size: 30px; font-weight: 400; line-height: 1.2; margin: 0 0 20px;">
+                                                        A new message for the team
+                                                    </h1>
+                                                    <table width="64" cellpadding="0" cellspacing="0" role="presentation"
+                                                        style="box-sizing: border-box; margin: 0 auto; padding: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td align="center"
-                                                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
-                                                                    <table width="100%" border="0" cellpadding="0"
-                                                                        cellspacing="0" role="presentation"
-                                                                        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td align="center"
-                                                                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
-                                                                                    <table border="0"
-                                                                                        cellpadding="0" cellspacing="0"
-                                                                                        role="presentation"
-                                                                                        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
-                                                                                        <tbody>
-                                                                                            <tr>
-                                                                                                <td width="180">
-                                                                                                    <strong>Full
-                                                                                                        Name:</strong>
-                                                                                                </td>
-                                                                                                <td>{{ $contact['name'] }}
-                                                                                                </td>
-                                                                                            </tr>
-
-
-
-                                                                                            <tr>
-                                                                                                <td><strong>Email
-                                                                                                        Address:</strong>
-                                                                                                </td>
-                                                                                                <td>{{ $contact['email'] }}
-                                                                                                </td>
-                                                                                            </tr>
-
-                                                                                            @if (!empty($contact['subject']))
-                                                                                                <tr>
-                                                                                                    <td><strong>Subject:</strong>
-                                                                                                    </td>
-                                                                                                    <td>{{ $contact['subject'] }}
-                                                                                                    </td>
-                                                                                                </tr>
-                                                                                            @endif
-                                                                                              <tr>
-                                                                                                    <td><strong>Message:</strong>
-                                                                                                    </td>
-                                                                                                    <td>{{ $contact['message'] }}
-                                                                                                    </td>
-                                                                                                </tr>
-                                                                                        </tbody>
-                                                                                    </table>
-                                                                                </td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
+                                                                <td
+                                                                    style="box-sizing: border-box; border-bottom: 3px solid #fbbf24; height: 3px; line-height: 0;">
                                                                 </td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
-
-                                                    <p
-                                                        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; font-size: 16px; line-height: 1.5em; margin-top: 0; text-align: left;">
-                                                        Regards,<br>
-                                                        {{ $template->site_title }}</p>
-
-
-
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -141,25 +81,106 @@
                                 </td>
                             </tr>
 
+                            {{-- ===== BODY ===== --}}
                             <tr>
-                                <td
-                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
-                                    <table class="footer" align="center" width="570" cellpadding="0" cellspacing="0"
-                                        role="presentation"
-                                        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 570px; margin: 0 auto; padding: 0; text-align: center; width: 570px;">
+                                <td align="center" cellpadding="0" cellspacing="0"
+                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; padding: 36px 40px 4px;">
+
+                                    {{-- SENDER --}}
+                                    <table width="100%" cellpadding="0" cellspacing="0" role="presentation"
+                                        style="box-sizing: border-box; background-color: #f1f6f2; border-left: 4px solid #fbbf24; border-radius: 8px; margin: 0 0 28px; padding: 0;">
                                         <tbody>
                                             <tr>
-                                                <td class="content-cell" align="center"
-                                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; max-width: 100vw; padding: 32px;">
+                                                <td
+                                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; padding: 18px 20px;">
                                                     <p
-                                                        style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; line-height: 1.5em; margin-top: 0; color: #b0adc5; font-size: 12px; text-align: center;">
-                                                        {{ date('Y') }} © {{ $template->site_title }} All Rights
-                                                        Reserved</p>
-
+                                                        style="box-sizing: border-box; font-family: 'Courier New', Courier, monospace; color: #008751; font-size: 11px; font-weight: 700; letter-spacing: 0.24em; margin: 0 0 6px; text-transform: uppercase;">
+                                                        From
+                                                    </p>
+                                                    <p
+                                                        style="box-sizing: border-box; font-family: Georgia, 'Times New Roman', serif; color: #0f172a; font-size: 20px; line-height: 1.3; margin: 0 0 12px;">
+                                                        {{ $name }}
+                                                    </p>
+                                                    <table width="100%" cellpadding="0" cellspacing="0" role="presentation"
+                                                        style="box-sizing: border-box; margin: 0; padding: 0;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td width="72" valign="top"
+                                                                    style="box-sizing: border-box; font-family: 'Courier New', Courier, monospace; color: #94a3b8; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; padding: 3px 0; text-transform: uppercase;">
+                                                                    Email
+                                                                </td>
+                                                                <td
+                                                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; color: #0f172a; font-size: 14px; padding: 3px 0;">
+                                                                    <a href="mailto:{{ $email }}" target="_blank" rel="noopener noreferrer"
+                                                                        style="box-sizing: border-box; color: #008751; text-decoration: underline;">{{ $email }}</a>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td valign="top"
+                                                                    style="box-sizing: border-box; font-family: 'Courier New', Courier, monospace; color: #94a3b8; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; padding: 3px 0; text-transform: uppercase;">
+                                                                    Subject
+                                                                </td>
+                                                                <td
+                                                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; color: #0f172a; font-size: 14px; padding: 3px 0;">
+                                                                    {{ $userSubject }}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
                                                 </td>
                                             </tr>
                                         </tbody>
                                     </table>
+
+                                    {{-- MESSAGE --}}
+                                    <table width="100%" cellpadding="0" cellspacing="0" role="presentation"
+                                        style="box-sizing: border-box; margin: 0 0 24px; padding: 0;">
+                                        <tbody>
+                                            <tr>
+                                                <td
+                                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; padding: 0;">
+                                                    <p
+                                                        style="box-sizing: border-box; font-family: 'Courier New', Courier, monospace; color: #94a3b8; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; margin: 0 0 10px; text-transform: uppercase;">
+                                                        Message
+                                                    </p>
+                                                    <p
+                                                        style="box-sizing: border-box; font-family: Georgia, 'Times New Roman', serif; color: #0f172a; font-size: 18px; line-height: 1.55; margin: 0;">
+                                                        {!! nl2br(e($message)) !!}
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    {{-- REPLY HINT --}}
+                                    <table width="100%" cellpadding="0" cellspacing="0" role="presentation"
+                                        style="box-sizing: border-box; border-top: 1px solid #e5ede7; margin: 0; padding: 0;">
+                                        <tbody>
+                                            <tr>
+                                                <td
+                                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; padding: 18px 0 4px;">
+                                                    <p
+                                                        style="box-sizing: border-box; font-family: 'Courier New', Courier, monospace; color: #94a3b8; font-size: 12px; line-height: 1.6; margin: 0;">
+                                                        Reply to <a href="mailto:{{ $email }}" target="_blank" rel="noopener noreferrer"
+                                                            style="box-sizing: border-box; color: #008751; text-decoration: underline;">{{ $email }}</a>
+                                                        to reach {{ $name }}.
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+
+                            {{-- ===== FOOTER ===== --}}
+                            <tr>
+                                <td class="footer" align="center"
+                                    style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; padding: 8px 40px 36px;">
+                                    <p
+                                        style="box-sizing: border-box; font-family: 'Courier New', Courier, monospace; color: #94a3b8; font-size: 11px; letter-spacing: 0.08em; line-height: 1.5; margin: 0; text-align: center;">
+                                        {{ date('Y') }} © {{ $template->site_title }} · Patient &amp; hospital
+                                        outreach
+                                    </p>
                                 </td>
                             </tr>
                         </tbody>

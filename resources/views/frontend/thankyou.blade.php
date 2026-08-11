@@ -1,6 +1,7 @@
 <x-front-layout>
-    @section('title', 'Thank You — ' . (config('app.name') ?? ''))
-
+    @section('title', $menu->meta->meta_title ?? 'Thank You — ' . $template->meta_title ?? config('app.name') ?? '')
+    @section('meta_description', $menu->meta->meta_description ?? $template->meta_description)
+    @section('meta_keywords', $menu->meta->meta_keywords ?? $template->meta_keywords)
     @php
         $patientName = $patient_name ?? null;
         $message = $message ?? $template->message ?? 'Your enquiry has been received. A care coordinator will reach out on WhatsApp within 2 hours.';
