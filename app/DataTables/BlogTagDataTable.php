@@ -2,7 +2,7 @@
 
 namespace App\DataTables;
 
-use App\Models\BlogTag;
+use App\Models\Blogtag;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
@@ -61,7 +61,7 @@ class BlogTagDataTable extends DataTable
     /**
      * Get the query source of dataTable.
      */
-    public function query(BlogTag $model): QueryBuilder
+    public function query(Blogtag $model): QueryBuilder
     {
         return $model->newQuery()
             ->select([

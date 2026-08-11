@@ -16,7 +16,7 @@
                         <h6 class="card-title fw-bold">Add Doctor</h6>
 
                         {{-- resources/views/components/backend/backend_component/doctor-form.blade.php --}}
-                        <x-backend.backend_component.doctor-form :$hospitals :$specialties :$services  :isEdit="false" />
+                        <x-backend.backend_component.doctor-form :$hospitals :$specialties :$educations  :$services  :isEdit="false" />
 
                     </div>
                 </div>

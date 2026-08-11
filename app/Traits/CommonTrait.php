@@ -42,7 +42,8 @@ trait CommonTrait
     {
 
         return $this->executeWithNotification(function () use ($request) {
-            $modelClass = 'App\\Models\\'.$request->table;
+            $modelName = Str::studly(Str::singular($request->table));
+            $modelClass = 'App\\Models\\'.$modelName;
             $record = $modelClass::find($request->id);
             if (! $record) {
                 throw new Exception('Record not found');

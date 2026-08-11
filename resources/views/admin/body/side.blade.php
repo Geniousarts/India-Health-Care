@@ -93,7 +93,11 @@
                          'permission' => 'specialties.index',
                      ],
                  ]" :activeRoutes="['admin/specialty']" />
-
+             <x-backend.backend_component.side-menu-item permission="education.menu" routeId="education" icon="menu"
+                 label="Education" :submenu="[
+                     ['route' => 'education.create', 'label' => 'Add Education', 'permission' => 'education.create'],
+                     ['route' => 'education.index', 'label' => 'Show Education', 'permission' => 'education.index'],
+                 ]" :activeRoutes="['admin/education']" />
              <x-backend.backend_component.side-menu-item permission="facility.menu" routeId="facilities" icon="menu"
                  label="Facility" :submenu="[
                      ['route' => 'facility.create','label' => 'Add Facility','permission' => 'facility.create'],

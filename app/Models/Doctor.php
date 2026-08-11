@@ -60,6 +60,7 @@ class Doctor extends Model
         return Specialty::whereIn('id', $this->specialty_ids ?? []);
     }
 
+
     /**
      * Get services
      */

@@ -95,13 +95,13 @@
     </div>
 
     <div class="row">
-        <div class="col-4">
-            {{-- Hospital --}}
+         <div class="col-4">
+            {{-- Educations --}}
             <div class="mb-3">
-                <x-form.input-label for="hospital_id" value="Hospital" />
-                <x-form.select name="hospital_id" :options="$hospitals" :selected="$doctor->hospital_id ?? ''"
-                    placeholder="Select Hospital" />
-                <x-form.input-error :messages="$errors->get('hospital_id')" class="mt-2" />
+                <x-form.input-label for="education_ids" value="Educations" />
+                <x-form.select name="education_ids[]" :options="$educations" :selected="isset($doctor) ? ($doctor->education_ids ?? []) : []" multiple
+                    class="taggings" /><x-form.input-error :messages="$errors->get('education_ids')" class="mt-2" />
+                <x-form.input-error :messages="$errors->get('education_ids')" class="mt-2" />
             </div>
         </div>
         <div class="col-4">
@@ -126,7 +126,16 @@
 
 
     <div class="row">
-        <div class="col-6">
+         <div class="col-4">
+            {{-- Hospital --}}
+            <div class="mb-3">
+                <x-form.input-label for="hospital_id" value="Hospital" />
+                <x-form.select name="hospital_id" :options="$hospitals" :selected="$doctor->hospital_id ?? ''"
+                    placeholder="Select Hospital" />
+                <x-form.input-error :messages="$errors->get('hospital_id')" class="mt-2" />
+            </div>
+        </div>
+        <div class="col-4">
             {{-- Consultation Price --}}
             <div class="mb-3">
                 <x-form.input-label for="consultation_price" value="Consultation Price" />
@@ -136,7 +145,7 @@
             </div>
 
         </div>
-        <div class="col-6">
+        <div class="col-4">
             {{-- Rating --}}
             <div class="mb-3">
                 <x-form.input-label for="rating" value="Rating" />

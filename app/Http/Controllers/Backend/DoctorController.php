@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\DataTables\DoctorDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Doctor;
+use App\Models\Education;
 use App\Models\Hospital;
 use App\Models\ImagePresets;
 use App\Models\Service;
@@ -111,10 +112,11 @@ class DoctorController extends Controller
             function () use ($doctor) {
                 $hospitals = Hospital::pluck('name', 'id');
                 $specialties = Specialty::pluck('name', 'id');
+                $educations = Education::pluck('name', 'id');
                 $services = Service::pluck('name', 'id');
 
                 // Example: $hospitals = Hospital::pluck('name', 'id');
-                return view('backend.doctor.edit_doctor', compact('doctor', 'hospitals', 'specialties', 'services'));
+                return view('backend.doctor.edit_doctor', compact('doctor', 'hospitals', 'educations', 'specialties', 'services'));
             },
             '',
             'Failed to load edit doctor form.'
