@@ -153,6 +153,11 @@
         <x-form.textarea name="about" :value="$sitesetting->about"  placeholder="About" />
         <x-form.input-error :messages="$errors->get('about')" class="pt-3" />
     </div>
+     <div class="col-sm-12 mb-3">
+        <x-form.input-label for="disclaimer" value="Disclaimer" />
+        <x-form.textarea name="disclaimer" :value="$sitesetting->disclaimer"  placeholder="Disclaimer" />
+        <x-form.input-error :messages="$errors->get('disclaimer')" class="pt-3" />
+    </div>
     <div class="col-sm-12 mb-3">
         <x-form.input-label for="script" value="Script" />
         <x-form.textarea name="script" :value="$sitesetting->script"  placeholder="Script" />

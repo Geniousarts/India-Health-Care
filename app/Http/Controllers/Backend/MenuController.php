@@ -85,7 +85,7 @@ class MenuController extends Controller
     public function update(Request $request, Menu $menu)
     {
         $validated = $request->validate([
-            'title' => 'required|unique:menus,title,'.$menu->id,
+            'title' => 'required',
         ]);
 
         try {

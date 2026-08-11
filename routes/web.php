@@ -37,7 +37,7 @@ Route::get('/blog/{slug}', [FrontendController::class, 'blogShow'])->name('blogs
 
 // Specialties & Contact Routes
 Route::get('/specialties', [FrontendController::class, 'specialties'])->name('front.specialties');
-Route::get('/contact', [FrontendController::class, 'contact'])->name('front.contact');
+Route::get('/contact-us', [FrontendController::class, 'contact'])->name('front.contact');
 Route::post('/contact', [FrontendController::class, 'contactsend'])->name('front.contact.send');
 
 // Search Route
