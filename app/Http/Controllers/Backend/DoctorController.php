@@ -58,9 +58,9 @@ class DoctorController extends Controller
                 $hospitals = Hospital::pluck('name', 'id');
                 $specialties = Specialty::pluck('name', 'id');
                 $services = Service::pluck('name', 'id');
-
+                $educations = Education::pluck('name', 'id');
                 // Example: $hospitals = Hospital::pluck('name', 'id');
-                return view('backend.doctor.create_doctor', compact('hospitals', 'specialties', 'services'));
+                return view('backend.doctor.create_doctor', compact('hospitals', 'specialties','educations', 'services'));
             },
             '',
             'Failed to load create doctor form.'
