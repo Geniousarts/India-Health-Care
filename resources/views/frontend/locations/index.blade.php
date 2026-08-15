@@ -1,5 +1,5 @@
 <x-front-layout>
-    @section('title', 'Locations — ' . ((config('app.name') ?? ''))
+    @section('title', 'Locations — ' . (($template->site_title ?? ''))
 
     <section class="portal-hero">
         <div class="hero-orb"></div>

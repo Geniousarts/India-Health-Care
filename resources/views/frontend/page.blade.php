@@ -1,6 +1,6 @@
 <x-front-layout>
 
-    @section('title', $menu->meta->meta_title ?? $page->name . ' — ' . config('app.name'))
+    @section('title', $menu->meta->meta_title ?? $page->name . ' — ' . $template->site_title)
     @section('meta_description', $menu->meta->meta_description ?? $template->meta_description)
     @section('meta_keywords', $menu->meta->meta_keywords ?? $template->meta_keywords)
 

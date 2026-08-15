@@ -1,8 +1,13 @@
 <x-front-layout>
-    @section('title', $blog->meta->meta_title ?? $blog->post_title . ' — ' . config('app.name') )
+    @section('title', $blog->meta->meta_title ?? $blog->post_title . ' — ' . $template->site_title )
     @section('meta_description', $blog->meta_description ? $blog->meta_description : $template->meta_description)
     @section('meta_keywords', $blog->meta_keywords ? $blog->meta_keywords : $template->meta_keywords)
 
+    @section('style')
+    <style>
+        .tags{display:inline-block;padding:4px 14px;border-radius:50px;font-size:12px;font-weight:500;background:var(--primary-light);color:var(--primary);margin:3px;text-decoration:none}
+    </style>
+    @stop
     <section class="portal-hero">
         <div class="hero-orb"></div>
         <div class="container hero-content">
@@ -176,8 +181,8 @@
                         <h5 class="fw-bold mb-3"><i class="bi bi-tags me-2 text-primary-custom"></i>Categories</h5>
                         @foreach ($categories as $cat)
                             <a href="{{ route('blogs.index', ['category' => $cat->id]) }}"
-                                style="display:inline-block;padding:4px 14px;border-radius:50px;font-size:12px;font-weight:500;background:var(--primary-light);color:var(--primary);margin:3px;text-decoration:none">
-                                {{ $cat->category_name }}
+                                class="tags">
+                                {{ $cat->name }}
                             </a>
                         @endforeach
                     </div>

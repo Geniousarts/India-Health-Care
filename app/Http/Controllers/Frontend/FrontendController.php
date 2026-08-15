@@ -298,6 +298,7 @@ class FrontendController extends Controller
 
     public function blogShow($slug)
     {
+        $template = $this->template;
         $blog = Blog::where('post_slug', $slug)->with('meta')->where('status', 0)->firstOrFail();
 
         $relatedBlogs = Blog::where('id', '!=', $blog->id)
@@ -310,7 +311,7 @@ class FrontendController extends Controller
         $categories = Blogcategory::where('status', 0)->get();
         $recentBlogs = Blog::where('status', 0)->latest()->take(5)->get();
 
-        return view('frontend.blog-details', compact('blog', 'relatedBlogs', 'categories', 'recentBlogs'));
+        return view('frontend.blog-details', compact('blog', 'template', 'relatedBlogs', 'categories', 'recentBlogs'));
     }
 
     public function specialties()

@@ -151,7 +151,7 @@ protected function isAccessible(User $user, ?string $path = null): bool
 - When generating links to other pages, prefer named routes and the `route()` function.
 
 ### Configuration
-- Use environment variables only in configuration files - never use the `env()` function directly outside of config files. Always use `config('app.name')`, not `env('APP_NAME')`.
+- Use environment variables only in configuration files - never use the `env()` function directly outside of config files. Always use `$template->site_title`, not `env('APP_NAME')`.
 
 ### Testing
 - When creating models for tests, use the factories for the models. Check if the factory has custom states that can be used before manually setting up the model.
