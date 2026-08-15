@@ -13,7 +13,7 @@ class {{ModelStudly}}DataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->setRowClass(fn($row) => 'row-'.$row->id)
+             ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
              ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="form-check-input row-checkbox" value="'.$row->id.'">';
             })
@@ -21,7 +21,7 @@ class {{ModelStudly}}DataTable extends DataTable
                 return '<input type="checkbox" class="form-check-input select-all" id="select-all">';
             })
             ->addColumn('status', function ($row) {
-                $name = '{{ModelLower}}';
+                $name = Str::snake(class_basename($row));
                 $badge = $row->status == 1 ? 'success' : 'danger';
                 $statusText = $row->status == 1 ? 'Active' : 'Deactive';
 
@@ -32,7 +32,7 @@ class {{ModelStudly}}DataTable extends DataTable
             })
 
             ->addColumn('action', function ($row) {
-                $name = '{{ModelLower}}';
+                $name = Str::snake(class_basename($row));
                 $edit = route('{{ModelLower}}.edit', $row->id);
 
                 return '<a href="'.$edit.'" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" title="Edit">
