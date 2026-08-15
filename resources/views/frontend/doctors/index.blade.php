@@ -1,5 +1,5 @@
 <x-front-layout>
-    @section('title',$menu->meta->meta_title ?? 'Find Doctors —' . ($template->site_title ?? ''))
+    @section('title', $menu->meta->meta_title ?? 'Find Doctors —' . ($template->site_title ?? ''))
     @section('meta_description', $menu->meta->meta_description ?? $template?->meta_description)
     @section('meta_keywords', $menu->meta->meta_keywords ?? $template?->meta_keywords)
 
@@ -8,8 +8,8 @@
         $meta_description = Cache::get('meta_description');
         $meta_keywords = Cache::get('meta_keywords');
     @endphp
-    @section('title', $menu->meta->meta_title ?? ('Find Doctors — ' . $template?->meta_title ?? ($template->site_title ??
-        '')))
+    @section('title', $menu->meta->meta_title ?? ('Find Doctors — ' . $template?->meta_title ?? ($template->site_title
+        ?? '')))
     @section('meta_description', $menu->meta->meta_description ?? $template?->meta_description)
     @section('meta_keywords', $menu->meta->meta_keywords ?? $template?->meta_keywords)
 
@@ -139,13 +139,15 @@
                             <div class="col-6 col-md-6 col-lg-4 col-xl-4">
                                 <div class="doctor-card fade-up">
                                     <div class="doc-img-wrap img-wrap">
-                                        <img src="{{ $doctor->profile_image
-                                            ? asset($doctor->profile_image)
-                                            : asset('upload/no_image_doctor.png') }}"
-                                            alt="{{ $doctor->full_name }}" loading="lazy" class="doc-img" />
-                                        <div class="doc-specialty-label">
-                                            {{ $doctor->specialties()->first()?->name ?? '' }}
-                                        </div>
+                                        <a href="{{ route('front.doctors.show', $doctor->slug) }}">
+                                            <img src="{{ $doctor->profile_image ? asset($doctor->profile_image) : asset('upload/no_image_doctor.png') }}"
+                                                alt="{{ $doctor->full_name }}" loading="lazy" class="doc-img" />
+                                        </a>
+                                        @if ($doctor->specialties->isNotEmpty())
+                                            <div class="doc-specialty-label">
+                                                {{ $doctor->specialties->first()->name }}
+                                            </div>
+                                        @endif
                                     </div>
                                     <div class="doc-body">
                                         <h5 class="doc-name">{{ $doctor->full_name }}</h5>

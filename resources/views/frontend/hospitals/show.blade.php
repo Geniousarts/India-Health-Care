@@ -671,28 +671,316 @@
                 margin-bottom: 16px;
             }
 
-            /* ── Videos ── */
-            .hp-video-wrap {
+            /* ── Videos Carousel ── */
+            .hp-video-carousel {
                 position: relative;
-                border-radius: 20px;
-                overflow: hidden;
-                background: #0b1120;
-                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
             }
 
-            .hp-video-wrap iframe {
+            .hp-video-track {
+                display: flex;
+                transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .hp-video-slide {
+                flex: 0 0 100%;
+                min-width: 100%;
+                padding: 0 10px;
+            }
+
+            @media (min-width: 768px) {
+                .hp-video-slide {
+                    flex: 0 0 33.3333%;
+                    min-width: 33.3333%;
+                }
+            }
+
+            .hp-video-card {
                 display: block;
                 width: 100%;
-                aspect-ratio: 16 / 9;
+                padding: 0;
                 border: 0;
+                background: none;
+                text-align: left;
+                cursor: pointer;
+                border-radius: 20px;
+                overflow: hidden;
+                background: #fff;
+                border: 1px solid var(--gray-100);
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+                transition: transform 0.28s ease, box-shadow 0.28s ease;
+            }
+
+            .hp-video-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+            }
+
+            .hp-video-card:focus-visible,
+            .hp-video-nav:focus-visible,
+            .hp-video-dots button:focus-visible,
+            .hp-video-modal-close:focus-visible {
+                outline: 3px solid var(--primary);
+                outline-offset: 3px;
+            }
+
+            .hp-video-thumb {
+                position: relative;
+                display: block;
+                aspect-ratio: 16 / 9;
+                background: #0b1120;
+                overflow: hidden;
+            }
+
+            .hp-video-thumb img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.4s ease;
+            }
+
+            .hp-video-card:hover .hp-video-thumb img {
+                transform: scale(1.05);
+            }
+
+            .hp-video-play {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(180deg, rgba(11, 17, 32, 0.05), rgba(11, 17, 32, 0.45));
+            }
+
+            .hp-video-play::before {
+                content: '';
+                position: absolute;
+                width: 58px;
+                height: 58px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.96);
+                box-shadow: 0 8px 24px rgba(11, 17, 32, 0.35);
+                transition: transform 0.25s ease;
+            }
+
+            .hp-video-play i {
+                position: relative;
+                z-index: 1;
+                color: var(--primary);
+                font-size: 1.7rem;
+                margin-left: 4px;
+            }
+
+            .hp-video-card:hover .hp-video-play::before {
+                transform: scale(1.12);
             }
 
             .hp-video-title {
-                font-size: 13px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 13px 16px;
+                font-size: 13.5px;
                 font-weight: 700;
                 color: var(--dark);
-                margin-top: 10px;
-                line-height: 1.5;
+                line-height: 1.45;
+            }
+
+            .hp-video-title i {
+                color: var(--primary);
+                font-size: 1rem;
+                flex-shrink: 0;
+            }
+
+            .hp-video-nav {
+                position: absolute;
+                top: 40%;
+                transform: translateY(-50%);
+                z-index: 5;
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                border: 1px solid rgba(255, 255, 255, 0.28);
+                background: rgba(11, 17, 32, 0.55);
+                backdrop-filter: blur(8px);
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.15rem;
+                cursor: pointer;
+                transition: 0.25s ease;
+            }
+
+            .hp-video-nav.prev {
+                left: 4px;
+            }
+
+            .hp-video-nav.next {
+                right: 4px;
+            }
+
+            .hp-video-nav:hover {
+                background: var(--primary);
+                border-color: var(--primary);
+                transform: translateY(-50%) scale(1.08);
+            }
+
+            .hp-video-nav.disabled {
+                opacity: 0.3;
+                pointer-events: none;
+            }
+
+            .hp-video-dots {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 8px;
+                margin-top: 22px;
+            }
+
+            .hp-video-dots button {
+                width: 26px;
+                height: 5px;
+                padding: 0;
+                border: 0;
+                border-radius: 999px;
+                background: var(--gray-300);
+                cursor: pointer;
+                transition: 0.25s ease;
+            }
+
+            .hp-video-dots button.active {
+                width: 42px;
+                background: var(--primary);
+            }
+
+            /* ── Video Modal ── */
+            .hp-video-modal {
+                position: fixed;
+                inset: 0;
+                z-index: 1060;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            }
+
+            .hp-video-modal.open {
+                display: flex;
+            }
+
+            .hp-video-modal-backdrop {
+                position: absolute;
+                inset: 0;
+                background: rgba(8, 14, 25, 0.86);
+                backdrop-filter: blur(6px);
+                animation: hpModalFade 0.25s ease;
+            }
+
+            .hp-video-modal-box {
+                position: relative;
+                width: min(960px, 100%);
+                border-radius: 22px;
+                overflow: hidden;
+                background: #0b1120;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+                animation: hpModalPop 0.3s cubic-bezier(0.3, 1.4, 0.6, 1);
+            }
+
+            .hp-video-modal-frame {
+                aspect-ratio: 16 / 9;
+                background: #000;
+            }
+
+            .hp-video-modal-frame iframe {
+                display: block;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+
+            .hp-video-modal-close {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                z-index: 2;
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                background: rgba(11, 17, 32, 0.7);
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.95rem;
+                cursor: pointer;
+                transition: 0.2s ease;
+            }
+
+            .hp-video-modal-close:hover {
+                background: var(--primary);
+                border-color: var(--primary);
+            }
+
+            .hp-video-modal-title {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 14px 18px;
+                color: #fff;
+                font-size: 14px;
+                font-weight: 700;
+                line-height: 1.45;
+            }
+
+            .hp-video-modal-title i {
+                color: #4ade80;
+                flex-shrink: 0;
+            }
+
+            @keyframes hpModalFade {
+                from {
+                    opacity: 0;
+                }
+            }
+
+            @keyframes hpModalPop {
+                from {
+                    opacity: 0;
+                    transform: scale(0.92);
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .hp-video-track,
+                .hp-video-card,
+                .hp-video-thumb img,
+                .hp-video-nav,
+                .hp-video-modal-box,
+                .hp-video-modal-backdrop {
+                    transition: none;
+                    animation: none;
+                }
+            }
+
+            @media (max-width: 575.98px) {
+                .hp-video-nav {
+                    width: 38px;
+                    height: 38px;
+                    font-size: 0.95rem;
+                }
+
+                .hp-video-title {
+                    padding: 12px 14px;
+                    font-size: 13px;
+                }
+
+                .hp-video-modal {
+                    padding: 12px;
+                }
             }
 
             /* ── Responsive ── */
@@ -1095,7 +1383,7 @@
 
     {{-- ===== VIDEOS SECTION ===== --}}
     @php
-        $videos = $hospital->videos()->where('status', 1)->get();
+        $videos = $hospital->videos()->where('status', 0)->get();
     @endphp
     @if ($videos->isNotEmpty())
         <section class="hp-section soft">
@@ -1106,28 +1394,61 @@
                     <p class="hp-section-sub">Take a closer look at the hospital infrastructure, departments, and care
                         facilities.</p>
                 </div>
-                <div class="row g-4">
-                    @foreach ($videos as $video)
-                        @php
-                            preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/', $video->url, $matches);
-                            $videoId = $matches[1] ?? null;
-                        @endphp
-                        @if ($videoId)
-                            <div class="col-md-6 fade-up">
-                                <div class="hp-video-wrap">
-                                    <iframe loading="lazy" allowfullscreen
-                                        src="https://www.youtube.com/embed/{{ $videoId }}"
-                                        title="{{ $video->title }}"></iframe>
+
+                <div class="hp-video-carousel fade-up" id="hpVideoCarousel">
+                    <div class="hp-video-track" id="hpVideoTrack">
+                        @foreach ($videos as $video)
+                            @php
+                                preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/', $video->url, $matches);
+                                $videoId = $matches[1] ?? null;
+                            @endphp
+                            @if ($videoId)
+                                <div class="hp-video-slide">
+                                    <button type="button" class="hp-video-card"
+                                        data-video-id="{{ $videoId }}"
+                                        data-video-title="{{ $video->title }}"
+                                        aria-label="Play video: {{ $video->title }}">
+                                        <span class="hp-video-thumb">
+                                            <img loading="lazy"
+                                                src="https://img.youtube.com/vi/{{ $videoId }}/hqdefault.jpg"
+                                                alt="{{ $video->title }}">
+                                            <span class="hp-video-play"><i class="bi bi-play-fill"></i></span>
+                                        </span>
+                                        @if ($video->title)
+                                            <span class="hp-video-title"><i class="bi bi-play-circle-fill"></i>
+                                                {{ $video->title }}</span>
+                                        @endif
+                                    </button>
                                 </div>
-                                @if ($video->title)
-                                    <div class="hp-video-title">{{ $video->title }}</div>
-                                @endif
-                            </div>
-                        @endif
-                    @endforeach
+                            @endif
+                        @endforeach
+                    </div>
+
+                    <button type="button" class="hp-video-nav prev" aria-label="Previous videos">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button type="button" class="hp-video-nav next" aria-label="Next videos">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                    <div class="hp-video-dots" id="hpVideoDots"></div>
                 </div>
             </div>
         </section>
+
+        {{-- Video modal --}}
+        <div class="hp-video-modal" id="hpVideoModal" role="dialog" aria-modal="true" aria-label="Video player">
+            <div class="hp-video-modal-backdrop" data-video-close></div>
+            <div class="hp-video-modal-box">
+                <button type="button" class="hp-video-modal-close" data-video-close aria-label="Close video">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+                <div class="hp-video-modal-frame">
+                    <iframe allowfullscreen allow="autoplay; encrypted-media" title="Video player"></iframe>
+                </div>
+                <p class="hp-video-modal-title"><i class="bi bi-play-circle-fill"></i><span></span></p>
+            </div>
+        </div>
     @endif
 
     {{-- ===== MAP SECTION ===== --}}
@@ -1196,6 +1517,180 @@
                         el.classList.add('visible');
                     });
                 }
+            })();
+
+            (function() {
+                var carousel = document.getElementById('hpVideoCarousel');
+                if (!carousel) {
+                    return;
+                }
+
+                var track = document.getElementById('hpVideoTrack');
+                var dotsWrap = document.getElementById('hpVideoDots');
+                var slides = Array.prototype.slice.call(track.querySelectorAll('.hp-video-slide'));
+                var prevBtn = carousel.querySelector('.hp-video-nav.prev');
+                var nextBtn = carousel.querySelector('.hp-video-nav.next');
+                var total = slides.length;
+                var perView = 1;
+                var index = 0;
+                var timer = null;
+                var autoplayMs = 5000;
+                var reducedMotion = window.matchMedia &&
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var desktop = window.matchMedia && window.matchMedia('(min-width: 768px)');
+
+                function pages() {
+                    return Math.max(1, total - perView + 1);
+                }
+
+                function buildDots() {
+                    dotsWrap.innerHTML = '';
+                    var count = pages();
+                    if (count < 2) {
+                        return;
+                    }
+                    for (var p = 0; p < count; p++) {
+                        (function(n) {
+                            var dot = document.createElement('button');
+                            dot.type = 'button';
+                            dot.setAttribute('aria-label', 'Go to videos ' + (n + 1));
+                            dot.addEventListener('click', function() {
+                                goTo(n);
+                                restart();
+                            });
+                            dotsWrap.appendChild(dot);
+                        })(p);
+                    }
+                }
+
+                function goTo(i) {
+                    index = Math.max(0, Math.min(pages() - 1, i));
+                    track.style.transform = 'translateX(-' + (index * 100 / perView) + '%)';
+                    slides.forEach(function(slide, n) {
+                        slide.classList.toggle('active', n >= index && n < index + perView);
+                    });
+                    Array.prototype.forEach.call(dotsWrap.children, function(dot, n) {
+                        dot.classList.toggle('active', n === index);
+                    });
+                    prevBtn.classList.toggle('disabled', index === 0);
+                    nextBtn.classList.toggle('disabled', index === pages() - 1);
+                }
+
+                function start() {
+                    clearInterval(timer);
+                    if (total <= perView || reducedMotion) {
+                        return;
+                    }
+                    timer = setInterval(function() {
+                        goTo(index === pages() - 1 ? 0 : index + 1);
+                    }, autoplayMs);
+                }
+
+                function restart() {
+                    clearInterval(timer);
+                    start();
+                }
+
+                function updateLayout() {
+                    perView = desktop.matches ? 3 : 1;
+                    index = Math.min(index, pages() - 1);
+                    buildDots();
+                    goTo(index);
+                    start();
+                }
+
+                prevBtn.addEventListener('click', function() {
+                    goTo(index - 1);
+                    restart();
+                });
+                nextBtn.addEventListener('click', function() {
+                    goTo(index + 1);
+                    restart();
+                });
+
+                carousel.addEventListener('mouseenter', function() {
+                    clearInterval(timer);
+                });
+                carousel.addEventListener('mouseleave', start);
+
+                var startX = null;
+                carousel.addEventListener('touchstart', function(e) {
+                    startX = e.touches[0].clientX;
+                }, { passive: true });
+                carousel.addEventListener('touchend', function(e) {
+                    if (startX === null) {
+                        return;
+                    }
+                    var dx = e.changedTouches[0].clientX - startX;
+                    if (Math.abs(dx) > 40) {
+                        goTo(index + (dx < 0 ? 1 : -1));
+                        restart();
+                    }
+                    startX = null;
+                }, { passive: true });
+
+                document.addEventListener('keydown', function(e) {
+                    if (carousel.contains(e.target)) {
+                        if (e.key === 'ArrowLeft') {
+                            goTo(index - 1);
+                            restart();
+                        } else if (e.key === 'ArrowRight') {
+                            goTo(index + 1);
+                            restart();
+                        }
+                    }
+                });
+
+                if (desktop.addEventListener) {
+                    desktop.addEventListener('change', updateLayout);
+                }
+
+                /* ── Modal player ── */
+                var modal = document.getElementById('hpVideoModal');
+                var modalFrame = modal.querySelector('.hp-video-modal-frame iframe');
+                var modalTitle = modal.querySelector('.hp-video-modal-title span');
+                var modalClose = modal.querySelector('.hp-video-modal-close');
+                var lastTrigger = null;
+
+                function openModal(videoId, title) {
+                    modalFrame.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+                    modalTitle.textContent = title;
+                    modal.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                    setTimeout(function() {
+                        modalClose.focus();
+                    }, 60);
+                }
+
+                function closeModal() {
+                    modal.classList.remove('open');
+                    modalFrame.src = '';
+                    document.body.style.overflow = '';
+                    if (lastTrigger) {
+                        lastTrigger.focus();
+                    }
+                }
+
+                track.addEventListener('click', function(e) {
+                    var card = e.target.closest('.hp-video-card');
+                    if (!card) {
+                        return;
+                    }
+                    lastTrigger = card;
+                    openModal(card.getAttribute('data-video-id'), card.getAttribute('data-video-title') || 'Hospital video');
+                });
+
+                Array.prototype.forEach.call(modal.querySelectorAll('[data-video-close]'), function(el) {
+                    el.addEventListener('click', closeModal);
+                });
+
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && modal.classList.contains('open')) {
+                        closeModal();
+                    }
+                });
+
+                updateLayout();
             })();
         </script>
     @endsection

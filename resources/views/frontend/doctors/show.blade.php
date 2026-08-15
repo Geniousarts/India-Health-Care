@@ -1599,7 +1599,7 @@
                         @endif
 
                         @php
-                            $videos = $doctor->videos()->where('status', 1)->get();
+                            $videos = $doctor->videos()->where('status', 0)->get();
                         @endphp
                         @if ($videos->isNotEmpty())
                             <div class="dp-card fade-up">

@@ -107,10 +107,12 @@
                             <div class="col-md-6 col-lg-4">
                                 <div class="hospital-card fade-up">
                                     <div class="hosp-cover">
-                                        <img src="{{ $hospital->image
-                                            ? asset($hospital->image)
-                                            : asset('upload/no_image_doctor.png') }}"
-                                            alt="{{ $hospital->name }}" />
+                                        <a href="{{ route('front.hospitals.show', $hospital->slug) }}">
+                                            <img src="{{ $hospital->image
+                                                ? asset($hospital->image)
+                                                : asset('upload/no_image_doctor.png') }}"
+                                                alt="{{ $hospital->name }}" />
+                                        </a>
                                     </div>
                                     <div class="hosp-body">
                                         <h5 class="hosp-name">{{ $hospital->name }}</h5>
