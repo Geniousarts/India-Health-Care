@@ -36,10 +36,24 @@ class DoctorDataTable extends DataTable
                     '<br><span class="badge badge-light"> '.$row->email.' </span>'.
                     '<br><span class="badge badge-light"> '.$row->phone.' </span>';
             })
+            ->filterColumn('name', function ($query, $keyword) {
+                $query->where(function ($q) use ($keyword) {
+                    $q->where('first_name', 'like', "%{$keyword}%")
+                        ->orWhere('middle_name', 'like', "%{$keyword}%")
+                        ->orWhere('last_name', 'like', "%{$keyword}%")
+                        ->orWhere('email', 'like', "%{$keyword}%")
+                        ->orWhere('phone', 'like', "%{$keyword}%");
+                });
+            })
 
             // Hospital
             ->addColumn('hospital', function ($row) {
                 return "<span class='badge badge-success'>".($row->hospital?->name ?? '').'</span>';
+            })
+            ->filterColumn('hospital', function ($query, $keyword) {
+                $query->whereHas('hospital', function ($q) use ($keyword) {
+                    $q->where('hospitals.name', 'like', "%{$keyword}%");
+                });
             })
 
             // Specialties
@@ -168,9 +182,9 @@ class DoctorDataTable extends DataTable
                 ->title('<input type="checkbox" class="form-check-input" id="select_all_ids">'),
             Column::make('id')->title('ID'),
             Column::computed('image')->title('Profile Image')->orderable(false)->searchable(false),
-            Column::computed('name')->title('Doctor Details'),
+            Column::make('name')->title('Doctor Details')->orderable(false),
             Column::computed('gender')->title('Gender'),
-            Column::computed('hospital')->name('hospital.name')->title('Hospital'),
+            Column::computed('hospital')->name('hospital.name')->title('Hospital')->searchable(true),
             Column::computed('specialties')->title('Specialties')->orderable(false)->searchable(false),
 
             Column::computed('consultation_price')->title('Consultation Fee'),
