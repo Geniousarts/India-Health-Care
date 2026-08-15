@@ -20,7 +20,7 @@ class HospitalDataTable extends DataTable
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
             ->addColumn('doctors', function ($row) {
-                return '<span class="badge bg-'.($row->doctors_count>0 ?'info' :'danger').'">'.$row->doctors_count."</span>";
+                return '<span class="badge bg-'.($row->doctors_count > 0 ? 'info' : 'danger').'">'.$row->doctors_count.'</span>';
             })
 
             // Separate status column
@@ -40,6 +40,7 @@ class HospitalDataTable extends DataTable
             ->addColumn('action', function ($row) {
                 $name = Str::snake(class_basename($row));
                 $edit = route('hospitals.edit', $row->id);
+                $videos = route('hospitals.videos.index', $row->id);
 
                 return
                 '<a href="'.$edit.'"
@@ -47,6 +48,12 @@ class HospitalDataTable extends DataTable
                         data-toggle="tooltip" data-placement="top" title="Edit"
                         data-bs-original-title="Edit">
                         <i data-feather="edit"></i>
+                    </a>'
+                .'<a href="'.$videos.'"
+                        class="action-btn btn-edit bs-tooltip me-2"
+                        data-toggle="tooltip" data-placement="top" title="Manage Videos"
+                        data-bs-original-title="Manage Videos">
+                        <i data-feather="video"></i>
                     </a>'
                 .' <a href="javascript:void(0)"
                         onClick="deleteFunction('.$row->id.', \''.$name.'\')"

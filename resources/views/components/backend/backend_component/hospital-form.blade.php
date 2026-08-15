@@ -190,6 +190,21 @@
 
             </div>
         </div>
+        <div class="col-4">
+            {{-- Hospital-wise Management Links --}}
+            <div class="mb-3">
+                <x-form.input-label for="hospital_manage" value="Hospital Content" />
+                @if (isset($hospital) && $hospital->id)
+                    <div class="d-grid gap-2">
+                        <a href="{{ route('hospitals.videos.index', $hospital) }}" class="btn btn-outline-primary btn-sm btn-block">
+                            <i data-feather="video"></i> Manage Videos ({{ $hospital->videos->count() }})
+                        </a>
+                    </div>
+                @else
+                    <p class="text-muted small mb-0">Videos can be added after the hospital is created.</p>
+                @endif
+            </div>
+        </div>
     </div>
     <div class="row">
         <div class="col-sm-12">

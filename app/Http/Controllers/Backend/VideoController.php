@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Backend;
 
 use App\DataTables\VideoDataTable;
 use App\Http\Controllers\Controller;
+use App\Models\Doctor;
 use App\Models\Hospital;
 use App\Models\Video;
 use App\Traits\CommonTrait;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class VideoController extends Controller
 {
@@ -29,8 +31,9 @@ class VideoController extends Controller
     public function create()
     {
         $hospitals = Hospital::where('status', 0)->pluck('name', 'id');
+        $doctors = Doctor::where('status', 0)->get()->pluck('full_name', 'id');
 
-        return view('backend.video.add_video', compact('hospitals'));
+        return view('backend.video.add_video', compact('hospitals', 'doctors'));
     }
 
     /**
@@ -38,20 +41,11 @@ class VideoController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'url' => 'required',
-            'type_id' => 'required|integer',
-        ]);
+        $validated = $request->validate($this->videoRules($request));
 
-        Video::create([
-            'title' => $request->title,
-            'url' => $request->url,
-            'type' => 'hospital',
-            'type_id' => $request->type_id,
-        ]);
+        Video::create($validated);
 
-        return redirect()->back()->with([
+        return redirect()->route('videos.index')->with([
             'message' => 'Video Added Successfully',
             'alert-type' => 'success',
         ]);
@@ -63,8 +57,9 @@ class VideoController extends Controller
     public function edit(Video $video)
     {
         $hospitals = Hospital::where('status', 0)->pluck('name', 'id');
+        $doctors = Doctor::where('status', 0)->get()->pluck('full_name', 'id');
 
-        return view('backend.video.edit_video', compact('video', 'hospitals'));
+        return view('backend.video.edit_video', compact('video', 'hospitals', 'doctors'));
     }
 
     /**
@@ -72,25 +67,14 @@ class VideoController extends Controller
      */
     public function update(Request $request, Video $video)
     {
+        $validated = $request->validate($this->videoRules($request));
 
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'url' => 'required|url',
-            'type_id' => 'required|integer',
-        ]);
-        $video->update([
-            'title' => $request->title,
-            'url' => $request->url,
-            'type' => 'hospital',
-            'type_id' => $request->type_id,
-        ]);
+        $video->update($validated);
 
-        $notification = [
+        return redirect()->route('videos.index')->with([
             'message' => 'Video Updated Successfully',
             'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
+        ]);
     }
 
     /**
@@ -106,5 +90,15 @@ class VideoController extends Controller
         ];
 
         return redirect()->back()->with($notification);
+    }
+
+    private function videoRules(Request $request): array
+    {
+        return [
+            'title' => 'required|string|max:255',
+            'url' => 'required|url',
+            'type' => ['required', Rule::in(['doctor', 'hospital'])],
+            'type_id' => ['required', 'integer', Rule::exists($request->type === 'doctor' ? 'doctors' : 'hospitals', 'id')],
+        ];
     }
 }

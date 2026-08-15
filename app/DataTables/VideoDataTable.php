@@ -2,6 +2,7 @@
 
 namespace App\DataTables;
 
+use App\Models\Doctor;
 use App\Models\Video;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Illuminate\Support\Str;
@@ -25,7 +26,14 @@ class VideoDataTable extends DataTable
                 return '<a href="'.$row->url.'" target="_blank" rel="noopener">'.Str::limit($row->url, 50).'</a>';
             })
             ->addColumn('owner', function ($row) {
-                return $row->type?->name ?? '';
+                $label = $row->owner?->full_name ?? $row->owner?->name ?? '';
+                if (! $label) {
+                    return '';
+                }
+                $type = Str::headline(class_basename($row->owner));
+                $badge = $row->owner instanceof Doctor ? 'info' : 'success';
+
+                return "<span class='badge badge-{$badge}'>{$type}</span> {$label}";
             })
             ->addColumn('status', function ($row) {
                 $name = Str::snake(class_basename($row));
@@ -51,15 +59,14 @@ class VideoDataTable extends DataTable
                             <i data-feather="trash-2"></i>
                         </a>';
             })
-            ->rawColumns(['checkbox', 'select_all', 'url', 'action', 'status'])
+            ->rawColumns(['checkbox', 'select_all', 'url', 'owner', 'action', 'status'])
             ->setRowId('id');
     }
 
     public function query(Video $model): QueryBuilder
     {
         return $model->newQuery()
-            ->where('type', 'hospital')
-            ->with('type');
+            ->with('owner');
     }
 
     public function html()
@@ -104,7 +111,7 @@ class VideoDataTable extends DataTable
             Column::make('id')->title('Id'),
             Column::make('title')->title('Title'),
             Column::make('url')->title('Url'),
-            Column::computed('owner')->title('Hospital')->orderable(false)->searchable(false),
+            Column::computed('owner')->title('Owner')->orderable(false)->searchable(false),
             Column::computed('status'),
             Column::computed('action')->exportable(false)->printable(false)->width(60)->addClass('text-center'),
         ];

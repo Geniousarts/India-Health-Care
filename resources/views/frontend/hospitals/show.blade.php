@@ -671,6 +671,30 @@
                 margin-bottom: 16px;
             }
 
+            /* ── Videos ── */
+            .hp-video-wrap {
+                position: relative;
+                border-radius: 20px;
+                overflow: hidden;
+                background: #0b1120;
+                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+            }
+
+            .hp-video-wrap iframe {
+                display: block;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                border: 0;
+            }
+
+            .hp-video-title {
+                font-size: 13px;
+                font-weight: 700;
+                color: var(--dark);
+                margin-top: 10px;
+                line-height: 1.5;
+            }
+
             /* ── Responsive ── */
             @media (max-width: 991.98px) {
                 .hp-hero {
@@ -1064,6 +1088,43 @@
                 </div>
                 <div class="hp-about-card fade-up hp-text-content">
                     {!! $hospital->text !!}
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- ===== VIDEOS SECTION ===== --}}
+    @php
+        $videos = $hospital->videos()->where('status', 1)->get();
+    @endphp
+    @if ($videos->isNotEmpty())
+        <section class="hp-section soft">
+            <div class="container">
+                <div class="mb-5 fade-up">
+                    <div class="hp-section-badge">Videos</div>
+                    <h2 class="hp-section-heading">Inside <em>{{ $hospital->name }}</em></h2>
+                    <p class="hp-section-sub">Take a closer look at the hospital infrastructure, departments, and care
+                        facilities.</p>
+                </div>
+                <div class="row g-4">
+                    @foreach ($videos as $video)
+                        @php
+                            preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/', $video->url, $matches);
+                            $videoId = $matches[1] ?? null;
+                        @endphp
+                        @if ($videoId)
+                            <div class="col-md-6 fade-up">
+                                <div class="hp-video-wrap">
+                                    <iframe loading="lazy" allowfullscreen
+                                        src="https://www.youtube.com/embed/{{ $videoId }}"
+                                        title="{{ $video->title }}"></iframe>
+                                </div>
+                                @if ($video->title)
+                                    <div class="hp-video-title">{{ $video->title }}</div>
+                                @endif
+                            </div>
+                        @endif
+                    @endforeach
                 </div>
             </div>
         </section>

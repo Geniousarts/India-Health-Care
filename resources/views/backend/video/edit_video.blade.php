@@ -21,7 +21,7 @@
                     <div class="card-body">
                         <h6 class="card-title fw-bold">Edit {{ $title }}</h6>
                         {{-- Located at: resources/views/components/backend/backend_component/video-form.blade.php --}}
-                        <x-backend.backend_component.video-form :$video :$hospitals :isEdit="true" />
+                        <x-backend.backend_component.video-form :$video :$hospitals :$doctors :isEdit="true" />
                     </div>
                 </div>
             </div>

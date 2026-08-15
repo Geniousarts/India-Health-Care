@@ -19,8 +19,8 @@ class Video extends Model
         'status',
     ];
 
-    public function type()
+    public function owner()
     {
-        return $this->morphTo(__FUNCTION__, 'type', 'type_id');
+        return $this->morphTo('owner', 'type', 'type_id');
     }
 }

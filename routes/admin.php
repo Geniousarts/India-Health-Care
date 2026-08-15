@@ -17,6 +17,7 @@ use App\Http\Controllers\Backend\DoctorEducationController;
 use App\Http\Controllers\Backend\DoctorVideoController;
 use App\Http\Controllers\Backend\FacilityController;
 use App\Http\Controllers\Backend\HospitalController;
+use App\Http\Controllers\Backend\HospitalVideoController;
 use App\Http\Controllers\Backend\ImagePresetsController;
 use App\Http\Controllers\Backend\LocationController;
 use App\Http\Controllers\Backend\MegaMenuController;
@@ -124,6 +125,14 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
         ->middleware('can:hospitals.index');
     Route::post('/hospitals/status', [HospitalController::class, 'StatusUpdate'])->middleware('can:hospitals.status')->name('hospitals.status');
     Route::post('/hospitals/delete', [HospitalController::class, 'Delete'])->middleware('can:hospitals.delete')->name('hospitals.delete');
+
+    // Hospital-wise Videos All Routes
+    Route::resource('hospitals.videos', HospitalVideoController::class)
+        ->except(['show'])
+        ->parameters(['videos' => 'video'])
+        ->middleware('can:hospitals.index, video.create, video.update');
+    Route::post('hospitals/{hospital}/videos/status', [HospitalVideoController::class, 'StatusUpdate'])->middleware('can:video.status')->name('hospitals.videos.status');
+    Route::post('hospitals/{hospital}/videos/delete', [HospitalVideoController::class, 'Delete'])->middleware('can:video.delete')->name('hospitals.videos.delete');
 
     // Services All Routes
     Route::resource('services', ServiceController::class)->middleware('can:services.index, services.create, services.update');

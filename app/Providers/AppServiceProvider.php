@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\Doctor;
+use App\Models\Hospital;
 use App\Models\SiteSetting;
 use App\Models\SmtpSetting;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -24,6 +27,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Relation::morphMap([
+            'doctor' => Doctor::class,
+            'hospital' => Hospital::class,
+        ]);
+
         Paginator::defaultView('components.pagination.portal');
         Paginator::defaultSimpleView('components.pagination.simple');
         if (Schema::hasTable('site_settings')) {
