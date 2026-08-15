@@ -21,8 +21,14 @@ class VideoDataTable extends DataTable
             ->addColumn('select_all', function () {
                 return '<input type="checkbox" class="form-check-input select-all" id="select-all">';
             })
+            ->editColumn('url', function ($row) {
+                return '<a href="'.$row->url.'" target="_blank" rel="noopener">'.Str::limit($row->url, 50).'</a>';
+            })
+            ->addColumn('owner', function ($row) {
+                return $row->type?->name ?? '';
+            })
             ->addColumn('status', function ($row) {
-                $name = 'video';
+                $name = Str::snake(class_basename($row));
                 $badge = $row->status == 1 ? 'danger' : 'success';
                 $status = $row->status == 0 ? 'Active' : 'Deactive';
 
@@ -34,7 +40,7 @@ class VideoDataTable extends DataTable
             })
 
             ->addColumn('action', function ($row) {
-                $name = 'video';
+                $name = Str::snake(class_basename($row));
                 $edit = route('videos.edit', $row->id);
 
                 return '<a href="'.$edit.'" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" title="Edit">
@@ -45,13 +51,15 @@ class VideoDataTable extends DataTable
                             <i data-feather="trash-2"></i>
                         </a>';
             })
-            ->rawColumns(['checkbox', 'select_all', 'action', 'status'])
+            ->rawColumns(['checkbox', 'select_all', 'url', 'action', 'status'])
             ->setRowId('id');
     }
 
     public function query(Video $model): QueryBuilder
     {
-        return $model->newQuery();
+        return $model->newQuery()
+            ->where('type', 'hospital')
+            ->with('type');
     }
 
     public function html()
@@ -96,6 +104,7 @@ class VideoDataTable extends DataTable
             Column::make('id')->title('Id'),
             Column::make('title')->title('Title'),
             Column::make('url')->title('Url'),
+            Column::computed('owner')->title('Hospital')->orderable(false)->searchable(false),
             Column::computed('status'),
             Column::computed('action')->exportable(false)->printable(false)->width(60)->addClass('text-center'),
         ];

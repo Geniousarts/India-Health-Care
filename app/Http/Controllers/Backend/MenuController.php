@@ -76,6 +76,7 @@ class MenuController extends Controller
         $type = ['Page', 'Url', 'External Page', 'Category'];
         $menugroup = Menugroup::pluck('title', 'id');
         $menus = Menu::pluck('title', 'id');
+
         return view('backend.menu.edit_menu', compact('menu', 'menus', 'type', 'menugroup'));
     }
 
@@ -98,14 +99,14 @@ class MenuController extends Controller
                 'group_id' => $request->group_id,
 
             ]);
-               $menu->meta()->updateOrCreate([
-                    'metable_id' => $menu->id,
-                    'metable_type' => Menu::class,
-                ], [
-                    'meta_title' => $request->meta_title ?? '',
-                    'meta_description' => $request->meta_description ?? '',
-                    'meta_keywords' => $request->meta_keywords ?? '',
-                ]);
+            $menu->meta()->updateOrCreate([
+                'metable_id' => $menu->id,
+                'metable_type' => Menu::class,
+            ], [
+                'meta_title' => $request->meta_title ?? '',
+                'meta_description' => $request->meta_description ?? '',
+                'meta_keywords' => $request->meta_keywords ?? '',
+            ]);
             if ($update) {
                 $notification = [
                     'message' => 'Menu Updated Successfully',

@@ -20,36 +20,73 @@ class DoctorSeeder extends Seeder
         // Insert Data
         foreach ($doctors as $doctor) {
 
-            DB::table('doctors')->insert([
+            DB::table('doctors')->updateOrInsert(
+                ['slug' => $doctor['slug']],
+                [
+                    'first_name' => $doctor['first_name'],
+                    'middle_name' => $doctor['middle_name'],
+                    'last_name' => $doctor['last_name'],
+                    'email' => $doctor['email'],
+                    'phone' => $doctor['phone'],
+                    'gender' => $doctor['gender'],
+                    'hospital_id' => $doctor['hospital_id'],
+                    'consultation_price' => $doctor['consultation_price'],
+                    'address' => $doctor['address'],
+                    'short_description' => $doctor['short_description'],
+                    'text' => $doctor['text'],
+                    'bio' => $doctor['bio'],
+                    'rating' => $doctor['rating'],
+                    'featured' => $doctor['featured'],
+                    'profile_image' => $doctor['profile_image'] ?? 'upload/doctor/default.jpg',
+                    'status' => $doctor['status'],
+                    'updated_at' => now(),
+                ]
+            );
 
-                'first_name' => $doctor['first_name'],
-                'middle_name' => $doctor['middle_name'],
-                'last_name' => $doctor['last_name'],
-                'slug' => $doctor['slug'],
-                'email' => $doctor['email'],
-                'phone' => $doctor['phone'],
-                'gender' => $doctor['gender'],
+            $doctorId = DB::table('doctors')->where('slug', $doctor['slug'])->value('id');
 
-                'hospital_id' => $doctor['hospital_id'],
+            // Sync specialties
+            DB::table('doctor_specialty')->where('doctor_id', $doctorId)->delete();
 
-                'specialty_ids' => json_encode($doctor['specialty_ids']),
-                'service_ids' => json_encode($doctor['service_ids']),
-                'education_ids' => json_encode($doctor['education_ids']),
+            foreach ($doctor['specialty_ids'] as $specialtyId) {
+                DB::table('doctor_specialty')->insert([
+                    'doctor_id' => $doctorId,
+                    'specialty_id' => $specialtyId,
+                ]);
+            }
 
-                'consultation_price' => $doctor['consultation_price'],
-                'address' => $doctor['address'],
-                'short_description' => $doctor['short_description'],
-                'text' => $doctor['text'],
-                'bio' => $doctor['bio'],
+            // Sync services
+            DB::table('doctor_service')->where('doctor_id', $doctorId)->delete();
 
-                'rating' => $doctor['rating'],
-                'featured' => $doctor['featured'],
-                'profile_image' => $doctor['profile_image'] ?? 'upload/doctor/default.jpg',
-                'status' => $doctor['status'],
+            foreach ($doctor['service_ids'] as $serviceId) {
+                DB::table('doctor_service')->insert([
+                    'doctor_id' => $doctorId,
+                    'service_id' => $serviceId,
+                ]);
+            }
+        }
 
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+        // Give every other doctor deterministic dummy specialties and services
+        $jsonSlugs = array_column($doctors, 'slug');
+        $specialtyIds = DB::table('specialties')->pluck('id')->all();
+        $serviceIds = DB::table('services')->pluck('id')->all();
+
+        $remaining = DB::table('doctors')
+            ->whereNotIn('slug', $jsonSlugs)
+            ->pluck('id')
+            ->all();
+
+        foreach ($remaining as $doctorId) {
+            $specialtyId = $specialtyIds[$doctorId % count($specialtyIds)];
+            $serviceId = $serviceIds[$doctorId % count($serviceIds)];
+
+            DB::table('doctor_specialty')->updateOrInsert(
+                ['doctor_id' => $doctorId, 'specialty_id' => $specialtyId]
+            );
+
+            DB::table('doctor_service')->updateOrInsert(
+                ['doctor_id' => $doctorId, 'service_id' => $serviceId]
+            );
         }
     }
 }

@@ -3,6 +3,7 @@
 namespace App\DataTables;
 
 use App\Models\Doctor;
+use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
@@ -14,22 +15,19 @@ class DoctorDataTable extends DataTable
         $dataTable = new EloquentDataTable($query);
 
         return $dataTable
-            ->setRowClass(function ($row) {
-                return 'doctor-'.$row->id;
-            })
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
             ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
-             ->addColumn('image', function ($row) {
+            ->addColumn('image', function ($row) {
                 $img = ! empty($row->profile_image) || file_exists(asset($row->profile_image)) ? asset($row->profile_image) : url('upload/no_image.jpg');
 
                 return '<img style="width: 50px; height: 50px;" class="rounded-circle"
                                                     src="'.$img.'"
                                                     alt="profile">';
             })
-
-             ->addColumn('consultation_price', function ($row) {
-                return '<span class="badge badge-primary"> '.MONEY .abs($row->consultation_price).'</span>';
+            ->addColumn('consultation_price', function ($row) {
+                return '<span class="badge badge-primary"> '.MONEY.abs($row->consultation_price).'</span>';
             })
 
             // Doctor Name
@@ -41,18 +39,24 @@ class DoctorDataTable extends DataTable
 
             // Hospital
             ->addColumn('hospital', function ($row) {
-               return "<span class='badge badge-success'>" . ($row->hospital?->name ?? '') . "</span>";
+                return "<span class='badge badge-success'>".($row->hospital?->name ?? '').'</span>';
             })
 
-        ->addColumn('gender', function ($row) {
-                return  "<span class='badge badge-info'>" .ucfirst($row->gender) . "</span>";
+            // Specialties
+            ->addColumn('specialties', function ($row) {
+                return $row->specialties->map(function ($specialty) {
+                    return "<span class='badge badge-info'>".$specialty->name.'</span>';
+                })->implode(' ');
             })
-             ->addColumn('rating', function ($row) {
-                return abs($row->rating) ." / 5" ;
+            ->addColumn('gender', function ($row) {
+                return "<span class='badge badge-info'>".ucfirst($row->gender).'</span>';
+            })
+            ->addColumn('rating', function ($row) {
+                return abs($row->rating).' / 5';
             })
             // Status button
             ->addColumn('status', function ($row) {
-                $name = 'Doctor';
+                $name = Str::snake(class_basename($row));
                 $badge = $row->status == 1 ? 'danger' : 'success';
                 $status = $row->status == 0 ? 'Active' : 'Deactive';
 
@@ -65,15 +69,26 @@ class DoctorDataTable extends DataTable
             // Action buttons
             ->addColumn('action', function ($row) {
 
-                $name = 'Doctor';
+                $name = Str::snake(class_basename($row));
                 $edit = route('doctors.edit', $row->id);
+                $educations = route('doctors.educations.index', $row->id);
+                $videos = route('doctors.videos.index', $row->id);
 
                 return '<a href="'.$edit.'"
                             class="action-btn btn-edit bs-tooltip me-2"
                             data-toggle="tooltip" title="Edit">
                             <i data-feather="edit"></i>
                         </a>
-
+                        <a href="'.$educations.'"
+                            class="action-btn btn-edit bs-tooltip me-2"
+                            data-toggle="tooltip" title="Manage Education">
+                            <i data-feather="book"></i>
+                        </a>
+                        <a href="'.$videos.'"
+                            class="action-btn btn-edit bs-tooltip me-2"
+                            data-toggle="tooltip" title="Manage Videos">
+                            <i data-feather="video"></i>
+                        </a>
                         <a href="javascript:void(0)"
                             onClick="deleteFunction('.$row->id.', \''.$name.'\')"
                             class="action-btn btn-edit bs-tooltip me-2 delete'.$row->id.'"
@@ -82,13 +97,18 @@ class DoctorDataTable extends DataTable
                         </a>';
             })
 
-            ->rawColumns(['checkbox', 'name', 'gender', 'consultation_price', 'rating', 'image', 'hospital', 'status', 'action']);
+            ->rawColumns(['checkbox', 'name', 'gender', 'consultation_price', 'rating', 'image', 'hospital', 'specialties', 'status', 'action']);
     }
 
     public function query(Doctor $model)
     {
         return $model->newQuery()
-            ->with('hospital')
+            ->with(['hospital', 'specialties'])
+            ->when(request()->filled('specialty'), function ($query) {
+                $query->whereHas('specialties', function ($q) {
+                    $q->where('specialties.id', request('specialty'));
+                });
+            })
             ->select('id', 'first_name', 'profile_image', 'middle_name', 'last_name', 'gender', 'email', 'phone', 'consultation_price', 'rating', 'status', 'hospital_id', 'created_at');
     }
 
@@ -151,6 +171,7 @@ class DoctorDataTable extends DataTable
             Column::computed('name')->title('Doctor Details'),
             Column::computed('gender')->title('Gender'),
             Column::computed('hospital')->name('hospital.name')->title('Hospital'),
+            Column::computed('specialties')->title('Specialties')->orderable(false)->searchable(false),
 
             Column::computed('consultation_price')->title('Consultation Fee'),
             Column::computed('rating')->title('Rating'),

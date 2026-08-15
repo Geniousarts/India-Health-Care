@@ -9,7 +9,8 @@ class ServiceSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('services')->truncate();
+        DB::table('doctor_service')->delete();
+        DB::table('services')->delete();
 
         $services = [
             ['name' => 'General Consultation', 'text' => 'Basic medical consultation for diagnosis and treatment advice.', 'status' => 1],
@@ -30,8 +31,9 @@ class ServiceSeeder extends Seeder
             ['name' => 'Health Screening', 'text' => 'Preventive health checkup packages.', 'status' => 1],
         ];
 
-        foreach ($services as $service) {
+        foreach ($services as $index => $service) {
             DB::table('services')->insert([
+                'id' => $index + 1,
                 'name' => $service['name'],
                 'text' => $service['text'],
                 'status' => $service['status'],

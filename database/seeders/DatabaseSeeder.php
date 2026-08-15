@@ -10,10 +10,12 @@ class DatabaseSeeder extends Seeder
     {
         // Only seed if tables are empty or use updateOrCreate
         $this->call([
-            SpecialtySeeder::class,
-            ServiceSeeder::class,
-            HospitalSeeder::class,
-            DoctorSeeder::class,
+            // SpecialtySeeder::class,
+            // ServiceSeeder::class,
+            // HospitalSeeder::class,
+            // DoctorSeeder::class,
+            EducationSeeder::class,
+            VideoSeeder::class,
         ]);
     }
 }

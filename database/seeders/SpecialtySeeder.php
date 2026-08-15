@@ -9,6 +9,7 @@ class SpecialtySeeder extends Seeder
 {
     public function run(): void
     {
+        DB::table('doctor_specialty')->delete();
         DB::table('specialties')->delete();
 
         $specialties = [
@@ -110,16 +111,15 @@ class SpecialtySeeder extends Seeder
             ],
         ];
 
-        foreach ($specialties as $specialty) {
+        foreach ($specialties as $index => $specialty) {
             DB::table('specialties')->insert([
+                'id' => $index + 1,
                 'name' => $specialty['name'],
                 'slug' => $specialty['slug'],
                 'icon' => $specialty['icon'],
                 'color' => $specialty['color'],
                 'text' => $specialty['text'],
                 'status' => $specialty['status'],
-                'created_at' => now(),
-                'updated_at' => now(),
             ]);
         }
     }

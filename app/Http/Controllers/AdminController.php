@@ -145,7 +145,7 @@ class AdminController extends Controller
         if ($request->file('image') != null) {
             if (file_exists($user->photo)) {
                 $img = explode('.', $user->photo);
-                $small_img = $img[0] . '_' . $this->image_preset[0]->name . '.' . $img[1];
+                $small_img = $img[0].'_'.$this->image_preset[0]->name.'.'.$img[1];
                 unlink($small_img);
                 unlink($user->photo);
             }
@@ -192,6 +192,7 @@ class AdminController extends Controller
                 'alert-type' => 'warning',
             ];
         }
+
         return redirect()->route('all.admin')->with($notification);
     } // End Method
 
@@ -218,13 +219,13 @@ class AdminController extends Controller
 
         return DataTables::of($query)
             ->setRowClass(function (User $user) {
-                return 'admin-' . $user->id;
+                return 'admin-'.$user->id;
             })
             ->addColumn('image', function (User $user) {
                 $img = ! empty($user->photo) || file_exists(asset($user->photo)) ? asset($user->photo) : url('upload/no_image.jpg');
 
                 return '<img class="wd-100 rounded-circle"
-                                                    src="' . $img . '"
+                                                    src="'.$img.'"
                                                     alt="profile">';
             })
 
@@ -239,19 +240,19 @@ class AdminController extends Controller
                 return $user->phone;
             })
             ->addColumn('role', function (User $user) {
-                return '<span class="badge badge-pill ' . rolecheck(3) . '">' . ucfirst($user->role) . '</span>';
+                return '<span class="badge badge-pill '.rolecheck(3).'">'.ucfirst($user->role).'</span>';
             })
             ->addColumn('action', function (User $user) {
 
                 $show = route('coaches.show', $user->id);
-                $x = '<a href="' . route('edit.admin', $user->id) . '"
+                $x = '<a href="'.route('edit.admin', $user->id).'"
     class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip"
     data-placement="top" title="Edit" data-bs-original-title="Edit">
     <i data-feather="edit"></i>
 </a>';
 
-                $x .= '<a href="javascript:void(0)" onClick="deleteFunction(' . $user->id . ')"
-    class="action-btn btn-edit bs-tooltip me-2 delete' . $user->id . '"
+                $x .= '<a href="javascript:void(0)" onClick="deleteFunction('.$user->id.')"
+    class="action-btn btn-edit bs-tooltip me-2 delete'.$user->id.'"
     data-toggle="tooltip" data-placement="top" title="Delete"
     data-bs-original-title="Delete">
     <i data-feather="trash-2"></i>

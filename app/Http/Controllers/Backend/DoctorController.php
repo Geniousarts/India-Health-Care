@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Backend;
 use App\DataTables\DoctorDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Doctor;
-use App\Models\Education;
 use App\Models\Hospital;
 use App\Models\ImagePresets;
 use App\Models\Service;
@@ -58,9 +57,9 @@ class DoctorController extends Controller
                 $hospitals = Hospital::pluck('name', 'id');
                 $specialties = Specialty::pluck('name', 'id');
                 $services = Service::pluck('name', 'id');
-                $educations = Education::pluck('name', 'id');
+
                 // Example: $hospitals = Hospital::pluck('name', 'id');
-                return view('backend.doctor.create_doctor', compact('hospitals', 'specialties','educations', 'services'));
+                return view('backend.doctor.create_doctor', compact('hospitals', 'specialties', 'services'));
             },
             '',
             'Failed to load create doctor form.'
@@ -84,14 +83,14 @@ class DoctorController extends Controller
         return $this->executeWithNotification(
             function () use ($request) {
                 $data = $request->all();
-                $data['slug'] = Str::slug($request->first_name . ' ' . $request->last_name);
+                $data['slug'] = Str::slug($request->first_name.' '.$request->last_name);
                 if ($request->hasFile('profile_image')) {
                     $data['profile_image'] = $request->file('profile_image')->store('doctors/images', 'public');
                 }
-                $data['specialty_ids'] = array_map('intval', $request->input('specialty_ids', []));
-                $data['service_ids'] = array_map('intval', $request->input('service_ids', []));
-                $data['education_ids'] = array_map('intval', $request->input('education_ids', []));
-                Doctor::create($data);
+                unset($data['specialty_ids'], $data['service_ids']);
+                $doctor = Doctor::create($data);
+                $doctor->specialties()->sync(array_map('intval', $request->input('specialty_ids', [])));
+                $doctor->services()->sync(array_map('intval', $request->input('service_ids', [])));
             },
             'Doctor Added Successfully',
             'Failed to add doctor.'
@@ -112,11 +111,10 @@ class DoctorController extends Controller
             function () use ($doctor) {
                 $hospitals = Hospital::pluck('name', 'id');
                 $specialties = Specialty::pluck('name', 'id');
-                $educations = Education::pluck('name', 'id');
                 $services = Service::pluck('name', 'id');
 
                 // Example: $hospitals = Hospital::pluck('name', 'id');
-                return view('backend.doctor.edit_doctor', compact('doctor', 'hospitals', 'educations', 'specialties', 'services'));
+                return view('backend.doctor.edit_doctor', compact('doctor', 'hospitals', 'specialties', 'services'));
             },
             '',
             'Failed to load edit doctor form.'
@@ -131,7 +129,7 @@ class DoctorController extends Controller
         $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'email' => 'nullable|email|unique:doctors,email,' . $doctor->id,
+            'email' => 'nullable|email|unique:doctors,email,'.$doctor->id,
             'hospital_id' => 'required|numeric|exists:hospitals,id',
             'profile_image' => 'nullable|mimes:jpeg,jpg,png|max:4096',
             // ... other fields/validation as relevant
@@ -141,15 +139,15 @@ class DoctorController extends Controller
             function () use ($request, $doctor) {
 
                 $data = $request->all();
-                $data['slug'] = Str::slug($request->first_name . ' ' . $request->last_name);
+                $data['slug'] = Str::slug($request->first_name.' '.$request->last_name);
                 if ($request->hasFile('profile_image')) {
                     $data['profile_image'] = $request->file('profile_image')->store('doctors/images', 'public');
                 } else {
                     $data['profile_image'] = $doctor->profile_image;
                 }
-                $data['specialty_ids'] = array_map('intval', $request->input('specialty_ids', []));
-                $data['service_ids'] = array_map('intval', $request->input('service_ids', []));
-                $data['education_ids'] = array_map('intval', $request->input('education_ids', []));
+                unset($data['specialty_ids'], $data['service_ids']);
+                $doctor->specialties()->sync(array_map('intval', $request->input('specialty_ids', [])));
+                $doctor->services()->sync(array_map('intval', $request->input('service_ids', [])));
                 $data['featured'] = $request->boolean('featured');
 
                 $doctor->meta()->updateOrCreate([

@@ -3,6 +3,7 @@
 namespace App\DataTables;
 
 use App\Models\Hospital;
+use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
@@ -14,15 +15,13 @@ class HospitalDataTable extends DataTable
         $dataTable = new EloquentDataTable($query);
 
         return $dataTable
-            ->setRowClass(function ($row) {
-                return 'hospital-'.$row->id;
-            })
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
             ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
             // Separate status column
             ->addColumn('status', function ($row) {
-                $name = 'Hospital';
+                $name = Str::snake(class_basename($row));
                 $badge = $row->status == 1 ? 'danger' : 'success';
                 $status = $row->status == 0 ? 'Active' : 'Deactive';
 
@@ -35,7 +34,7 @@ class HospitalDataTable extends DataTable
 
             // Action column (edit + delete only)
             ->addColumn('action', function ($row) {
-                $name = 'Hospital';
+                $name = Str::snake(class_basename($row));
                 $edit = route('hospitals.edit', $row->id);
 
                 return

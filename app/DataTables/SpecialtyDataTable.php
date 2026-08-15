@@ -4,6 +4,7 @@ namespace App\DataTables;
 
 use App\Models\Specialty;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
@@ -13,14 +14,12 @@ class SpecialtyDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->setRowClass(function ($row) {
-                return 'specialty-'.$row->id;
-            })
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
             ->addColumn('icon', function ($row) {
                 return '<i class="'.$row->icon.'"></i>';
             })
             ->addColumn('status', function ($row) {
-                $name = 'specialty';
+                $name = Str::snake(class_basename($row));
                 $badge = $row->status == 1 ? 'danger' : 'success';
                 $status = $row->status == 0 ? 'Active' : 'Deactive';
 
@@ -31,7 +30,7 @@ class SpecialtyDataTable extends DataTable
             })
 
             ->addColumn('action', function ($row) {
-                $name = 'specialty';
+                $name = Str::snake(class_basename($row));
                 $edit = route('specialty.edit', $row->id);
 
                 return '<a href="'.$edit.'" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" title="Edit">

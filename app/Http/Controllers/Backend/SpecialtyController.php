@@ -64,7 +64,8 @@ class SpecialtyController extends Controller
     /**
      * Show the form for editing.
      */
-    public function edit(Specialty $specialty)    {
+    public function edit(Specialty $specialty)
+    {
 
         return view('backend.specialty.edit_specialty', compact('specialty'));
     }

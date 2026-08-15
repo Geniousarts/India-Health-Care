@@ -1276,6 +1276,30 @@
                     transition: none;
                 }
             }
+
+            .dp-video {
+                position: relative;
+                padding-bottom: 56.25%;
+                height: 0;
+                overflow: hidden;
+                border-radius: .6rem;
+                background: #000;
+                box-shadow: 0 6px 18px rgb(0 0 0 / .10);
+            }
+
+            .dp-video iframe {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+
+            .dp-video-title {
+                margin-top: .5rem;
+                font-weight: 600;
+                font-size: .95rem;
+            }
         </style>
     @endsection
 
@@ -1570,6 +1594,38 @@
                                 </div>
                                 <div class="dp-prose">
                                     {!! $doctor->text !!}
+                                </div>
+                            </div>
+                        @endif
+
+                        @php
+                            $videos = $doctor->videos()->where('status', 1)->get();
+                        @endphp
+                        @if ($videos->isNotEmpty())
+                            <div class="dp-card fade-up">
+                                <div class="dp-card-head">
+                                    <span class="ic"><i class="bi bi-play-circle"></i></span>
+                                    <h3>Videos</h3>
+                                </div>
+                                <div class="row g-3">
+                                    @foreach ($videos as $video)
+                                        @php
+                                            preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/', $video->url, $matches);
+                                            $videoId = $matches[1] ?? null;
+                                        @endphp
+                                        @if ($videoId)
+                                            <div class="col-md-6">
+                                                <div class="dp-video">
+                                                    <iframe loading="lazy" allowfullscreen
+                                                        src="https://www.youtube.com/embed/{{ $videoId }}"
+                                                        title="{{ $video->title }}"></iframe>
+                                                </div>
+                                                @if ($video->title)
+                                                    <div class="dp-video-title">{{ $video->title }}</div>
+                                                @endif
+                                            </div>
+                                        @endif
+                                    @endforeach
                                 </div>
                             </div>
                         @endif

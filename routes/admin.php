@@ -13,7 +13,8 @@ use App\Http\Controllers\Backend\BlogController;
 use App\Http\Controllers\Backend\BlogtagController;
 use App\Http\Controllers\Backend\BranchController;
 use App\Http\Controllers\Backend\DoctorController;
-use App\Http\Controllers\Backend\EducationController;
+use App\Http\Controllers\Backend\DoctorEducationController;
+use App\Http\Controllers\Backend\DoctorVideoController;
 use App\Http\Controllers\Backend\FacilityController;
 use App\Http\Controllers\Backend\HospitalController;
 use App\Http\Controllers\Backend\ImagePresetsController;
@@ -86,11 +87,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::post('/facility/status', [FacilityController::class, 'StatusUpdate'])->middleware('can:facility.status')->name('facility.status');
     Route::post('/facility/delete', [FacilityController::class, 'DeletewithImage'])->middleware('can:facility.delete')->name('facility.delete');
 
-    // Education All Routes
-    Route::resource('education', EducationController::class)->middleware('can:education.index, education.create, education.update');
-    Route::post('/education/status', [EducationController::class, 'StatusUpdate'])->middleware('can:education.status')->name('education.status');
-    Route::post('/education/delete', [EducationController::class, 'DeletewithImage'])->middleware('can:education.delete')->name('education.delete');
-
     // Specialty All Routes
     Route::resource('specialty', SpecialtyController::class)->middleware('can:specialties.index, specialties.create, specialties.update');
     Route::post('/specialty/status', [SpecialtyController::class, 'StatusUpdate'])->middleware('can:specialties.status')->name('specialty.status');
@@ -100,6 +96,22 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::resource('doctors', DoctorController::class)->middleware('can:doctors.index, doctors.create, doctors.update');
     Route::post('/doctors/status', [DoctorController::class, 'StatusUpdate'])->middleware('can:doctors.status')->name('doctors.status');
     Route::post('/doctors/delete', [DoctorController::class, 'DeletewithImage'])->middleware('can:doctors.delete')->name('doctors.delete');
+
+    // Doctor-wise Education All Routes
+    Route::resource('doctors.educations', DoctorEducationController::class)
+        ->except(['show'])
+        ->parameters(['educations' => 'education'])
+        ->middleware('can:doctors.index, doctoreducations.create, doctoreducations.update');
+    Route::post('doctors/{doctor}/educations/status', [DoctorEducationController::class, 'StatusUpdate'])->middleware('can:doctoreducations.status')->name('doctors.educations.status');
+    Route::post('doctors/{doctor}/educations/delete', [DoctorEducationController::class, 'Delete'])->middleware('can:doctoreducations.delete')->name('doctors.educations.delete');
+
+    // Doctor-wise Videos All Routes
+    Route::resource('doctors.videos', DoctorVideoController::class)
+        ->except(['show'])
+        ->parameters(['videos' => 'video'])
+        ->middleware('can:doctors.index, video.create, video.update');
+    Route::post('doctors/{doctor}/videos/status', [DoctorVideoController::class, 'StatusUpdate'])->middleware('can:video.status')->name('doctors.videos.status');
+    Route::post('doctors/{doctor}/videos/delete', [DoctorVideoController::class, 'Delete'])->middleware('can:video.delete')->name('doctors.videos.delete');
 
     // Hospital All Routes
     Route::resource('hospitals', HospitalController::class)

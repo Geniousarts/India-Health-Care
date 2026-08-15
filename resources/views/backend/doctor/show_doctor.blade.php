@@ -2,6 +2,7 @@
     @php
         $name = 'doctors';
         $routeName = 'doctors';
+        $specialties = \App\Models\Specialty::where('status', 0)->pluck('name', 'id');
     @endphp
       @section('title','All'. Str::headline($name))
     <div class="seperator-header layout-top-spacing">
@@ -17,6 +18,18 @@
                 <div class="card">
                     <div class="card-body">
                         <h6 class="card-title fw-bold">All Doctors</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <form method="GET" action="{{ route('doctors.index') }}">
+                                    <x-form.input-label for="specialty" value="Filter by Specialty" />
+                                    <x-form.select name="specialty" :options="$specialties" :selected="request('specialty')" placeholder="All Specialties" />
+                                    <button type="submit" class="btn btn-sm btn-primary mt-1">Apply Filter</button>
+                                    @if (request('specialty'))
+                                        <a href="{{ route('doctors.index') }}" class="btn btn-sm btn-light mt-1">Clear</a>
+                                    @endif
+                                </form>
+                            </div>
+                        </div>
                          <div class="table-responsive">
                              {{ $dataTable->table() }}
                                <button type="button" data-type="doctor" class="btn btn-danger mt-2"

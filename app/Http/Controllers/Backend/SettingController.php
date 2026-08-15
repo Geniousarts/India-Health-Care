@@ -84,30 +84,30 @@ class SettingController extends Controller
         }
 
         $siteSetting->update(
-           [
-            'site_title' => $request->site_title,
-            'app_name' => $request->app_name,
-            'phone' => $request->phone,
-            'email' => $request->email,
-            'address' => $request->address,
+            [
+                'site_title' => $request->site_title,
+                'app_name' => $request->app_name,
+                'phone' => $request->phone,
+                'email' => $request->email,
+                'address' => $request->address,
 
-            'meta_description' => $request->meta_description,
-            'meta_keywords' => $request->meta_keywords,
-            'about' => $request->about,
+                'meta_description' => $request->meta_description,
+                'meta_keywords' => $request->meta_keywords,
+                'about' => $request->about,
 
-            'facebook' => $request->facebook,
-            'twitter' => $request->twitter,
-            'instagram' => $request->instagram,
-            'youtube' => $request->youtube,
-            'pinterest' => $request->pinterest,
+                'facebook' => $request->facebook,
+                'twitter' => $request->twitter,
+                'instagram' => $request->instagram,
+                'youtube' => $request->youtube,
+                'pinterest' => $request->pinterest,
 
-            'copywrite' => $request->copywrite,
-            'pagination' => $request->pagination ?? 10,
-            'script' => $request->script,
-            'disclaimer'=>$request->disclaimer,
-            'logo' => $logo,
-            'favicon' => $favicon,
-        ]);
+                'copywrite' => $request->copywrite,
+                'pagination' => $request->pagination ?? 10,
+                'script' => $request->script,
+                'disclaimer' => $request->disclaimer,
+                'logo' => $logo,
+                'favicon' => $favicon,
+            ]);
 
         $this->settingsService->forget();
 

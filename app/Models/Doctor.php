@@ -4,11 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Doctor extends Model
 {
     use HasFactory;
+
     protected $with = ['meta'];
+
     // ✅ Fillable (complete + secure)
     protected $fillable = [
         'hospital_id',
@@ -19,9 +23,6 @@ class Doctor extends Model
         'email',
         'phone',
         'gender',
-        'specialty_ids',
-        'service_ids',
-        'education_ids',
         'consultation_price',
         'address',
         'short_description',
@@ -35,9 +36,6 @@ class Doctor extends Model
 
     // ✅ Casts (important for JSON + booleans)
     protected $casts = [
-        'specialty_ids' => 'array',
-        'service_ids' => 'array',
-        'education_ids' => 'array',
         'consultation_price' => 'decimal:2',
         'rating' => 'decimal:2',
         'featured' => 'boolean',
@@ -55,34 +53,33 @@ class Doctor extends Model
     /**
      * Get specialties
      */
-    public function specialties()
+    public function specialties(): BelongsToMany
     {
-        return Specialty::whereIn('id', $this->specialty_ids ?? []);
+        return $this->belongsToMany(Specialty::class, 'doctor_specialty');
     }
-
 
     /**
      * Get services
      */
-    public function services()
+    public function services(): BelongsToMany
     {
-        return Service::whereIn('id', $this->service_ids ?? []);
+        return $this->belongsToMany(Service::class, 'doctor_service');
     }
 
     /**
      * Get education
      */
-    public function educations()
+    public function educations(): HasMany
     {
-        return Education::whereIn('id', $this->education_ids ?? []);
+        return $this->hasMany(Education::class, 'doctor_id');
     }
 
     /**
      * Get Videos
      */
-    public function videos()
+    public function videos(): HasMany
     {
-        return $this->morphMany(Video::class, 'type');
+        return $this->hasMany(Video::class, 'type_id')->where('type', 'doctor');
     }
 
     /**
@@ -96,6 +93,7 @@ class Doctor extends Model
             trim($this->last_name),
         ]));
     }
+
     /**
      * Meta tags
      */

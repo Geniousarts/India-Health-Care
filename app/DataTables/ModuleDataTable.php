@@ -4,6 +4,7 @@ namespace App\DataTables;
 
 use App\Models\Module;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
@@ -13,9 +14,9 @@ class ModuleDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->setRowClass(fn ($row) => 'module-'.$row->id)
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
             ->addColumn('status', function ($row) {
-                $name = 'module';
+                $name = Str::snake(class_basename($row));
                 $badge = $row->status == 0 ? 'success' : 'danger';
                 $statusText = $row->status == 0 ? 'Active' : 'Deactive';
 
@@ -34,7 +35,7 @@ class ModuleDataTable extends DataTable
                                                     alt="image">';
             })
             ->addColumn('action', function ($row) {
-                $name = 'module';
+                $name = Str::snake(class_basename($row));
                 $edit = route('module.edit', $row->id);
 
                 return '<a href="'.$edit.'" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" title="Edit">

@@ -13,7 +13,7 @@
                     <div class="card-body">
                         <h6 class="card-title fw-bold">Edit Doctor</h6>
                         {{-- resources/views/components/backend/backend_component/doctor-form.blade.php --}}
-                        <x-backend.backend_component.doctor-form :$hospitals :$specialties :$educations :$services :$doctor   :isEdit="true" />
+                        <x-backend.backend_component.doctor-form :$hospitals :$specialties :$services :$doctor   :isEdit="true" />
 
                     </div>
                 </div>

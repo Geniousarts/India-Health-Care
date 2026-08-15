@@ -4,6 +4,7 @@ namespace App\DataTables;
 
 use App\Models\Facility;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
@@ -13,9 +14,7 @@ class FacilityDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->setRowClass(function ($row) {
-                return 'facility-'.$row->id;
-            })
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
             ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
@@ -23,7 +22,7 @@ class FacilityDataTable extends DataTable
                 return '<i class="'.$row->icon.'"></i>';
             })
             ->addColumn('status', function ($row) {
-                $name = 'facility';
+                $name = Str::snake(class_basename($row));
                 $badge = $row->status == 1 ? 'danger' : 'success';
                 $status = $row->status == 0 ? 'Active' : 'Deactive';
 
@@ -34,7 +33,7 @@ class FacilityDataTable extends DataTable
             })
 
             ->addColumn('action', function ($row) {
-                $name = 'facility';
+                $name = Str::snake(class_basename($row));
                 $edit = route('facility.edit', $row->id);
 
                 return '<a href="'.$edit.'" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" title="Edit">

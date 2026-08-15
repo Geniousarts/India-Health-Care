@@ -47,6 +47,7 @@ class VideoController extends Controller
         Video::create([
             'title' => $request->title,
             'url' => $request->url,
+            'type' => 'hospital',
             'type_id' => $request->type_id,
         ]);
 
@@ -80,6 +81,7 @@ class VideoController extends Controller
         $video->update([
             'title' => $request->title,
             'url' => $request->url,
+            'type' => 'hospital',
             'type_id' => $request->type_id,
         ]);
 

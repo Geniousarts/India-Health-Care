@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Appointment;
 use App\Models\Doctor;
-use App\Models\Specialty;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -18,10 +17,7 @@ class AppointmentController extends Controller
             ->with('hospital')
             ->firstOrFail();
 
-        $specialtyNames = [];
-        if ($doctor->specialty_ids) {
-            $specialtyNames = Specialty::whereIn('id', $doctor->specialty_ids)->pluck('name')->toArray();
-        }
+        $specialtyNames = $doctor->specialties->pluck('name')->toArray();
 
         $availableSlots = $this->generateTimeSlots();
 

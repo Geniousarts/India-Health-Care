@@ -21,9 +21,6 @@ return new class extends Migration
             $table->string('phone')->nullable();
             $table->enum('gender', ['male', 'female', 'other'])->nullable();
             $table->unsignedBigInteger('hospital_id');
-            $table->json('specialty_ids')->nullable();
-            $table->json('service_ids')->nullable();
-            $table->json('education_ids')->nullable();
             $table->decimal('consultation_price')->nullable();
             $table->string('address')->nullable();
             $table->string('short_description')->nullable();

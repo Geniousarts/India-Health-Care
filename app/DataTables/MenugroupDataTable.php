@@ -4,6 +4,7 @@ namespace App\DataTables;
 
 use App\Models\Menugroup;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
@@ -13,10 +14,10 @@ class MenugroupDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->setRowClass(fn ($row) => 'row-'.$row->id)
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
 
             ->addColumn('action', function ($row) {
-                $name = 'menugroup';
+                $name = Str::snake(class_basename($row));
                 $edit = route('menugroup.edit', $row->id);
 
                 return '<a href="'.$edit.'" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" title="Edit">

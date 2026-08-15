@@ -11,57 +11,57 @@
     <div class="container">
         <div class="row g-5">
             <div class="col-lg-4">
-                <img src="{{ asset($site->logo) }}" style="height:40px;" alt="{{ $site->site_title }}" />
-                @if ($site->about)
-                    <p class="mt-3 small pe-lg-4">{{ $site->about }}</p>
+                <img src="{{ asset($site?->logo) }}" style="height:40px;" alt="{{ $site?->site_title }}" />
+                @if ($site?->about)
+                    <p class="mt-3 small pe-lg-4">{{ $site?->about }}</p>
                 @endif
-                @if ($site->address)
-                    <p class="small mt-3"><i class="bi bi-geo-alt-fill text-primary-custom me-2"></i>{{ $site->address }}
+                @if ($site?->address)
+                    <p class="small mt-3"><i class="bi bi-geo-alt-fill text-primary-custom me-2"></i>{{ $site?->address }}
                     </p>
                 @endif
-                @if ($site->phone)
-                    <p class="small"><a href="tel:+{{ $site->phone }}"><i
-                                class="bi bi-telephone-fill text-primary-custom me-2"></i> +91-{{ $site->phone }}</a>
+                @if ($site?->phone)
+                    <p class="small"><a href="tel:+{{ $site?->phone }}"><i
+                                class="bi bi-telephone-fill text-primary-custom me-2"></i> +91-{{ $site?->phone }}</a>
                     </p>
                 @endif
-                @if ($site->email)
-                    <p class="small"><a href="mailto:{{ $site->email }}"><i
-                                class="bi bi-envelope-fill text-primary-custom me-2"></i>{{ $site->email }}</a>
+                @if ($site?->email)
+                    <p class="small"><a href="mailto:{{ $site?->email }}"><i
+                                class="bi bi-envelope-fill text-primary-custom me-2"></i>{{ $site?->email }}</a>
                 @endif
                 </p>
                 <div class="social-links">
-                    @if ($site->facebook)
-                        <a href="{{ $site->facebook }}" target="_blank" rel="noopener">
+                    @if ($site?->facebook)
+                        <a href="{{ $site?->facebook }}" target="_blank" rel="noopener">
                             <i class="bi bi-facebook"></i>
                         </a>
                     @endif
 
-                    @if ($site->twitter)
-                        <a href="{{ $site->twitter }}" target="_blank" rel="noopener">
+                    @if ($site?->twitter)
+                        <a href="{{ $site?->twitter }}" target="_blank" rel="noopener">
                             <i class="bi bi-twitter-x"></i>
                         </a>
                     @endif
 
-                    @if ($site->instagram)
-                        <a href="{{ $site->instagram }}" target="_blank" rel="noopener">
+                    @if ($site?->instagram)
+                        <a href="{{ $site?->instagram }}" target="_blank" rel="noopener">
                             <i class="bi bi-instagram"></i>
                         </a>
                     @endif
 
-                    @if (!empty($site->linkedin))
-                        <a href="{{ $site->linkedin }}" target="_blank" rel="noopener">
+                    @if (!empty($site?->linkedin))
+                        <a href="{{ $site?->linkedin }}" target="_blank" rel="noopener">
                             <i class="bi bi-linkedin"></i>
                         </a>
                     @endif
 
-                    @if ($site->youtube)
-                        <a href="{{ $site->youtube }}" target="_blank" rel="noopener">
+                    @if ($site?->youtube)
+                        <a href="{{ $site?->youtube }}" target="_blank" rel="noopener">
                             <i class="bi bi-youtube"></i>
                         </a>
                     @endif
 
-                    @if ($site->pinterest)
-                        <a href="{{ $site->pinterest }}" target="_blank" rel="noopener">
+                    @if ($site?->pinterest)
+                        <a href="{{ $site?->pinterest }}" target="_blank" rel="noopener">
                             <i class="bi bi-pinterest"></i>
                         </a>
                     @endif
@@ -102,7 +102,7 @@
 
                         <!-- Copyright -->
                         <div class="mb-2 mb-md-0">
-                            &copy; {{ date('Y') . ' ' . $site->copywrite }}. All Rights Reserved.
+                            &copy; {{ date('Y') . ' ' . $site?->copywrite }}. All Rights Reserved.
                         </div>
 
                         <!-- Footer Links -->

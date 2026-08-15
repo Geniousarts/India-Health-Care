@@ -78,6 +78,7 @@ class Menu extends Model
     {
         return $query->where('status', $status);
     }
+
     public function scopeGroup($query, $group_id)
     {
         return $query->where('group_id', $group_id);

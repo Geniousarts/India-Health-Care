@@ -8,9 +8,9 @@
 <select {{ $disabled ? 'disabled' : '' }} {{ $attributes->merge(['class' => 'form-select mb-3']) }}>
     <option value="">{{ $placeholder }}</option>
     @foreach($options as $key => $value)
-        <option value="{{ $key }}" 
+        <option value="{{ $key }}"
             {{ (in_array($key, (array) $selected) || old($attributes['name'], (array) $selected) == $key) ? 'selected' : '' }}>
-            {{ $value }}
+            {!! $value !!}
         </option>
     @endforeach
 </select>

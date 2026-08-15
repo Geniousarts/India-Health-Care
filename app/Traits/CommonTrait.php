@@ -90,8 +90,11 @@ trait CommonTrait
     public function deletewithImage(Request $request)
     {
         return $this->executeWithNotification(function () use ($request) {
-            $modelClass = 'App\\Models\\'.$request->table;
-            $presetName = isset($this->image_preset[0]) ? $this->image_preset[0]->name : null;
+            $modelName = Str::studly(Str::singular($request->table));
+            $modelClass = 'App\\Models\\'.$modelName;
+            $presetName = property_exists($this, 'image_preset') && isset($this->image_preset[0])
+                ? $this->image_preset[0]->name
+                : null;
 
             if (is_array($request->id)) {
                 $items = $modelClass::whereIn('id', $request->id)->get();

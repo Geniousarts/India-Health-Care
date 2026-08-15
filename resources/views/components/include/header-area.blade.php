@@ -1,8 +1,8 @@
 <nav class="portal-nav">
     <div class="container">
         <div class="nav-inner">
-            <a class="nav-brand" href="{{ route('home') }}"><img src="{{ asset($template->logo) }}"
-                    alt="{{ $template->site_name }}" /></a>
+            <a class="nav-brand" href="{{ route('home') }}"><img src="{{ asset($template?->logo) }}"
+                    alt="{{ $template?->site_name }}" /></a>
             <button class="nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
             <ul class="nav-links">
                 <li><a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>Home</a></li>

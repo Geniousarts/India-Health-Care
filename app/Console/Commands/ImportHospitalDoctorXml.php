@@ -463,9 +463,6 @@ class ImportHospitalDoctorXml extends Command
                     'phone' => null,
                     'gender' => $gender,
                     'hospital_id' => 1,
-                    'specialty_ids' => $specialtyIds,
-                    'service_ids' => $serviceIds,
-                    'education_ids' => [],
                     'consultation_price' => $price ? (float) $price : null,
                     'address' => $address,
                     'short_description' => $shortDesc,
@@ -477,10 +474,10 @@ class ImportHospitalDoctorXml extends Command
                     'status' => $status,
                 ]);
 
-                $educationIds = $this->importEducation($doctor->id, $docData);
-                if (! empty($educationIds)) {
-                    $doctor->update(['education_ids' => $educationIds]);
-                }
+                $doctor->specialties()->sync(array_map('intval', $specialtyIds));
+                $doctor->services()->sync(array_map('intval', $serviceIds));
+
+                $this->importEducation($doctor->id, $docData);
 
                 $this->line("  Imported doctor: {$title}");
                 $imported++;
@@ -493,13 +490,12 @@ class ImportHospitalDoctorXml extends Command
         $this->info("  Doctors: {$imported} imported, {$skipped} skipped, {$errors} errors");
     }
 
-    private function importEducation(int $doctorId, array $docData): array
+    private function importEducation(int $doctorId, array $docData): void
     {
-        $educationIds = [];
         $educationEntries = $docData['am_education'] ?? [];
 
         if (! is_array($educationEntries)) {
-            return [];
+            return;
         }
 
         foreach ($educationEntries as $entry) {
@@ -522,7 +518,7 @@ class ImportHospitalDoctorXml extends Command
             }
 
             try {
-                $education = Education::create([
+                Education::create([
                     'doctor_id' => $doctorId,
                     'degree' => $degree,
                     'institution' => $institution,
@@ -531,13 +527,10 @@ class ImportHospitalDoctorXml extends Command
                     'text' => $entry['degree_description'] ?? '',
                     'status' => 0,
                 ]);
-                $educationIds[] = $education->id;
             } catch (\Exception $e) {
                 $this->warn("    Education skipped for doctor {$doctorId}: {$e->getMessage()}");
             }
         }
-
-        return $educationIds;
     }
 
     private function fixEducation(array $items): void
@@ -556,10 +549,7 @@ class ImportHospitalDoctorXml extends Command
             $docData = $this->maybeUnserialize((string) ($this->postMeta($item, 'am_doctors_data') ?? ''));
             $docData = is_array($docData) ? $docData : [];
 
-            $educationIds = $this->importEducation($doctor->id, $docData);
-            if (! empty($educationIds)) {
-                $doctor->update(['education_ids' => $educationIds]);
-            }
+            $this->importEducation($doctor->id, $docData);
 
             $updated++;
         }

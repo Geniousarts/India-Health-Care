@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class Hospital extends Model
 {
     use HasFactory;
+
     protected $with = ['meta'];
+
     // ✅ FIX: Use fillable (not guarded)
     protected $fillable = [
         'name',
@@ -51,7 +53,7 @@ class Hospital extends Model
      */
     public function videos()
     {
-        return $this->morphMany(Video::class, 'type');
+        return $this->morphMany(Video::class, 'type', 'type', 'type_id');
     }
 
     /**
@@ -89,6 +91,7 @@ class Hospital extends Model
 
         return Location::whereIn('id', $ids);
     }
+
     /**
      * Meta tags
      */

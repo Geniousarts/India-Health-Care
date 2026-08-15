@@ -4,6 +4,7 @@ namespace App\DataTables;
 
 use App\Models\Location;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
 use Yajra\DataTables\Html\Column;
@@ -19,14 +20,12 @@ class LocationDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->setRowClass(function ($row) {
-                return 'location-'.$row->id;
-            })
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
             ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
             ->addColumn('status', function ($row) {
-                $name = 'location';
+                $name = Str::snake(class_basename($row));
                 $badge = $row->status == 1 ? 'danger' : 'success';
                 $status = $row->status == 0 ? 'Active' : 'Deactive';
 
@@ -40,7 +39,7 @@ class LocationDataTable extends DataTable
             })
 
             ->addColumn('action', function ($row) {
-                $name = 'locations';
+                $name = Str::snake(class_basename($row));
                 $edit = route('locations.edit', $row->id);
 
                 return '<a href="'.$edit.'" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" title="Edit">

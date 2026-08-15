@@ -30,7 +30,7 @@ return new class extends Migration
             $table->string('youtube', 50)->nullable();
             $table->string('copywrite', 100)->nullable();
             $table->integer('pagination')->default(6);
-             $table->text('disclaimer')->nullable();
+            $table->text('disclaimer')->nullable();
             $table->text('script')->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent();

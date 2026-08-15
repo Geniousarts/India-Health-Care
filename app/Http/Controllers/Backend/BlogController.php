@@ -126,7 +126,6 @@ class BlogController extends Controller
                     'post_tags' => $post_tags,
                 ]);
 
-
                 $blog->meta()->updateOrCreate([
                     'metable_id' => $blog->id,
                     'metable_type' => Blog::class,

@@ -19,9 +19,7 @@ class ImagePresetsDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->setRowClass(function ($row) {
-                return 'country-'.$row->id;
-            })
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
             ->addColumn('code', function ($row) {
                 $name = Str::headline($row->name);
 
@@ -30,7 +28,7 @@ class ImagePresetsDataTable extends DataTable
             ->addColumn('action', 'imagepresets.action')
 
             ->addColumn('status', function ($row) {
-                $name = 'imagepresets';
+                $name = Str::snake(class_basename($row));
                 $badge = $row->status == 1 ? 'danger' : 'success';
                 $status = $row->status == 0 ? 'Active' : 'Deactive';
 
@@ -42,7 +40,7 @@ class ImagePresetsDataTable extends DataTable
             })
             // Action column (edit + delete only)
             ->addColumn('action', function ($row) {
-                $name = 'imagepresets';
+                $name = Str::snake(class_basename($row));
                 $edit = route('image_preset.edit', $row->id);
 
                 return

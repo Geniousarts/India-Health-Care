@@ -4,7 +4,6 @@ use App\Http\Controllers\CodeGeneratorController;
 use App\Http\Controllers\Frontend\AppointmentController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\SitemapController;
-use App\Models\Doctor;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -53,8 +52,6 @@ Route::get('/appointment/success/{id}', [AppointmentController::class, 'success'
 // Route::post('/code-generator', [CodeGeneratorController::class, 'generate'])->name('code-generator.generate');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
-
-
 
 require __DIR__.'/admin.php';
 

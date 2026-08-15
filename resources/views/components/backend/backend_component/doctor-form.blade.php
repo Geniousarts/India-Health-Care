@@ -95,20 +95,11 @@
     </div>
 
     <div class="row">
-         <div class="col-4">
-            {{-- Educations --}}
-            <div class="mb-3">
-                <x-form.input-label for="education_ids" value="Educations" />
-                <x-form.select name="education_ids[]" :options="$educations" :selected="isset($doctor) ? ($doctor->education_ids ?? []) : []" multiple
-                    class="taggings" /><x-form.input-error :messages="$errors->get('education_ids')" class="mt-2" />
-                <x-form.input-error :messages="$errors->get('education_ids')" class="mt-2" />
-            </div>
-        </div>
         <div class="col-4">
             {{-- Specialties --}}
             <div class="mb-3">
                 <x-form.input-label for="specialty_ids" value="Specialties" />
-                <x-form.select name="specialty_ids[]" :options="$specialties" :selected="isset($doctor) ? ($doctor->specialty_ids ?? []) : []" multiple
+                <x-form.select name="specialty_ids[]" :options="$specialties" :selected="isset($doctor) ? $doctor->specialties->pluck('id')->all() : []" multiple
                     class="taggings" /><x-form.input-error :messages="$errors->get('specialty_ids')" class="mt-2" />
                 <x-form.input-error :messages="$errors->get('specialty_ids')" class="mt-2" />
             </div>
@@ -117,9 +108,27 @@
             {{-- Services --}}
             <div class="mb-3">
                 <x-form.input-label for="service_ids" value="Services" />
-                <x-form.select name="service_ids[]" :options="$services" :selected="isset($doctor) ? ($doctor->service_ids ?? []) : []" multiple
+                <x-form.select name="service_ids[]" :options="$services" :selected="isset($doctor) ? $doctor->services->pluck('id')->all() : []" multiple
                     class="taggings" /><x-form.input-error :messages="$errors->get('service_ids')" class="mt-2" />
                 <x-form.input-error :messages="$errors->get('service_ids')" class="mt-2" />
+            </div>
+        </div>
+        <div class="col-4">
+            {{-- Doctor-wise Management Links --}}
+            <div class="mb-3">
+                <x-form.input-label for="doctor_manage" value="Doctor Content" />
+                @if (isset($doctor))
+                    <div class="d-grid gap-2">
+                        <a href="{{ route('doctors.educations.index', $doctor) }}" class="btn btn-outline-primary btn-sm btn-block">
+                            <i data-feather="book"></i> Manage Education ({{ $doctor->educations->count() }})
+                        </a>
+                        <a href="{{ route('doctors.videos.index', $doctor) }}" class="btn btn-outline-primary btn-sm btn-block">
+                            <i data-feather="video"></i> Manage Videos ({{ $doctor->videos->count() }})
+                        </a>
+                    </div>
+                @else
+                    <p class="text-muted small mb-0">Education and videos can be added after the doctor is created.</p>
+                @endif
             </div>
         </div>
     </div>

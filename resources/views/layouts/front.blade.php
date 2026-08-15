@@ -19,7 +19,7 @@
     <meta name="keywords" content="@yield('meta_keywords')" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- Favicon -->
-    <link rel="shortcut icon" href="{{ asset($template->favicon) }}">
+    <link rel="shortcut icon" href="{{ asset($template?->favicon) }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="canonical" href="{{ url()->current() }}">
     <!-- CSS here -->
@@ -35,13 +35,11 @@
 <body>
     <div class="content-wrapper">
 
-		<div class="top-strip">India Healthcare is a patient-awareness and hospital outreach platform supporting treatment planning with leading hospitals in India.</div>
+		<div class="top-strip"><marquee>{{ $template->disclaimer }}</marquee></div>
 
 		<!-- header-top area start -->
         <x-include.header-area :$template :$menus />
         <!-- header-top area end -->
-
-
         {{ $slot }}
 
     </div>

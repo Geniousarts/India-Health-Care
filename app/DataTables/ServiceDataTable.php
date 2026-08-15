@@ -3,6 +3,7 @@
 namespace App\DataTables;
 
 use App\Models\Service;
+use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
@@ -14,16 +15,14 @@ class ServiceDataTable extends DataTable
         $dataTable = new EloquentDataTable($query);
 
         return $dataTable
-            ->setRowClass(function ($row) {
-                return 'service-'.$row->id;
-            })
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
             ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
             // Status toggle button
             ->addColumn('status', function ($row) {
 
-                $name = 'Service';
+                $name = Str::snake(class_basename($row));
                 $badge = $row->status == 1 ? 'danger' : 'success';
                 $status = $row->status == 0 ? 'Active' : 'Deactive';
 
@@ -37,7 +36,7 @@ class ServiceDataTable extends DataTable
             // Action buttons
             ->addColumn('action', function ($row) {
 
-                $name = 'Service';
+                $name = Str::snake(class_basename($row));
                 $edit = route('services.edit', $row->id);
 
                 return '<a href="'.$edit.'"
