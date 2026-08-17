@@ -102,10 +102,10 @@
                                     <span class="small text-muted">Up to {{ MONEY }}<span
                                             id="feeLabel">{{ request('max_price', 2000) }}</span></span>
                                 </div>
-                                <input type="range" class="fee-slider" name="max_price" id="filterFee" min="10"
+                                <input type="range" class="fee-slider" name="max_price" id="filterFee" min="0"
                                     max="5000" step="15" value="{{ request('max_price', 2000) }}" />
                                 <div class="d-flex justify-content-between small text-muted">
-                                    <span>{{ MONEY }}10</span>
+                                    <span>{{ MONEY }}0</span>
                                     <span>{{ MONEY }}5,000+</span>
                                 </div>
                             </div>

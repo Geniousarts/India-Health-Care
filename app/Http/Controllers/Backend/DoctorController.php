@@ -84,8 +84,14 @@ class DoctorController extends Controller
             function () use ($request) {
                 $data = $request->all();
                 $data['slug'] = Str::slug($request->first_name.' '.$request->last_name);
+
                 if ($request->hasFile('profile_image')) {
-                    $data['profile_image'] = $request->file('profile_image')->store('doctors/images', 'public');
+                   $data['profile_image']= $this->imageGenrator(
+                        $request->file('profile_image'),
+                        $this->image_preset_main,
+                        $this->image_preset,
+                        $this->path
+                    );
                 }
                 unset($data['specialty_ids'], $data['service_ids']);
                 $doctor = Doctor::create($data);
@@ -140,10 +146,28 @@ class DoctorController extends Controller
 
                 $data = $request->all();
                 $data['slug'] = Str::slug($request->first_name.' '.$request->last_name);
+
                 if ($request->hasFile('profile_image')) {
-                    $data['profile_image'] = $request->file('profile_image')->store('doctors/images', 'public');
-                } else {
-                    $data['profile_image'] = $doctor->profile_image;
+
+                    // Delete old images safely
+                    if ($doctor->profile_image && file_exists(public_path($doctor->profile_image))) {
+                        $img = pathinfo($doctor->profile_image);
+                        $basename = $img['dirname'].'/'.$img['filename'];
+                        $extension = $img['extension'];
+                        foreach ($this->image_preset as $preset) {
+                            $thumbPath = public_path("{$basename}_{$preset->name}.{$extension}");
+                            if (file_exists($thumbPath)) {
+                                @unlink($thumbPath);
+                            }
+                        }
+                        @unlink(public_path($doctor->profile_image));
+                    }
+                    $data['profile_image'] = $this->imageGenrator(
+                        $request->file('profile_image'),
+                        $this->image_preset_main,
+                        $this->image_preset,
+                        $this->path
+                    );
                 }
                 unset($data['specialty_ids'], $data['service_ids']);
                 $doctor->specialties()->sync(array_map('intval', $request->input('specialty_ids', [])));

@@ -27,9 +27,9 @@
 @endphp
     <div class="row">
         <div class="col-sm-10">
-            <x-form.input-label for="post_image" value="Image" />
-            <x-form.file-input name="post_image" onchange="mainThamUrl(this)" />
-            <x-form.input-error :messages="$errors->get('post_image')" class="mt-2" />
+            <x-form.input-label for="profile_image" value="Image" />
+            <x-form.file-input name="profile_image" onchange="mainThamUrl(this)" />
+            <x-form.input-error :messages="$errors->get('profile_image')" class="mt-2" />
             <img src="" class="img-thumbnail img-fluid w-10 my-3" id="mainThmb" />
         </div>
         <div class="col-sm-2 mt-3">
