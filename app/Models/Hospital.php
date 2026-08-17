@@ -49,6 +49,14 @@ class Hospital extends Model
     }
 
     /**
+     * Branches of this hospital
+     */
+    public function branches()
+    {
+        return $this->hasMany(Branch::class, 'hospital_id');
+    }
+
+    /**
      * Get Videos
      */
     public function videos()

@@ -232,6 +232,123 @@
             </div>
         </div>
     </div>
+    {{-- Branches --}}
+    <div class="mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <x-form.input-label for="branches" value="Branches" />
+            @if (isset($hospital) && $hospital->id)
+                <button type="button" class="btn btn-sm btn-primary" id="addBranchBtn">
+                    <i data-feather="plus"></i> Add Branch
+                </button>
+            @endif
+        </div>
+
+        @if (isset($hospital) && $hospital->id)
+            <div id="branchesWrap">
+                @foreach ($hospital->branches as $branch)
+                    <div class="branch-row border rounded p-3 mb-3">
+                        <input type="hidden" name="branches[{{ $loop->index }}][id]" value="{{ $branch->id }}" />
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label small text-muted mb-1">Name</label>
+                                <x-form.text-input name="branches[{{ $loop->index }}][name]" :value="$branch->name" placeholder="Branch Name" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small text-muted mb-1">Address</label>
+                                <x-form.text-input name="branches[{{ $loop->index }}][address]" :value="$branch->address" placeholder="Branch Address" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-muted mb-1">Image</label>
+                                <input type="file" name="branches[{{ $loop->index }}][image]" class="form-control" accept="image/*" />
+                                <img src="{{ $branch->image ? asset($branch->image) : '' }}"
+                                    class="img-thumbnail mt-2 branch-preview-img {{ $branch->image ? '' : 'd-none' }}" width="70" />
+                            </div>
+                            <div class="col-md-1 d-flex align-items-end">
+                                <button type="button" class="btn btn-sm btn-danger remove-branch-row">
+                                    <i data-feather="trash-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <p class="text-muted small">Remove a row to delete that branch. Leave the image empty to keep the existing one.</p>
+
+            <template id="branch-row-template">
+                <div class="branch-row border rounded p-3 mb-3">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label small text-muted mb-1">Name</label>
+                            <input type="text" name="branches[__INDEX__][name]" class="form-control" placeholder="Branch Name" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small text-muted mb-1">Address</label>
+                            <input type="text" name="branches[__INDEX__][address]" class="form-control" placeholder="Branch Address" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small text-muted mb-1">Image</label>
+                            <input type="file" name="branches[__INDEX__][image]" class="form-control" accept="image/*" />
+                            <img src="" class="img-thumbnail mt-2 branch-preview-img d-none" width="70" />
+                        </div>
+                        <div class="col-md-1 d-flex align-items-end">
+                            <button type="button" class="btn btn-sm btn-danger remove-branch-row">
+                                <i data-feather="trash-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <script>
+                (function () {
+                    var wrap = document.getElementById('branchesWrap');
+                    var template = document.getElementById('branch-row-template');
+                    var addBtn = document.getElementById('addBranchBtn');
+
+                    function reindex() {
+                        wrap.querySelectorAll('.branch-row').forEach(function (row, i) {
+                            row.querySelectorAll('[name^="branches["]').forEach(function (input) {
+                                input.name = input.name.replace(/branches\[\d+\]/, 'branches[' + i + ']');
+                            });
+                        });
+                    }
+
+                    if (addBtn) {
+                        addBtn.addEventListener('click', function () {
+                            var div = document.createElement('div');
+                            div.innerHTML = template.innerHTML.replace(/__INDEX__/g, wrap.querySelectorAll('.branch-row').length);
+                            wrap.appendChild(div.firstElementChild);
+                            if (window.feather) feather.replace();
+                        });
+                    }
+
+                    wrap.addEventListener('click', function (e) {
+                        var removeBtn = e.target.closest('.remove-branch-row');
+                        if (removeBtn) {
+                            removeBtn.closest('.branch-row').remove();
+                            reindex();
+                            if (window.feather) feather.replace();
+                        }
+                    });
+
+                    wrap.addEventListener('change', function (e) {
+                        var input = e.target.closest('input[type="file"]');
+                        if (!input || !input.files || !input.files[0]) {
+                            return;
+                        }
+                        var preview = input.closest('.branch-row').querySelector('.branch-preview-img');
+                        if (preview) {
+                            preview.src = URL.createObjectURL(input.files[0]);
+                            preview.classList.remove('d-none');
+                        }
+                    });
+                })();
+            </script>
+        @else
+            <p class="text-muted small mb-0">Branches can be added after the hospital is created.</p>
+        @endif
+    </div>
+
     {{-- Featured --}}
     <div class="mb-3 form-check">
         <x-form.checkbox name="featured" :checked="isset($hospital) ? (bool) $hospital->featured : false" value="1" />

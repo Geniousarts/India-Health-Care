@@ -570,6 +570,71 @@
                 color: #fff;
             }
 
+            /* ── Branch Cards ── */
+            .hp-branch-card {
+                height: 100%;
+                background: #fff;
+                border-radius: 22px;
+                overflow: hidden;
+                border: 1px solid var(--gray-100);
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+                transition: 0.28s ease;
+            }
+
+            .hp-branch-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            }
+
+            .hp-branch-image {
+                aspect-ratio: 16 / 10;
+                overflow: hidden;
+            }
+
+            .hp-branch-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.35s ease;
+            }
+
+            .hp-branch-card:hover .hp-branch-image img {
+                transform: scale(1.05);
+            }
+
+            .hp-branch-body {
+                padding: 20px;
+            }
+
+            .hp-branch-body h6 {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-weight: 800;
+                color: var(--dark);
+                margin-bottom: 8px;
+            }
+
+            .hp-branch-body h6 i {
+                color: var(--primary);
+            }
+
+            .hp-branch-body p {
+                margin: 0;
+                color: var(--gray-500);
+                font-size: 13px;
+                line-height: 1.7;
+                display: flex;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .hp-branch-body p i {
+                color: var(--primary);
+                margin-top: 2px;
+            }
+
             /* ── Map Card ── */
             .hp-map-card {
                 overflow: hidden;
@@ -1358,6 +1423,39 @@
                                 <h6>{{ $facility->name }}</h6>
                                 <p>{{ $facility->description ?? 'State-of-the-art facility for comprehensive patient care.' }}
                                 </p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- ===== BRANCHES SECTION ===== --}}
+    @if ($branches->isNotEmpty())
+        <section class="hp-section">
+            <div class="container">
+                <div class="mb-5 fade-up">
+                    <div class="hp-section-badge">Branches</div>
+                    <h2 class="hp-section-heading">Our <em>locations</em> and branches</h2>
+                    <p class="hp-section-sub">Find the nearest {{ $hospital->name }} branch for consultations, diagnostics,
+                        and patient services.</p>
+                </div>
+                <div class="row g-4">
+                    @foreach ($branches as $branch)
+                        <div class="col-6 col-lg-4 fade-up">
+                            <div class="hp-branch-card">
+                                @if ($branch->image)
+                                    <div class="hp-branch-image">
+                                        <img src="{{ asset($branch->image) }}" alt="{{ $branch->name }}" loading="lazy">
+                                    </div>
+                                @endif
+                                <div class="hp-branch-body">
+                                    <h6><i class="bi bi-buildings"></i> {{ $branch->name }}</h6>
+                                    @if ($branch->address)
+                                        <p><i class="bi bi-geo-alt"></i> {{ $branch->address }}</p>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     @endforeach

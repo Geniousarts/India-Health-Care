@@ -19,8 +19,14 @@ class HospitalDataTable extends DataTable
             ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="mixed_child" value="'.$row->id.'">';
             })
-            ->addColumn('doctors', function ($row) {
+            ->addColumn('doctors_count', function ($row) {
                 return '<span class="badge bg-'.($row->doctors_count > 0 ? 'info' : 'danger').'">'.$row->doctors_count.'</span>';
+            })
+            ->filterColumn('doctors_count', function ($query, $keyword) {
+                $query->whereRaw(
+                    '(select count(*) from doctors where doctors.hospital_id = hospitals.id) like ?',
+                    ["%{$keyword}%"]
+                );
             })
 
             // Separate status column
@@ -63,7 +69,7 @@ class HospitalDataTable extends DataTable
                         <i data-feather="trash-2"></i>
                     </a>';
             })
-            ->rawColumns(['checkbox', 'doctors', 'status', 'action']);
+            ->rawColumns(['checkbox', 'doctors_count', 'doctors', 'status', 'action']);
     }
 
     public function query(Hospital $model)
@@ -127,7 +133,7 @@ class HospitalDataTable extends DataTable
                 ->title('<input type="checkbox" class="form-check-input" id="select_all_ids">'),
             Column::make('id')->title('ID'),
             Column::make('name')->title('Name'),
-            Column::make('doctors')->name('doctors_count')->title('Total Doctors'),
+            Column::computed('doctors_count')->title('Total Doctors'),
             Column::make('phone')->title('Phone'),
             Column::make('email')->title('Email'),
             Column::computed('status')->title('Status')->orderable(false)->searchable(false),

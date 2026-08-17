@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\DataTables\HospitalDataTable;
 use App\Http\Controllers\Controller;
+use App\Models\Branch;
 use App\Models\Doctor;
 use App\Models\Facility;
 use App\Models\Hospital;
@@ -23,6 +24,8 @@ class HospitalController extends Controller
 
     public $path = 'upload/hospital/thumbnail/';
 
+    public $branch_path = 'upload/branch/thumbnail/';
+
     public $image_preset;
 
     public $image_preset_main;
@@ -36,6 +39,9 @@ class HospitalController extends Controller
         $this->image_preset_main = ImagePresets::find(14);
         if (! File::exists($this->path)) {
             File::makeDirectory($this->path, 0755, true, true);
+        }
+        if (! File::exists($this->branch_path)) {
+            File::makeDirectory($this->branch_path, 0755, true, true);
         }
     }
 
@@ -196,6 +202,12 @@ class HospitalController extends Controller
 
             'doctor_ids' => 'nullable|array',
             'doctor_ids.*' => 'integer|exists:doctors,id',
+
+            'branches' => 'nullable|array',
+            'branches.*.id' => 'nullable|integer',
+            'branches.*.name' => 'nullable|string|max:100',
+            'branches.*.address' => 'nullable|string',
+            'branches.*.image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         return $this->executeWithNotification(
@@ -245,6 +257,7 @@ class HospitalController extends Controller
                 }
 
                 $hospital->update($data);
+                $this->syncBranches($request, $hospital);
                 $hospital->meta()->updateOrCreate([
                     'metable_id' => $hospital->id,
                     'metable_type' => Hospital::class,
@@ -264,5 +277,52 @@ class HospitalController extends Controller
         $ids = array_filter($ids, static fn ($id) => $id !== null && $id !== '');
 
         return empty($ids) ? null : implode(',', $ids);
+    }
+
+    /**
+     * Create, update and delete the hospital's branches from the submitted form rows.
+     */
+    private function syncBranches(Request $request, Hospital $hospital): void
+    {
+        if (! $request->has('branches')) {
+            return;
+        }
+
+        $submittedIds = [];
+        $files = $request->file('branches', []);
+
+        foreach ($request->input('branches', []) as $index => $data) {
+            $attributes = [
+                'name' => $data['name'] ?? null,
+                'address' => $data['address'] ?? null,
+                'hospital_id' => $hospital->id,
+            ];
+
+            if (isset($files[$index]['image'])) {
+                $attributes['image'] = $this->imageGenrator(
+                    $files[$index]['image'],
+                    $this->image_preset_main,
+                    $this->image_preset,
+                    $this->branch_path
+                );
+            }
+
+            if (! empty($data['id'])) {
+                $branch = Branch::where('id', $data['id'])
+                    ->where('hospital_id', $hospital->id)
+                    ->first();
+
+                if ($branch) {
+                    $branch->update($attributes);
+                    $submittedIds[] = $branch->id;
+                }
+            } else {
+                $submittedIds[] = Branch::create($attributes)->id;
+            }
+        }
+
+        Branch::where('hospital_id', $hospital->id)
+            ->whereNotIn('id', $submittedIds)
+            ->delete();
     }
 }

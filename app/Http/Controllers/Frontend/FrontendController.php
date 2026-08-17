@@ -153,9 +153,10 @@ class FrontendController extends Controller
 
         $specialties = Specialty::whereIn('id', explode(',', $hospital->specialty_ids ?? ''))->get();
         $facilities = Facility::whereIn('id', explode(',', $hospital->facilities_ids ?? ''))->get();
+        $branches = $hospital->branches()->where('status', 0)->get();
         $template = SiteSetting::find(1);
 
-        return view('frontend.hospitals.show', compact('template', 'hospital', 'doctors', 'specialties', 'facilities'));
+        return view('frontend.hospitals.show', compact('template', 'hospital', 'doctors', 'specialties', 'facilities', 'branches'));
     }
 
     public function doctors(Request $request)
