@@ -35,4 +35,14 @@ class Specialty extends Model
     {
         return $this->morphOne(Metainfo::class, 'metable');
     }
+
+    public function doctors()
+{
+    return $this->belongsToMany(
+        Doctor::class,
+        'doctor_specialty',
+        'specialty_id',
+        'doctor_id'
+    );
+}
 }

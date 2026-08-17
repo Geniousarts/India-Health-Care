@@ -319,7 +319,7 @@ class FrontendController extends Controller
         $template = $this->template;
         $menu = Menu::select('id', 'url')->where('url', 'specialties')->where('status', 0)->with('meta')->first();
 
-        $specialties = Specialty::where('status', 0)->get();
+        $specialties = Specialty::where('status', 0)->withCount('doctors')->get();
 
         return view('frontend.specialties', compact('specialties', 'template', 'menu'));
     }

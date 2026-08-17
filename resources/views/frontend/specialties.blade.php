@@ -30,7 +30,7 @@
                                     <div class="spec-icon" style="background:{{ $specialty->bg_color ?? '#E0F2FE' }};color:{{ $specialty->color ?? '#0EA5E9' }}">
                                         <i class="{{ $specialty->icon ?? 'bi bi-grid-3x3-gap' }}"></i>
                                     </div>
-                                    <h6>{{ $specialty->name }}</h6>
+                                    <h6>{{ $specialty->name }}  {{ $specialty->doctors_count ? '(' . $specialty->doctors_count . ')' : '' }}</h6>
                                     @if ($specialty->text)
                                         <p>{{ Str::limit($specialty->text, 60) }}</p>
                                     @endif
