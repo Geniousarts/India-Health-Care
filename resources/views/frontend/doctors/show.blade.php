@@ -1447,6 +1447,7 @@
 
                             @php
                                 $educationsCount = $doctor->educations()->get()->count();
+                                $workExperiencesCount = $doctor->workExperiences()->get()->count();
                             @endphp
                             @if ($specialtyNames || $serviceNames || $doctor->gender)
                                 <div class="dp-rail-card fade-up">
@@ -1467,6 +1468,10 @@
                                         @if ($educationsCount)
                                             <div class="row-line"><span class="k">Qualifications</span><span
                                                     class="v">{{ $educationsCount }}</span></div>
+                                        @endif
+                                        @if ($workExperiencesCount)
+                                            <div class="row-line"><span class="k">Experience</span><span
+                                                    class="v">{{ $workExperiencesCount }}</span></div>
                                         @endif
                                     </div>
                                 </div>
@@ -1551,6 +1556,39 @@
                                             @endif
                                             @if ($edu->text)
                                                 <div class="desc">{{ $edu->text }}</div>
+                                            @endif
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
+
+                        @php
+                            $workExperiences = $doctor->workExperiences()->get();
+                        @endphp
+                        @if ($workExperiences->isNotEmpty())
+                            <div class="dp-card fade-up">
+                                <div class="dp-card-head">
+                                    <span class="ic"><i class="bi bi-briefcase"></i></span>
+                                    <h3>Work experience</h3>
+                                </div>
+                                <div class="dp-timeline">
+                                    @foreach ($workExperiences as $work)
+                                        @php
+                                            $period = $work->start_year
+                                                ? $work->start_year.($work->end_year ? ' - '.$work->end_year : ' - Present')
+                                                : ($work->end_year ?? '');
+                                        @endphp
+                                        <div class="dp-timeline-item">
+                                            @if ($period)
+                                                <div class="year">{{ $period }}</div>
+                                            @endif
+                                            <div class="title">{{ $work->title }}</div>
+                                            @if ($work->organization)
+                                                <div class="desc">{{ $work->organization }}</div>
+                                            @endif
+                                            @if ($work->description)
+                                                <div class="desc">{{ $work->description }}</div>
                                             @endif
                                         </div>
                                     @endforeach

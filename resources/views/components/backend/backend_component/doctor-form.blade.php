@@ -122,12 +122,15 @@
                         <a href="{{ route('doctors.educations.index', $doctor) }}" class="btn btn-outline-primary btn-sm btn-block">
                             <i data-feather="book"></i> Manage Education ({{ $doctor->educations->count() }})
                         </a>
+                        <a href="{{ route('doctors.work-experiences.index', $doctor) }}" class="btn btn-outline-primary btn-sm btn-block">
+                            <i data-feather="briefcase"></i> Manage Work Experience ({{ $doctor->workExperiences->count() }})
+                        </a>
                         <a href="{{ route('doctors.videos.index', $doctor) }}" class="btn btn-outline-primary btn-sm btn-block">
                             <i data-feather="video"></i> Manage Videos ({{ $doctor->videos->count() }})
                         </a>
                     </div>
                 @else
-                    <p class="text-muted small mb-0">Education and videos can be added after the doctor is created.</p>
+                    <p class="text-muted small mb-0">Education, work experience and videos can be added after the doctor is created.</p>
                 @endif
             </div>
         </div>

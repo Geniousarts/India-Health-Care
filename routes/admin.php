@@ -15,6 +15,7 @@ use App\Http\Controllers\Backend\BranchController;
 use App\Http\Controllers\Backend\DoctorController;
 use App\Http\Controllers\Backend\DoctorEducationController;
 use App\Http\Controllers\Backend\DoctorVideoController;
+use App\Http\Controllers\Backend\DoctorWorkExperienceController;
 use App\Http\Controllers\Backend\FacilityController;
 use App\Http\Controllers\Backend\HospitalController;
 use App\Http\Controllers\Backend\HospitalVideoController;
@@ -113,6 +114,14 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
         ->middleware('can:doctors.index, video.create, video.update');
     Route::post('doctors/{doctor}/videos/status', [DoctorVideoController::class, 'StatusUpdate'])->middleware('can:video.status')->name('doctors.videos.status');
     Route::post('doctors/{doctor}/videos/delete', [DoctorVideoController::class, 'Delete'])->middleware('can:video.delete')->name('doctors.videos.delete');
+
+    // Doctor-wise Work Experience All Routes
+    Route::resource('doctors.work-experiences', DoctorWorkExperienceController::class)
+        ->except(['show'])
+        ->parameters(['work-experiences' => 'workExperience'])
+        ->middleware('can:doctors.index, doctoreducations.create, doctoreducations.update');
+    Route::post('doctors/{doctor}/work-experiences/status', [DoctorWorkExperienceController::class, 'StatusUpdate'])->middleware('can:doctoreducations.status')->name('doctors.work-experiences.status');
+    Route::post('doctors/{doctor}/work-experiences/delete', [DoctorWorkExperienceController::class, 'Delete'])->middleware('can:doctoreducations.delete')->name('doctors.work-experiences.delete');
 
     // Hospital All Routes
     Route::resource('hospitals', HospitalController::class)

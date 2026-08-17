@@ -75,6 +75,14 @@ class Doctor extends Model
     }
 
     /**
+     * Get work experience
+     */
+    public function workExperiences(): HasMany
+    {
+        return $this->hasMany(WorkExperience::class, 'doctor_id');
+    }
+
+    /**
      * Get Videos
      */
     public function videos(): HasMany
