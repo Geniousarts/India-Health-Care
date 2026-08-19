@@ -112,7 +112,7 @@
             }
         }
 
-        @media (hover: none) {
+        @media (hover: none), (pointer: coarse) {
             .float-whatsapp {
                 max-width: 220px;
             }
