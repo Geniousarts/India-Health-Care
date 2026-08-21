@@ -47,6 +47,8 @@ Route::get('/book/{slug}', [AppointmentController::class, 'create'])->name('appo
 Route::post('/book', [AppointmentController::class, 'store'])->name('appointments.store');
 Route::get('/appointment/success/{id}', [AppointmentController::class, 'success'])->name('appointments.success');
 
+// Thankyou Routes
+Route::get('/thankyou', [FrontendController::class, 'thankyou'])->name('front.thankyou');
 // // Code Generator Routes
 // Route::get('/code-generator', [CodeGeneratorController::class, 'showForm'])->name('code-generator.show');
 // Route::post('/code-generator', [CodeGeneratorController::class, 'generate'])->name('code-generator.generate');

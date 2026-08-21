@@ -377,10 +377,11 @@ class FrontendController extends Controller
             Mail::to($recipient)->send(new ContactMail($data));
 
             // Return thank you view with notification
-            return view('frontend.thankyou')->with([
-                'message' => 'Thank you for contacting us!',
-                'alert-type' => 'success',
-            ]);
+             return redirect()->route('front.thankyou')
+			->with([
+            'message' => 'Thank you for contacting us!',
+            'alert-type' => 'success',
+				]);
         } catch (\Exception $e) {
             Log::error('Contact Mail Error: '.$e->getMessage());
 
@@ -451,10 +452,11 @@ class FrontendController extends Controller
             Mail::to($recipient)->send(new EnquiryMail($data));
 
             // Return thank you view with notification
-            return view('thankyou')->with([
-                'message' => 'Thank you for contacting us!',
-                'alert-type' => 'success',
-            ]);
+            return redirect()->route('front.thankyou')
+			->with([
+            'message' => 'Thank you for contacting us!',
+            'alert-type' => 'success',
+				]);
         } catch (\Exception $e) {
             Log::error('Enquiry Mail Error: '.$e->getMessage());
 
