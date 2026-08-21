@@ -86,6 +86,14 @@
 
     </div>
 
+  <h2 class="mt-3">Send Enquiry</h2>
+    <hr>
+     <div class="row mb-3">
+     <div class="col-sm-12">
+            <x-form.input-label for="send_email" value="Send Email" />
+            <x-form.text-input name="send_email" :value="$sitesetting->send_email" placeholder="Send Email" />
+        </div>
+         </div>
     <h2 class="mt-3">Footer Section</h2>
     <hr>
 

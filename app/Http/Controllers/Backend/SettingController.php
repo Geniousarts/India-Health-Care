@@ -89,6 +89,7 @@ class SettingController extends Controller
                 'app_name' => $request->app_name,
                 'phone' => $request->phone,
                 'email' => $request->email,
+                'send_email' => $request->send_email,
                 'address' => $request->address,
 
                 'meta_description' => $request->meta_description,

@@ -5,7 +5,7 @@ use App\Http\Controllers\Frontend\AppointmentController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
-
+use Illuminate\Support\Facades\DB;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -52,6 +52,13 @@ Route::get('/appointment/success/{id}', [AppointmentController::class, 'success'
 // Route::post('/code-generator', [CodeGeneratorController::class, 'generate'])->name('code-generator.generate');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
+
+// Route::get('/test', function () {
+//     $data = DB::select('DESCRIBE site_settings');
+//     //$data =DB::statement('alter table site_settings add send_email varchar(100) after email');
+
+//     dd($data);
+// });
 
 require __DIR__.'/admin.php';
 

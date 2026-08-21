@@ -373,7 +373,7 @@ class FrontendController extends Controller
 
         try {
             // Send the email
-            $recipient = $siteSetting->email; // Or use $siteSetting->email if dynamic
+            $recipient = $siteSetting->send_email; // Or use $siteSetting->email if dynamic
             Mail::to($recipient)->send(new ContactMail($data));
 
             // Return thank you view with notification
@@ -447,7 +447,7 @@ class FrontendController extends Controller
 
         try {
             // Send the email
-            $recipient = $siteSetting->email; // Or use $siteSetting->email if dynamic
+            $recipient = $siteSetting->send_email; // Or use $siteSetting->email if dynamic
             Mail::to($recipient)->send(new EnquiryMail($data));
 
             // Return thank you view with notification

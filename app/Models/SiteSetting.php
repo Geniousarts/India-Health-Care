@@ -18,6 +18,7 @@ class SiteSetting extends Model
         'phone',
         'address',
         'email',
+        'send_email',
         'facebook',
         'twitter',
         'pinterest',
@@ -26,7 +27,7 @@ class SiteSetting extends Model
         'copywrite',
         'pagination',
         'script',
-        'disclaimer',
+        'disclaimer'
     ];
 
     protected $casts = [
