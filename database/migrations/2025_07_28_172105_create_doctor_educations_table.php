@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('doctor_id');
             $table->string('degree');
-            $table->string('institution');
+            $table->string('institution')->nullable();
             $table->string('field_of_study')->nullable();
             $table->year('year_completed')->nullable();
             $table->text('text')->nullable();
