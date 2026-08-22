@@ -17,8 +17,7 @@
         <div class="row g-3">
             @forelse($specialties as $specialty)
                 <div class="col-6 col-md-4 col-lg-3 col-xl">
-                    <a href="{{ route('front.doctors.specialty', $specialty->slug) }}"
-                        class="text-decoration-none">
+                    <a href="{{ route('front.doctors.specialty', $specialty->slug) }}" class="text-decoration-none">
 
                         <div class="specialty-card fade-up">
 
@@ -27,7 +26,8 @@
                                 <i class="{{ $specialty->icon ?? 'bi bi-heart-pulse-fill' }}"></i>
                             </div>
 
-                            <h6>{!! $specialty->name !!}</h6>
+                            <h6>{!! $specialty->name !!}
+                                {{ $specialty->doctors_count ? '(' . $specialty->doctors_count . ')' : '' }}</h6>
 
                             <p>{{ $specialty->short_description }}</p>
 

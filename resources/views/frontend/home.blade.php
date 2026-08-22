@@ -3,7 +3,7 @@
     @php
         $doctors = App\Models\Doctor::where('status', 0)->where('featured', 1)->get();
         $hospitals = App\Models\Hospital::where('status', 0)->where('featured', 1)->get();
-        $specialties = App\Models\Specialty::where('status', 0)->get();
+        $specialties = App\Models\Specialty::withCount('doctors')->where('status', 0)->get();
     @endphp
     @section('main')
     @section('title', $template->site_title)
