@@ -1,4 +1,4 @@
-<x-form.form :route="$isEdit ? route('update.admin', $user->id) : route('store.admin')" :method="$isEdit ? 'PUT' : 'POST'"  :isEdit="$isEdit" enctype="multipart/form-data">
+<x-form.form :route="$isEdit ? route('update.admin', $user->id) : route('store.admin')" :method="$isEdit ? 'PUT' : 'POST'" :isEdit="$isEdit" enctype="multipart/form-data">
 
     {{-- Image Upload --}}
     <div class="row mb-3">
@@ -9,11 +9,10 @@
             <img src="" id="mainThmb" class="img-thumbnail img-fluid my-3 w-10">
         </div>
         <div class="mt-3 col-sm-2">
-           @if(!empty($user->photo))
-    <img src="{{ asset(preg_replace('/\.(?=[^.]*$)/', '_thumb.', $user->photo)) }}"
-         class="img-thumbnail img-fluid"
-         width="150">
-@endif
+            @if (!empty($user->photo))
+                <img src="{{ asset(preg_replace('/\.(?=[^.]*$)/', '_thumb.', $user->photo)) }}"
+                    class="img-thumbnail img-fluid" width="150">
+            @endif
         </div>
     </div>
 
@@ -65,12 +64,8 @@
     {{-- Roles --}}
     <div class="mb-3">
         <x-form.input-label for="roles" value="Role Name" />
-       <x-form.select
-    name="roles"
-    :options="$roles"
-    :selected="old('roles', $user->roles->first()->id ?? null)"
-    placeholder="Select Roles"
-/> <x-form.input-error :messages="$errors->get('roles')" />
+        <x-form.select name="roles" :options="$roles"  :selected="old('roles', isset($user) ? $user->roles->first()?->id : null)" placeholder="Select Roles" />
+        <x-form.input-error :messages="$errors->get('roles')" />
     </div>
 
     {{-- Toggle Top --}}
@@ -78,7 +73,8 @@
         <div class="row py-3">
             <div class="col-sm-12">
                 <div class="form-switch-custom switch-inline">
-                    <x-form.text-input name="top" :checked="$user->top != 0" id="form-custom-switch-inner-text" label="Top" />
+                    <x-form.text-input name="top" :checked="$user->top != 0" id="form-custom-switch-inner-text"
+                        label="Top" />
                 </div>
             </div>
         </div>

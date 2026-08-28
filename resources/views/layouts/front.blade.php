@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/portal.css') }}" />
+    {!! $template->script !!}
     @yield('style')
 
     <style>
@@ -112,7 +113,7 @@
             }
         }
 
-        @media (hover: none), (pointer: coarse) {
+        @media (hover: none) {
             .float-whatsapp {
                 max-width: 220px;
             }
@@ -137,6 +138,7 @@
 </head>
 
 <body>
+      {!! $template->body_script !!}
     <div class="content-wrapper">
 
         <div class="top-strip">

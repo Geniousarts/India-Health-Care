@@ -105,6 +105,7 @@ class SettingController extends Controller
                 'copywrite' => $request->copywrite,
                 'pagination' => $request->pagination ?? 10,
                 'script' => $request->script,
+                'body_script' => $request->body_script,
                 'disclaimer' => $request->disclaimer,
                 'logo' => $logo,
                 'favicon' => $favicon,

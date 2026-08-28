@@ -4,8 +4,9 @@ use App\Http\Controllers\CodeGeneratorController;
 use App\Http\Controllers\Frontend\AppointmentController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\SitemapController;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -54,12 +55,17 @@ Route::get('/thankyou', [FrontendController::class, 'thankyou'])->name('front.th
 // Route::post('/code-generator', [CodeGeneratorController::class, 'generate'])->name('code-generator.generate');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
+Route::get('/sitemap_doctor.xml', [SitemapController::class, 'doctorIndex']);
+Route::get('/sitemap_hospital.xml', [SitemapController::class, 'hospitalIndex']);
+Route::get('/sitemap_specialty.xml', [SitemapController::class, 'specialtyIndex']);
+Route::get('/sitemap_blog.xml', [SitemapController::class, 'blogIndex']);
 
 // Route::get('/test', function () {
 //     $data = DB::select('DESCRIBE site_settings');
-//     //$data =DB::statement('alter table site_settings add send_email varchar(100) after email');
-
-//     dd($data);
+//   // $data =DB::statement('alter table site_settings add body_script varchar(100) after script');
+//    // dd($data);
+//    $columns = collect($data)->pluck('Field')->toArray();
+//    dd($columns);
 // });
 
 require __DIR__.'/admin.php';

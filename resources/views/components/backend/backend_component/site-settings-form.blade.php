@@ -166,10 +166,19 @@
         <x-form.textarea name="disclaimer" :value="$sitesetting->disclaimer"  placeholder="Disclaimer" />
         <x-form.input-error :messages="$errors->get('disclaimer')" class="pt-3" />
     </div>
+      <h2 class="mt-3">Header Section</h2>
+    <hr>
     <div class="col-sm-12 mb-3">
         <x-form.input-label for="script" value="Script" />
         <x-form.textarea name="script" :value="$sitesetting->script"  placeholder="Script" />
         <x-form.input-error :messages="$errors->get('script')" class="pt-3" />
+    </div>
+      <h2 class="mt-3">Body Section</h2>
+    <hr>
+    <div class="col-sm-12 mb-3">
+        <x-form.input-label for="body_script" value="Body Script" />
+        <x-form.textarea name="body_script" :value="$sitesetting->body_script"  placeholder="Body Script" />
+        <x-form.input-error :messages="$errors->get('body_script')" class="pt-3" />
     </div>
 
     <x-form.button>Submit</x-form.button>

@@ -27,6 +27,7 @@ class SiteSetting extends Model
         'copywrite',
         'pagination',
         'script',
+        'body_script',
         'disclaimer'
     ];
 

@@ -32,7 +32,6 @@ use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\Backend\SpecialtyController;
 use App\Http\Controllers\Backend\UserRoleController;
 use App\Http\Controllers\Backend\VideoController;
-use App\Http\Controllers\UserController;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use Illuminate\Support\Facades\Route;
 
@@ -42,14 +41,14 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::controller(AdminController::class)->group(function () {
         Route::get('/dashboard', 'AdminDashboard')->name('admin.dashboard');
         // Admin User All Route
-        Route::get('/all/admin', 'AllAdmin')->name('all.admin');
-        Route::get('/user/ajax_load', 'Ajax_Load')->name('users.ajax_load');
-        Route::get('/all/users', 'AllUsers')->name('all.users');
-        Route::get('/add/admin', 'AddAdmin')->name('add.admin');
-        Route::post('/store/admin', 'StoreAdmin')->name('store.admin');
-        Route::get('/edit/admin/{id}', 'EditAdmin')->name('edit.admin');
-        Route::put('/update/admin/{id}', 'UpdateAdmin')->name('update.admin');
-        Route::post('/delete/admin', 'DeleteAdmin')->name('delete.admin');
+        Route::get('/all/admin', 'AllAdmin')->middleware('can:all.admin')->name('all.admin');
+        Route::get('/user/ajax_load', 'Ajax_Load')->middleware('can:all.admin')->name('users.ajax_load');
+       // Route::get('/all/users', 'AllUsers')->middleware('can:all.user')->name('all.users');
+        Route::get('/add/admin', 'AddAdmin')->middleware('can:admin.create')->name('add.admin');
+        Route::post('/store/admin', 'StoreAdmin')->middleware('can:admin.store')->name('store.admin');
+        Route::get('/edit/admin/{id}', 'EditAdmin')->middleware('can:admin.edit')->name('edit.admin');
+        Route::put('/update/admin/{id}', 'UpdateAdmin')->middleware('can:admin.update')->name('update.admin');
+        Route::post('/delete/admin', 'DeleteAdmin')->middleware('can:admin.delete')->name('delete.admin');
     });
     // Menu All Routes
     Route::resource('menugroup', MenugroupController::class)->middleware('can:menugroup.index, menugroup.create, menugroup.update');
@@ -190,23 +189,23 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
         Route::get('/import/permission', 'ImportPermission')->name('import.permission');
         Route::get('/export', 'Export')->name('export');
         Route::post('/import', 'Import')->name('import');
-        Route::get('/add/roles/permission', 'AddRolesPermission')->name('add.roles.permission');
-        Route::post('/role/permission/store', 'RolePermissionStore')->name('role.permission.store');
-        Route::get('/all/roles/permission', 'AllRolesPermission')->name('all.roles.permission');
-        Route::get('/admin/edit/roles/{id}', 'AdminEditRoles')->name('admin.edit.roles');
-        Route::patch('/admin/roles/update/{id}', 'AdminRolesUpdate')->name('admin.roles.update');
-        Route::post('/admin/delete', 'AdminDeleteRoles')->name('admin.delete.roles');
+        Route::get('/add/roles/permission', 'AddRolesPermission')->middleware('can:role.create')->name('add.roles.permission');
+        Route::post('/role/permission/store', 'RolePermissionStore')->middleware('can:role.create')->name('role.permission.store');
+        Route::get('/all/roles/permission', 'AllRolesPermission')->middleware('can:role.index')->name('all.roles.permission');
+        Route::get('/admin/edit/roles/{id}', 'AdminEditRoles')->middleware('can:role.edit')->name('admin.edit.roles');
+        Route::patch('/admin/roles/update/{id}', 'AdminRolesUpdate')->middleware('can:role.edit')->name('admin.roles.update');
+        Route::post('/admin/delete', 'AdminDeleteRoles')->middleware('can:role.delete')->name('admin.delete.roles');
     });
-    Route::controller(UserController::class)->group(function () {
-        // User All Routes
-        Route::get('/users', 'AllUsers')->name('admin.users');
-        Route::get('/users/add', 'UserAdd')->name('admin.user_add');
-        Route::post('/users/store', 'UserStore')->name('admin.user_store');
-        Route::get('/users/edit/{id}', 'UserEdit')->name('admin.user_edit');
-        Route::put('/users/update', 'UserUpdate')->name('admin.user_update');
-        Route::put('/users/status', 'UserStatusUpdate')->name('admin.user_status');
-        Route::delete('/users/delete/{id}', 'UserDelete')->name('admin.user_delete');
-    });
+    // Route::controller(UserController::class)->group(function () {
+    //     // User All Routes
+    //     Route::get('/users', 'AllUsers')->name('admin.users');
+    //     Route::get('/users/add', 'UserAdd')->name('admin.user_add');
+    //     Route::post('/users/store', 'UserStore')->name('admin.user_store');
+    //     Route::get('/users/edit/{id}', 'UserEdit')->name('admin.user_edit');
+    //     Route::put('/users/update', 'UserUpdate')->name('admin.user_update');
+    //     Route::put('/users/status', 'UserStatusUpdate')->name('admin.user_status');
+    //     Route::delete('/users/delete/{id}', 'UserDelete')->name('admin.user_delete');
+    // });
 });
 
 // Admin Group Middleware
