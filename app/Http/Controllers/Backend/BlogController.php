@@ -53,7 +53,7 @@ class BlogController extends Controller
     {
         $request->validate([
             'post_title' => 'required|unique:blogs|max:200',
-            'post_image' => 'mimes:jpeg,jpg,png|max:5048',
+            'post_image' => 'nullable|mimes:jpeg,jpg,png|max:5048',
         ]);
 
         return $this->executeWithNotification(
@@ -97,7 +97,7 @@ class BlogController extends Controller
     public function update(Request $request, Blog $blog)
     {
         $request->validate([
-            'post_image' => 'mimes:jpeg,jpg,png|max:5048',
+            'post_image' => 'nullable|mimes:jpeg,jpg,png|max:5048',
         ]);
 
         return $this->executeWithNotification(
