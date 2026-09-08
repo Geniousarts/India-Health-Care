@@ -258,10 +258,7 @@ class HospitalController extends Controller
 
                 $hospital->update($data);
                 $this->syncBranches($request, $hospital);
-                $hospital->meta()->updateOrCreate([
-                    'metable_id' => $hospital->id,
-                    'metable_type' => Hospital::class,
-                ], [
+                $hospital->meta()->updateOrCreate([], [
                     'meta_title' => $request->meta_title ?? '',
                     'meta_description' => $request->meta_description ?? '',
                     'meta_keywords' => $request->meta_keywords ?? '',

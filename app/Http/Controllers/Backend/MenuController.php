@@ -99,10 +99,7 @@ class MenuController extends Controller
                 'group_id' => $request->group_id,
 
             ]);
-            $menu->meta()->updateOrCreate([
-                'metable_id' => $menu->id,
-                'metable_type' => Menu::class,
-            ], [
+            $menu->meta()->updateOrCreate([], [
                 'meta_title' => $request->meta_title ?? '',
                 'meta_description' => $request->meta_description ?? '',
                 'meta_keywords' => $request->meta_keywords ?? '',

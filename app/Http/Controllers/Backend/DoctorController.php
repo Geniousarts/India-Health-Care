@@ -174,10 +174,7 @@ class DoctorController extends Controller
                 $doctor->services()->sync(array_map('intval', $request->input('service_ids', [])));
                 $data['featured'] = $request->boolean('featured');
 
-                $doctor->meta()->updateOrCreate([
-                    'metable_id' => $doctor->id,
-                    'metable_type' => Doctor::class,
-                ], [
+                $doctor->meta()->updateOrCreate([], [
                     'meta_title' => $request->meta_title ?? '',
                     'meta_description' => $request->meta_description ?? '',
                     'meta_keywords' => $request->meta_keywords ?? '',
