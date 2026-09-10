@@ -4,8 +4,8 @@
 
     {{-- Title --}}
     <div class="mb-3">
-        <x-form.input-label for="title" value="Title" />
-        <x-form.text-input name="title" :value="$menugroup->title ?? ''" placeholder="Title" required />
+        <x-form.input-label for="title" value="Title" required/>
+        <x-form.text-input name="title" :value="$menugroup->title ?? ''" required placeholder="Title" required />
         <x-form.input-error :messages="$errors->get('title')" class="mt-2" />
     </div>
 

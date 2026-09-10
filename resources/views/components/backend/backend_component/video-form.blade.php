@@ -7,38 +7,40 @@
 
 <x-form.form :route="$isEdit ? route('videos.update', $video) : route('videos.store')" :method="$isEdit ? 'PUT' : 'POST'" :isEdit="$isEdit">
     <div class="row">
-        <div class="col-lg-6 mb-3">
-            <x-form.input-label for="title" value="Title" />
-            <x-form.text-input name="title" :value="old('title', $video?->title)" placeholder="Title" />
+        <div class="col-12 col-lg-6 mb-3">
+            <x-form.input-label for="title" value="Title" required/>
+            <x-form.text-input name="title" :value="old('title', $video?->title)" required placeholder="Title" />
             <x-form.input-error :messages="$errors->get('title')" class="pt-3" />
         </div>
 
-        <div class="col-lg-6 mb-3">
-            <x-form.input-label for="url" value="Url" />
-            <x-form.text-input name="url" :value="old('url', $video?->url)" placeholder="Url" />
+        <div class="col-12 col-lg-6 mb-3">
+            <x-form.input-label for="url" value="Url" required/>
+            <x-form.text-input name="url" :value="old('url', $video?->url)" required placeholder="Url" />
             <x-form.input-error :messages="$errors->get('url')" class="pt-3" />
         </div>
     </div>
 
     <div class="row">
-        <div class="col-lg-6 mb-3">
-            <x-form.input-label for="type" value="Type" />
-            <select name="type" id="video-type" class="form-select mb-3">
+        <div class="col-12 col-lg-6 mb-3">
+            <x-form.input-label for="type" value="Type" required />
+            <select name="type" id="video-type" required class="form-select mb-3">
                 <option value="hospital" @selected($selectedType === 'hospital')>Hospital</option>
                 <option value="doctor" @selected($selectedType === 'doctor')>Doctor</option>
             </select>
             <x-form.input-error :messages="$errors->get('type')" class="mt-2" />
         </div>
 
-        <div class="col-lg-6 mb-3">
+        <div class="col-12 col-lg-6 mb-3">
             <div id="video-owner-hospital-wrap" @if ($selectedType !== 'hospital') style="display: none" @endif>
                 <x-form.input-label for="type_id" value="Hospital" />
                 <x-form.select name="type_id" id="video-owner-hospital" :options="$hospitals" :selected="$selectedId" :disabled="$selectedType !== 'hospital'" />
             </div>
+
             <div id="video-owner-doctor-wrap" @if ($selectedType !== 'doctor') style="display: none" @endif>
                 <x-form.input-label for="type_id" value="Doctor" />
                 <x-form.select name="type_id" id="video-owner-doctor" :options="$doctors" :selected="$selectedId" :disabled="$selectedType !== 'doctor'" />
             </div>
+
             <x-form.input-error :messages="$errors->get('type_id')" class="mt-2" />
         </div>
     </div>

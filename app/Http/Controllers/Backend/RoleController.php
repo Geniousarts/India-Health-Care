@@ -6,12 +6,14 @@ use App\Exports\PermissionExport;
 use App\Http\Controllers\Controller;
 use App\Imports\PermissionImport;
 use App\Models\User;
-use DataTables;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Illuminate\Validation\Rule;
+use Yajra\DataTables\Facades\DataTables;
 
 class RoleController extends Controller
 {
@@ -38,6 +40,10 @@ class RoleController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'name' => 'required|string|max:255|unique:permissions,name',
+            'group_name' => 'required|string|max:255'
+        ]);
         $permission = Permission::create([
             'name' => strtolower($request->name),
             'group_name' => $request->group_name,
@@ -72,22 +78,39 @@ class RoleController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        $per_id = $id;
 
-        Permission::findOrFail($per_id)->update([
-            'name' => strtolower($request->name),
-            'group_name' => $request->group_name,
-        ]);
 
-        $notification = [
-            'message' => 'Permission Updated Successfully',
-            'alert-type' => 'success',
-        ];
 
-        return redirect()->route('permission.index')->with($notification);
-    }
+public function update(Request $request, string $id)
+{
+    $permission = Permission::findOrFail($id);
+
+    $request->validate([
+        'name' => [
+            'required',
+            'string',
+            'max:255',
+            Rule::unique('permissions', 'name')->ignore($permission->id),
+        ],
+        'group_name' => 'required|string|max:255',
+    ]);
+
+    $permission->update([
+        'name' => strtolower($request->name),
+        'group_name' => $request->group_name,
+    ]);
+
+    $notification = [
+        'message' => 'Permission Updated Successfully',
+        'alert-type' => 'success',
+    ];
+
+    return redirect()
+        ->route('permission.index')
+        ->with($notification);
+}
+
+
 
     /**
      * Remove the specified resource from storage.
@@ -240,14 +263,14 @@ class RoleController extends Controller
                 ->addColumn('action', function (Permission $permission) {
 
                     $deleteForm = '
-        <form method="POST" action="'.route('permission.destroy', $permission->id).'" class="forms-sample d-inline">
-            '.csrf_field().method_field('DELETE').'
-            <a href="'.route('permission.edit', $permission->id).'" class="action-btn btn-edit bs-tooltip me-2"
+        <form method="POST" action="' . route('permission.destroy', $permission->id) . '" class="forms-sample d-inline">
+            ' . csrf_field() . method_field('DELETE') . '
+            <a href="' . route('permission.edit', $permission->id) . '" class="action-btn btn-edit bs-tooltip me-2"
                 data-toggle="tooltip" data-placement="top" title="Edit" data-bs-original-title="Edit">
                 <i data-feather="edit"></i>
             </a>
 
-            <a href="'.route('permission.edit', $permission->id).'" class="action-btn btn-edit bs-tooltip me-2"
+            <a href="' . route('permission.edit', $permission->id) . '" class="action-btn btn-edit bs-tooltip me-2"
                 data-toggle="tooltip" data-placement="top" title="Edit" data-bs-original-title="Edit">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

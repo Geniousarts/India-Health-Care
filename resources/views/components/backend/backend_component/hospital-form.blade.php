@@ -1,4 +1,5 @@
 {{-- resources/views/components/backend/backend_component/hospital-form.blade.php --}}
+
 <x-form.form :route="$isEdit ? route('hospitals.update', $hospital->id) : route('hospitals.store')" :isEdit="$isEdit" hasFiles>
 
     {{-- Logo --}}
@@ -6,6 +7,7 @@
         $image = !empty($hospital->image) ? $hospital->image : '/upload/no_image.jpg';
         $small_image = !empty($hospital->small_image) ? $hospital->small_image : '/upload/no_image.jpg';
         $logo_img = !empty($hospital->logo) ? $hospital->logo : '/upload/no_image.jpg';
+
         $selectedValues = static function ($oldKey, $value) {
             $oldValue = old($oldKey);
 
@@ -18,6 +20,7 @@
             }
 
             $decoded = json_decode($value, true);
+
             if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
                 return $decoded;
             }
@@ -27,50 +30,55 @@
     @endphp
 
     <div class="row">
-        <div class="col-sm-10">
+        <div class="col-12 col-md-8 col-lg-10">
             <x-form.input-label for="logo" value="Hospital Logo" />
             <x-form.file-input name="logo" onchange="mainThamUrl(this)" />
             <x-form.input-error :messages="$errors->get('logo')" class="mt-2" />
             <img src="" class="img-thumbnail img-fluid w-10 my-3" id="mainThmb" />
         </div>
-        <div class="col-sm-2 mt-3">
+
+        <div class="col-12 col-md-4 col-lg-2 mt-3">
             <img src="{{ asset($logo_img) }}" class="img-thumbnail img-fluid w-10" />
         </div>
     </div>
 
     <div class="row">
-        <div class="col-sm-10">
+        <div class="col-12 col-md-8 col-lg-10">
             <x-form.input-label for="small_image" value="Hospital Small Image" />
             <x-form.file-input name="small_image" onchange="mainThamUrl(this)" />
             <x-form.input-error :messages="$errors->get('small_image')" class="mt-2" />
             <img src="" class="img-thumbnail img-fluid w-10 my-3" id="mainThmb" />
         </div>
-        <div class="col-sm-2 mt-3">
+
+        <div class="col-12 col-md-4 col-lg-2 mt-3">
             <img src="{{ asset($small_image) }}" class="img-thumbnail img-fluid w-10" />
         </div>
     </div>
+
     <div class="row">
-        <div class="col-sm-10">
+        <div class="col-12 col-md-8 col-lg-10">
             <x-form.input-label for="image" value="Hospital Large Image" />
             <x-form.file-input name="image" onchange="mainThamUrl(this)" />
             <x-form.input-error :messages="$errors->get('image')" class="mt-2" />
             <img src="" class="img-thumbnail img-fluid w-10 my-3" id="mainThmb" />
         </div>
-        <div class="col-sm-2 mt-3">
+
+        <div class="col-12 col-md-4 col-lg-2 mt-3">
             <img src="{{ asset($image) }}" class="img-thumbnail img-fluid w-10" />
         </div>
     </div>
 
     <div class="row">
-        <div class="col-6">
+        <div class="col-12 col-md-6">
             {{-- Name --}}
             <div class="mb-3">
-                <x-form.input-label for="name" value="Hospital Name" />
+                <x-form.input-label for="name" value="Hospital Name" required/>
                 <x-form.text-input name="name" :value="$hospital->name ?? ''" required placeholder="Hospital Name" />
                 <x-form.input-error :messages="$errors->get('name')" class="mt-2" />
             </div>
         </div>
-        <div class="col-6">
+
+        <div class="col-12 col-md-6">
             {{-- Slug --}}
             <div class="mb-3">
                 <x-form.input-label for="slug" value="Slug" />
@@ -81,7 +89,7 @@
     </div>
 
     <div class="row">
-        <div class="col-6">
+        <div class="col-12 col-md-6">
             {{-- Phone --}}
             <div class="mb-3">
                 <x-form.input-label for="phone" value="Phone" />
@@ -89,7 +97,8 @@
                 <x-form.input-error :messages="$errors->get('phone')" class="mt-2" />
             </div>
         </div>
-        <div class="col-6">
+
+        <div class="col-12 col-md-6">
             {{-- Email --}}
             <div class="mb-3">
                 <x-form.input-label for="email" value="Email" />
@@ -107,7 +116,7 @@
     </div>
 
     <div class="row">
-        <div class="col-6">
+        <div class="col-12 col-md-6">
             {{-- Year Established --}}
             <div class="mb-3">
                 <x-form.input-label for="year_established" value="Year Established" />
@@ -115,19 +124,19 @@
                 <x-form.input-error :messages="$errors->get('year_established')" class="mt-2" />
             </div>
         </div>
-        <div class="col-6">
+
+        <div class="col-12 col-md-6">
             {{-- Number of Beds --}}
             <div class="mb-3">
                 <x-form.input-label for="number_of_beds" value="Number of Beds" />
-                <x-form.text-input type="number" name="number_of_beds" :value="$hospital->number_of_beds ?? ''"
-                    placeholder="Number of Beds" />
+                <x-form.text-input type="number" name="number_of_beds" :value="$hospital->number_of_beds ?? ''" placeholder="Number of Beds" />
                 <x-form.input-error :messages="$errors->get('number_of_beds')" class="mt-2" />
             </div>
         </div>
     </div>
 
     <div class="row">
-        <div class="col-6">
+        <div class="col-12 col-md-6">
             {{-- Specialties --}}
             <div class="mb-3">
                 <x-form.input-label for="specialty_ids" value="Specialties" />
@@ -136,7 +145,8 @@
                 <x-form.input-error :messages="$errors->get('specialty_ids')" class="mt-2" />
             </div>
         </div>
-        <div class="col-6">
+
+        <div class="col-12 col-md-6">
             {{-- Facilities --}}
             <div class="mb-3">
                 <x-form.input-label for="facilities_ids" value="Facilities" />
@@ -164,33 +174,33 @@
     </div>
 
     <div class="row">
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             {{-- Rating --}}
             <div class="mb-3">
                 <x-form.input-label for="rating" value="Rating" />
                 <x-form.text-input type="number" step="0.1" name="rating" :value="$hospital->rating ?? 0" min="0"
                     max="5" placeholder="Rating (0-5)" />
-
             </div>
         </div>
-        <div class="col-4">
+
+        <div class="col-12 col-md-4">
             {{-- Location --}}
             <div class="mb-3">
                 <x-form.input-label for="location_ids" value="Locations" />
                 <x-form.select name="location_ids[]" :options="$locations" :selected="$selectedValues('location_ids', $hospital->location_ids ?? null)" multiple
                     class="taggings" />
-
             </div>
         </div>
-        <div class="col-4">
+
+        <div class="col-12 col-md-4">
             {{-- Location --}}
             <div class="mb-3">
                 <x-form.input-label for="doctor_ids" value="Doctors" />
                 <x-form.select name="doctor_ids[]" :options="$doctors" :selected="$selectedValues('doctor_ids', $hospital->doctor_ids ?? null)" multiple class="taggings" />
-
             </div>
         </div>
-        <div class="col-4">
+
+        <div class="col-12 col-md-4">
             {{-- Hospital-wise Management Links --}}
             <div class="mb-3">
                 <x-form.input-label for="hospital_manage" value="Hospital Content" />
@@ -206,8 +216,9 @@
             </div>
         </div>
     </div>
+
     <div class="row">
-        <div class="col-sm-12">
+        <div class="col-12">
             <div class="mb-3">
                 <x-form.input-label for="meta_title" value="Meta Title" />
                 <x-form.text-input name="meta_title" :value="$hospital->meta->meta_title ?? ''" placeholder="Meta Title" />
@@ -215,16 +226,17 @@
             </div>
         </div>
     </div>
+
     <div class="row">
-        <div class="col-sm-6">
+        <div class="col-12 col-md-6">
             <div class="mb-3">
                 <x-form.input-label for="type" value="Meta Description" />
                 <x-form.textarea name="meta_description" :value="$hospital->meta->meta_description ?? ''" class="meta_des" :rows="5"
                     placeholder="Meta Description" />
-
             </div>
         </div>
-        <div class="col-sm-6">
+
+        <div class="col-12 col-md-6">
             <div class="mb-3">
                 <x-form.input-label for="meta_keywords" value="Meta Keywords" />
                 <x-form.textarea name="meta_keywords" :value="$hospital->meta->meta_keywords ?? ''" class="meta_key" :rows="5"
@@ -232,6 +244,7 @@
             </div>
         </div>
     </div>
+
     {{-- Branches --}}
     <div class="mb-4">
         <div class="d-flex align-items-center justify-content-between mb-3">
@@ -248,22 +261,26 @@
                 @foreach ($hospital->branches as $branch)
                     <div class="branch-row border rounded p-3 mb-3">
                         <input type="hidden" name="branches[{{ $loop->index }}][id]" value="{{ $branch->id }}" />
+
                         <div class="row g-3">
-                            <div class="col-md-4">
+                            <div class="col-12 col-md-4">
                                 <label class="form-label small text-muted mb-1">Name</label>
                                 <x-form.text-input name="branches[{{ $loop->index }}][name]" :value="$branch->name" placeholder="Branch Name" />
                             </div>
-                            <div class="col-md-4">
+
+                            <div class="col-12 col-md-4">
                                 <label class="form-label small text-muted mb-1">Address</label>
                                 <x-form.text-input name="branches[{{ $loop->index }}][address]" :value="$branch->address" placeholder="Branch Address" />
                             </div>
-                            <div class="col-md-3">
+
+                            <div class="col-12 col-md-3">
                                 <label class="form-label small text-muted mb-1">Image</label>
                                 <input type="file" name="branches[{{ $loop->index }}][image]" class="form-control" accept="image/*" />
                                 <img src="{{ $branch->image ? asset($branch->image) : '' }}"
                                     class="img-thumbnail mt-2 branch-preview-img {{ $branch->image ? '' : 'd-none' }}" width="70" />
                             </div>
-                            <div class="col-md-1 d-flex align-items-end">
+
+                            <div class="col-12 col-md-1 d-flex align-items-end">
                                 <button type="button" class="btn btn-sm btn-danger remove-branch-row">
                                     <i data-feather="trash-2"></i>
                                 </button>
@@ -272,25 +289,29 @@
                     </div>
                 @endforeach
             </div>
+
             <p class="text-muted small">Remove a row to delete that branch. Leave the image empty to keep the existing one.</p>
 
             <template id="branch-row-template">
                 <div class="branch-row border rounded p-3 mb-3">
                     <div class="row g-3">
-                        <div class="col-md-4">
+                        <div class="col-12 col-md-4">
                             <label class="form-label small text-muted mb-1">Name</label>
                             <input type="text" name="branches[__INDEX__][name]" class="form-control" placeholder="Branch Name" />
                         </div>
-                        <div class="col-md-4">
+
+                        <div class="col-12 col-md-4">
                             <label class="form-label small text-muted mb-1">Address</label>
                             <input type="text" name="branches[__INDEX__][address]" class="form-control" placeholder="Branch Address" />
                         </div>
-                        <div class="col-md-3">
+
+                        <div class="col-12 col-md-3">
                             <label class="form-label small text-muted mb-1">Image</label>
                             <input type="file" name="branches[__INDEX__][image]" class="form-control" accept="image/*" />
                             <img src="" class="img-thumbnail mt-2 branch-preview-img d-none" width="70" />
                         </div>
-                        <div class="col-md-1 d-flex align-items-end">
+
+                        <div class="col-12 col-md-1 d-flex align-items-end">
                             <button type="button" class="btn btn-sm btn-danger remove-branch-row">
                                 <i data-feather="trash-2"></i>
                             </button>
@@ -318,25 +339,31 @@
                             var div = document.createElement('div');
                             div.innerHTML = template.innerHTML.replace(/__INDEX__/g, wrap.querySelectorAll('.branch-row').length);
                             wrap.appendChild(div.firstElementChild);
+
                             if (window.feather) feather.replace();
                         });
                     }
 
                     wrap.addEventListener('click', function (e) {
                         var removeBtn = e.target.closest('.remove-branch-row');
+
                         if (removeBtn) {
                             removeBtn.closest('.branch-row').remove();
                             reindex();
+
                             if (window.feather) feather.replace();
                         }
                     });
 
                     wrap.addEventListener('change', function (e) {
                         var input = e.target.closest('input[type="file"]');
+
                         if (!input || !input.files || !input.files[0]) {
                             return;
                         }
+
                         var preview = input.closest('.branch-row').querySelector('.branch-preview-img');
+
                         if (preview) {
                             preview.src = URL.createObjectURL(input.files[0]);
                             preview.classList.remove('d-none');

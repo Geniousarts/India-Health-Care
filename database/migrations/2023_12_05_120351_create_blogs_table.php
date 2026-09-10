@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('post_slug')->nullable();
             $table->string('post_image')->nullable();
             $table->text('short_descp')->nullable();
-            $table->text('long_descp')->nullable();
+            $table->mediumText('long_descp')->nullable();
             $table->string('post_tags')->nullable();
             $table->boolean('status')->default(0);
             $table->timestamp('created_at')->useCurrent();

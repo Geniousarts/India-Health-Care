@@ -26,26 +26,26 @@
     }
 @endphp
     <div class="row">
-        <div class="col-sm-10">
+        <div class="col-12 col-md-8 col-lg-10">
             <x-form.input-label for="profile_image" value="Image" />
             <x-form.file-input name="profile_image" onchange="mainThamUrl(this)" />
             <x-form.input-error :messages="$errors->get('profile_image')" class="mt-2" />
             <img src="" class="img-thumbnail img-fluid w-10 my-3" id="mainThmb" />
         </div>
-        <div class="col-sm-2 mt-3">
+        <div class="col-12 col-md-4 col-lg-2 mt-3">
             <img src="{{ asset($small_img) }}" class="img-thumbnail img-fluid w-10" />
         </div>
     </div>
     <div class="row">
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             {{-- First Name --}}
             <div class="mb-3">
-                <x-form.input-label for="first_name" value="First Name" />
-                <x-form.text-input name="first_name" :value="$doctor->first_name ?? ''"  placeholder="First Name" />
+                <x-form.input-label for="first_name" value="First Name" required />
+                <x-form.text-input name="first_name" :value="$doctor->first_name ?? ''" required placeholder="First Name" />
                 <x-form.input-error :messages="$errors->get('first_name')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             {{-- Middle Name --}}
             <div class="mb-3">
                 <x-form.input-label for="middle_name" value="Middle Name" />
@@ -53,11 +53,11 @@
                 <x-form.input-error :messages="$errors->get('middle_name')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             {{-- Last Name --}}
             <div class="mb-3">
-                <x-form.input-label for="last_name" value="Last Name" />
-                <x-form.text-input name="last_name" :value="$doctor->last_name ?? ''"  placeholder="Last Name" />
+                <x-form.input-label for="last_name" value="Last Name" required/>
+                <x-form.text-input name="last_name" :value="$doctor->last_name ?? ''" required  placeholder="Last Name" />
                 <x-form.input-error :messages="$errors->get('last_name')" class="mt-2" />
             </div>
         </div>
@@ -67,7 +67,7 @@
 
 
     <div class="row">
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             {{-- Email --}}
             <div class="mb-3">
                 <x-form.input-label for="email" value="Email" />
@@ -75,7 +75,7 @@
                 <x-form.input-error :messages="$errors->get('email')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4">
+        <div class="col-12 col-md-4">
              {{-- Phone --}}
             <div class="mb-3">
                 <x-form.input-label for="phone" value="Phone" />
@@ -83,7 +83,7 @@
                 <x-form.input-error :messages="$errors->get('phone')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             {{-- Gender --}}
             <div class="mb-3">
                 <x-form.input-label for="gender" value="Gender" />
@@ -95,7 +95,7 @@
     </div>
 
     <div class="row">
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             {{-- Specialties --}}
             <div class="mb-3">
                 <x-form.input-label for="specialty_ids" value="Specialties" />
@@ -104,7 +104,7 @@
                 <x-form.input-error :messages="$errors->get('specialty_ids')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             {{-- Services --}}
             <div class="mb-3">
                 <x-form.input-label for="service_ids" value="Services" />
@@ -113,7 +113,7 @@
                 <x-form.input-error :messages="$errors->get('service_ids')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             {{-- Doctor-wise Management Links --}}
             <div class="mb-3">
                 <x-form.input-label for="doctor_manage" value="Doctor Content" />
@@ -138,16 +138,16 @@
 
 
     <div class="row">
-         <div class="col-4">
+         <div class="col-12 col-md-4">
             {{-- Hospital --}}
             <div class="mb-3">
-                <x-form.input-label for="hospital_id" value="Hospital" />
-                <x-form.select name="hospital_id" :options="$hospitals" :selected="$doctor->hospital_id ?? ''"
+                <x-form.input-label for="hospital_id" value="Hospital" required/>
+                <x-form.select name="hospital_id" :options="$hospitals" required :selected="$doctor->hospital_id ?? ''"
                     placeholder="Select Hospital" />
                 <x-form.input-error :messages="$errors->get('hospital_id')" class="mt-2" />
             </div>
         </div>
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             {{-- Consultation Price --}}
             <div class="mb-3">
                 <x-form.input-label for="consultation_price" value="Consultation Price" />
@@ -157,7 +157,7 @@
             </div>
 
         </div>
-        <div class="col-4">
+        <div class="col-12 col-md-4">
             {{-- Rating --}}
             <div class="mb-3">
                 <x-form.input-label for="rating" value="Rating" />
@@ -170,7 +170,7 @@
     </div>
 
     <div class="row">
-        <div class="col-6">
+        <div class="col-12 col-md-6">
             {{-- Address --}}
             <div class="mb-3">
                 <x-form.input-label for="address" value="Address" />
@@ -179,7 +179,7 @@
                 <x-form.input-error :messages="$errors->get('address')" class="mt-2" />
             </div>
         </div>
-        <div class="col-6">
+        <div class="col-12 col-md-6">
             {{-- Bio --}}
             <div class="mb-3">
                 <x-form.input-label for="bio" value="Bio" />
@@ -212,7 +212,7 @@
         <x-form.input-error :messages="$errors->get('featured')" class="mt-2" />
     </div>
     <div class="row">
-        <div class="col-sm-12">
+        <div class="col-12">
             <div class="mb-3">
                 <x-form.input-label for="meta_title" value="Meta Title" />
                 <x-form.text-input name="meta_title" :value="$doctor->meta->meta_title ?? ''" placeholder="Meta Title" />

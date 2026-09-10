@@ -13,6 +13,7 @@ use App\Traits\ImageGenTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class BlogController extends Controller
 {
@@ -52,9 +53,11 @@ class BlogController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'blogcat_id' => ['required', 'integer', Rule::exists('blogcategories', 'id')],
             'post_title' => 'required|unique:blogs|max:200',
             'post_image' => 'nullable|mimes:jpeg,jpg,png|max:5048',
         ]);
+
 
         return $this->executeWithNotification(
             function () use ($request) {
@@ -97,6 +100,8 @@ class BlogController extends Controller
     public function update(Request $request, Blog $blog)
     {
         $request->validate([
+            'blogcat_id' => ['required', 'integer', Rule::exists('blogcategories', 'id')],
+            'post_title' => 'required|max:200|unique:blogs,post_title,'.$blog->id,
             'post_image' => 'nullable|mimes:jpeg,jpg,png|max:5048',
         ]);
 

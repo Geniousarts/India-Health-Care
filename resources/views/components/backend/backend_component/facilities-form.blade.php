@@ -6,7 +6,7 @@
     'class' => 'forms-sample needs-validation',
     'method' => $isEdit ? 'put' : 'post',
     'novalidate' => 'novalidate',
-    'files' => true,    
+    'files' => true,
 ]) }}
 
 <div class="mb-3">

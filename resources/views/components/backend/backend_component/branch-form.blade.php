@@ -1,55 +1,59 @@
-@props(['isEdit' => false, 'branch' => null,'hospitals_list'=>null])
+@props(['isEdit' => false, 'branch' => null, 'hospitals_list' => null])
 
-<x-form.form
-    :route="$isEdit ? route('branches.update', $branch) : route('branches.store')"
-    :method="$isEdit ? 'PUT' : 'POST'"
-    :isEdit="$isEdit"
->
- <div class="row">
-    {{-- Hospital Id Input --}}
-        <div class="col-lg-4 mb-3">
-            <x-form.input-label for="hospital_id" value="Hospitals" />
-            <x-form.select name="hospital_id" :options="$hospitals_list" :selected="old('hospital_id', $branch->hospital_id ?? '')" />
+<x-form.form :route="$isEdit ? route('branches.update', $branch) : route('branches.store')" :method="$isEdit ? 'PUT' : 'POST'" :isEdit="$isEdit" hasFiles>
+    <div class="row">
+        {{-- Hospital --}}
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <x-form.input-label for="hospital_id" value="Hospital" />
+            <x-form.select name="hospital_id" :options="$hospitals_list" :selected="old('hospital_id', $branch?->hospital_id)" />
             <x-form.input-error :messages="$errors->get('hospital_id')" class="mt-2" />
         </div>
-    {{-- Auto-generated form fields --}}
-    {{-- Name Input --}}
-        <div class="col-lg-4 mb-3">
-            <x-form.input-label for="name" value="Name" />
-            <x-form.text-input name="name" :value="old('name', $branch?->name)" placeholder="Name" />
-            <x-form.input-error :messages="$errors->get('name')" class="pt-3" />
+
+        {{-- Name --}}
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <x-form.input-label for="name" value="Name" required/>
+            <x-form.text-input name="name" :value="old('name', $branch?->name)" required placeholder="Name" />
+            <x-form.input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
-
-
-{{-- Address Input --}}
-        <div class="col-lg-4 mb-3">
+        {{-- Address --}}
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
             <x-form.input-label for="address" value="Address" />
             <x-form.text-input name="address" :value="old('address', $branch?->address)" placeholder="Address" />
-            <x-form.input-error :messages="$errors->get('address')" class="pt-3" />
-        </div>
-
-
-
-   </div>
-   <div class="row">
-        <div class="col-sm-10">
-            @php
-                $small_img = !empty($module->image)
-                    ? explode('.', $module->image)[0] . '_thumb.' . explode('.', $module->image)[1]
-                    : '/upload/no_image.jpg';
-            @endphp
-            <x-form.input-label for="image" value="Image" />
-            <x-form.file-input name="image" onchange="mainThamUrl(this)" placeholder="Main Thumbnail" />
-            <x-form.input-error :messages="$errors->get('image')" class="pt-3" />
-            <img src="" class="img-thumbnail img-fluid img-responsive w-10 my-3" id="mainThmb">
-        </div>
-        <div class="mt-3 col-sm-2">
-            <img src="{{ asset($small_img) }}" class="img-thumbnail img-fluid img-responsive w-10">
+            <x-form.input-error :messages="$errors->get('address')" class="mt-2" />
         </div>
     </div>
 
-  <x-form.button type="submit">
-        {{ $isEdit ? 'Update Video' : 'Create Video' }}
+    {{-- Image --}}
+    @php
+        $small_img = !empty($branch?->image)
+            ? pathinfo($branch->image, PATHINFO_DIRNAME) .
+                '/' .
+                pathinfo($branch->image, PATHINFO_FILENAME) .
+                '_thumb.' .
+                pathinfo($branch->image, PATHINFO_EXTENSION)
+            : '/upload/no_image.jpg';
+    @endphp
+
+    <div class="row mb-3">
+        <div class="col-12 col-md-8 col-lg-10">
+            <x-form.input-label for="image" value="Image" />
+            <x-form.file-input name="image" onchange="mainThamUrl(this)" />
+            <x-form.input-error :messages="$errors->get('image')" class="mt-2" />
+
+            <img src="" id="mainThmb" class="img-thumbnail img-fluid my-3" style="max-width: 180px;"
+                alt="Image Preview">
+        </div>
+
+        <div class="col-12 col-md-4 col-lg-2 mt-3 mt-md-0">
+            <x-form.input-label value="Current Image" />
+            <img src="{{ asset($small_img) }}" class="img-thumbnail img-fluid" style="max-width: 180px;"
+                alt="Current Image">
+        </div>
+    </div>
+
+    <x-form.button type="submit">
+        {{ $isEdit ? 'Update' : 'Create' }}
     </x-form.button>
 </x-form.form>
+

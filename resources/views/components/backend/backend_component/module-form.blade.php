@@ -3,24 +3,23 @@
 <x-form.form :route="$isEdit ? route('modules.update', $module->id) : route('modules.store')" :isEdit="$isEdit" files="true">
 
     <div class="row">
-        <div class="col-6">
+        <div class="col-12 col-md-6">
             {{-- Name Input --}}
             <div class="mb-3">
-                <x-form.input-label for="name" value="Name" />
+                <x-form.input-label for="name" value="Name" required/>
                 <x-form.text-input name="name" :value="$module->name ?? ''" required placeholder="Name" />
                 <x-form.input-error :messages="$errors->get('name')" class="pt-3" />
             </div>
-
         </div>
-        <div class="col-6">
+
+        <div class="col-12 col-md-6">
             {{-- Heading Input --}}
             <div class="mb-3">
-                <x-form.input-label for="heading" value="Heading" />
+                <x-form.input-label for="heading" value="Heading" required/>
                 <x-form.text-input name="heading" :value="$module->heading ?? ''" required placeholder="Heading" />
             </div>
         </div>
     </div>
-
 
     {{-- Link Input --}}
     <div class="mb-3">
@@ -36,18 +35,20 @@
 
     {{-- Image Input --}}
     <div class="row">
-        <div class="col-sm-10">
+        <div class="col-12 col-md-8 col-lg-10">
             @php
                 $small_img = !empty($module->image)
                     ? explode('.', $module->image)[0] . '_thumb.' . explode('.', $module->image)[1]
                     : '/upload/no_image.jpg';
             @endphp
+
             <x-form.input-label for="image" value="Image" />
             <x-form.file-input name="image" onchange="mainThamUrl(this)" placeholder="Main Thumbnail" />
             <x-form.input-error :messages="$errors->get('image')" class="pt-3" />
             <img src="" class="img-thumbnail img-fluid img-responsive w-10 my-3" id="mainThmb">
         </div>
-        <div class="mt-3 col-sm-2">
+
+        <div class="mt-3 col-12 col-md-4 col-lg-2">
             <img src="{{ asset($small_img) }}" class="img-thumbnail img-fluid img-responsive w-10">
         </div>
     </div>
