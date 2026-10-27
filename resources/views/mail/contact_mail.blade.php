@@ -95,7 +95,7 @@
                                                     style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; padding: 18px 20px;">
                                                     <p
                                                         style="box-sizing: border-box; font-family: 'Courier New', Courier, monospace; color: #008751; font-size: 11px; font-weight: 700; letter-spacing: 0.24em; margin: 0 0 6px; text-transform: uppercase;">
-                                                        From
+                                                        From Contact Us
                                                     </p>
                                                     <p
                                                         style="box-sizing: border-box; font-family: Georgia, 'Times New Roman', serif; color: #0f172a; font-size: 20px; line-height: 1.3; margin: 0 0 12px;">

@@ -104,9 +104,11 @@
                 opacity: 0;
                 transform: scale(0.8);
             }
+
             50% {
                 opacity: 0.6;
             }
+
             100% {
                 opacity: 0;
                 transform: scale(1.25);
@@ -133,16 +135,122 @@
                 transition: none;
             }
         }
+
+        /* Keep original custom language switcher CSS */
+        .goog-te-banner-frame,
+        .skiptranslate {
+            display: none !important;
+        }
+
+        body {
+            top: 0 !important;
+        }
+
+        .goog-te-gadget {
+            position: fixed !important;
+            left: -9999px !important;
+            top: -9999px !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            font-size: 0 !important;
+        }
+
+        .lang-wrap {
+            position: relative;
+            z-index: 1000;
+        }
+
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            height: 36px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            background: #fff;
+            color: #2d3748;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .lang-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 7px);
+            right: 0;
+            width: 210px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            z-index: 9999;
+        }
+
+        .lang-wrap.open .lang-menu {
+            display: block;
+        }
+
+        .lang-list {
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 5px 0;
+        }
+
+        .lang-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            font-size: 13px;
+            color: #334155;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .lang-item:hover {
+            background: #f1f5f9;
+        }
+
+        .lang-item.active {
+            background: #f1f5f9;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .lang-no-result {
+            padding: 12px;
+            font-size: 11px;
+            color: #9ca3af;
+            text-align: center;
+        }
     </style>
     <!-- End layout styles -->
+
+    <!-- Google Translate -->
+    <script>
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </head>
 
 <body>
-      {!! $template->body_script !!}
+    {!! $template->body_script !!}
     <div class="content-wrapper">
 
         <div class="top-strip">
-            <marquee>{{ $template->disclaimer }}</marquee>
+           {!! $template->disclaimer !!}
         </div>
 
         <!-- header-top area start -->
@@ -163,6 +271,8 @@
     </div>
     <!-- Extra js for this page -->
     @yield('script')
+
+   <script src="{{ asset('frontend/assets/js/lang-switcher.js') }}"></script>
 </body>
 
 

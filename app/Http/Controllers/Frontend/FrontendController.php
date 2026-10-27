@@ -25,8 +25,10 @@ class FrontendController extends Controller
 {
     public ?SiteSetting $template;
 
+
     public function __construct()
     {
+        \Debugbar::disable();
         $this->template = SiteSetting::select('site_title', 'meta_description', 'meta_keywords')->find(1);
     }
 
@@ -327,7 +329,7 @@ class FrontendController extends Controller
 
     public function contact()
     {
-        $template = SiteSetting::find(1);
+        $template = $this->template;
         $menu = Menu::select('id', 'url')->where('url', 'specialties')->where('status', 0)->with('meta')->first();
 
         return view('frontend.contact', compact('template', 'menu'));
@@ -335,6 +337,7 @@ class FrontendController extends Controller
 
     public function thankyou()
     {
+
         $template = $this->template;
         $menu = Menu::select('id', 'url')->where('url', 'thankyou')->where('status', 0)->with('meta')->first();
 
@@ -353,35 +356,36 @@ class FrontendController extends Controller
         ]);
 
         // Retrieve site settings
-        $siteSetting = SiteSetting::select('site_title', 'email')->find(1);
+        $siteSetting = SiteSetting::select('site_title', 'email','send_email')->find(1);
 
         if (! $siteSetting) {
             return back()->withErrors(['site' => 'Site settings not found.'])->withInput();
         }
 
         // Prepare email data
-        $subject = 'Enquiry Form - '.$siteSetting->site_title;
+         $subject = 'Enquiry Form - '.$siteSetting->site_title;
         $data = [
-            'name' => $validated['name'],
-            'company' => $validated['company'],
-            'email' => $validated['email'],
+            'name' => $request->name,
+            'email' => $request->email,
             'phone' => $request->phone,
-            'service' => $validated['service'],
-            'project_details' => $validated['project_details'],
-            'subject' => $subject,
+            'user_subject' => $request->subject,
+            'subject' =>$subject,
+            'message' => $request->message
         ];
 
         try {
             // Send the email
             $recipient = $siteSetting->send_email; // Or use $siteSetting->email if dynamic
+
+		 //  $recipient = "chamanrastogi@gmail.com";
+
             Mail::to($recipient)->send(new ContactMail($data));
 
             // Return thank you view with notification
-             return redirect()->route('front.thankyou')
-			->with([
-            'message' => 'Thank you for contacting us!',
-            'alert-type' => 'success',
-				]);
+            return view('frontend.thankyou')->with([
+                'message' => 'Thank you for contacting us!',
+                'alert-type' => 'success',
+            ]);
         } catch (\Exception $e) {
             Log::error('Contact Mail Error: '.$e->getMessage());
 
@@ -428,7 +432,7 @@ class FrontendController extends Controller
         }
 
         // Retrieve site settings
-        $siteSetting = SiteSetting::select('site_title', 'email')->find(1);
+        $siteSetting = SiteSetting::select('site_title', 'email','send_email')->find(1);
 
         if (! $siteSetting) {
             return back()->withErrors(['site' => 'Site settings not found.'])->withInput();
@@ -452,11 +456,10 @@ class FrontendController extends Controller
             Mail::to($recipient)->send(new EnquiryMail($data));
 
             // Return thank you view with notification
-            return redirect()->route('front.thankyou')
-			->with([
-            'message' => 'Thank you for contacting us!',
-            'alert-type' => 'success',
-				]);
+            return view('frontend.thankyou')->with([
+                'message' => 'Thank you for contacting us!',
+                'alert-type' => 'success',
+            ]);
         } catch (\Exception $e) {
             Log::error('Enquiry Mail Error: '.$e->getMessage());
 
