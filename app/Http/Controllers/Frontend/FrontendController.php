@@ -99,7 +99,7 @@ class FrontendController extends Controller
     {
         $menu = Menu::select('id', 'url')->where('url', 'hospitals')->where('status', 0)->with('meta')->first();
         $template = $this->template;
-        $hospitals = Hospital::where('status', 0)
+        $hospitals = Hospital::where('status', 0)->where('rating', '>', 0)
             ->when($request->search, function ($query) use ($request) {
                 $query->where('name', 'like', '%'.$request->search.'%')
                     ->orWhere('address', 'like', '%'.$request->search.'%')
@@ -135,7 +135,7 @@ class FrontendController extends Controller
                         $query->latest();
                 }
             }, function ($query) {
-                $query->latest();
+                $query->latest()->orderByDesc('rating');
             })
             ->paginate(12);
 

@@ -3,8 +3,7 @@
         <div class="nav-inner">
 
             <a class="nav-brand" href="{{ route('home') }}">
-                <img src="{{ asset($template?->logo) }}"
-                     alt="{{ $template?->site_name }}" />
+                <img src="{{ asset($template?->logo) }}" alt="{{ $template?->site_name }}" />
             </a>
 
             <button class="nav-toggle" aria-label="Toggle menu">
@@ -13,24 +12,24 @@
 
             <ul class="nav-links">
                 <li>
-                    <a href="{{ route('home') }}"
-                       @class(['active' => request()->routeIs('home')])>
+                    <a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>
                         Home
                     </a>
                 </li>
 
                 @foreach ($menus as $menu)
                     @php
-                        $isActive = $menu->type === 'route'
-                            ? request()->routeIs($menu->url)
-                            : request()->is($menu->url);
+                        $isActive =
+                            $menu->type === 0
+                                ? request()->is('page/' . $menu->url)
+                                : ($menu->type === 'route'
+                                    ? request()->routeIs($menu->url)
+                                    : request()->is($menu->url));
                     @endphp
 
                     <li>
-                        <a href="{{ $menu->type === 0
-                            ? '/page/' . $menu->url
-                            : url($menu->url) }}"
-                           @class(['active' => $isActive])>
+                        <a href="{{ $menu->type === 0 ? '/page/' . $menu->url : url($menu->url) }}"
+                            @class(['active' => $isActive])>
                             {{ $menu->title }}
                         </a>
                     </li>
@@ -41,11 +40,7 @@
                 <div id="google_translate_element"></div>
 
                 <div class="lang-wrap notranslate" id="langWrap">
-                    <button
-                        type="button"
-                        class="lang-btn notranslate"
-                        id="langBtn"
-                        onclick="toggleLang(event)"
+                    <button type="button" class="lang-btn notranslate" id="langBtn" onclick="toggleLang(event)"
                         translate="no">
 
                         <i class="bi bi-globe-americas"></i>
@@ -53,17 +48,11 @@
                         <i class="bi bi-chevron-down ms-1"></i>
                     </button>
 
-                    <div class="lang-menu notranslate"
-                         id="langMenu"
-                         translate="no">
+                    <div class="lang-menu notranslate" id="langMenu" translate="no">
 
                         <div class="p-2 border-bottom">
-                            <input
-                                class="form-control form-control-sm"
-                                id="langSearch"
-                                type="text"
-                                placeholder="Search..."
-                                oninput="filterLangs(this.value)"
+                            <input class="form-control form-control-sm" id="langSearch" type="text"
+                                placeholder="Search..." oninput="filterLangs(this.value)"
                                 onclick="event.stopPropagation()">
                         </div>
 

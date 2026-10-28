@@ -88,7 +88,7 @@
 
             .hp-hero-title {
                 font-family: var(--font-display);
-                font-size: clamp(2.3rem, 4.8vw, 4rem);
+                font-size: clamp(2.3rem, 4.8vw, 3rem);
                 line-height: 1.1;
                 margin: 0 0 18px;
                 color: #fff;
