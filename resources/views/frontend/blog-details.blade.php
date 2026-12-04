@@ -1,5 +1,7 @@
 <x-front-layout>
-    @section('title', $blog->meta->meta_title ?? $blog->post_title . ' — ' . $template->site_title )
+    @section('title', filled($blog->meta?->meta_title)
+    ? $blog->meta->meta_title
+    : $blog->post_title . ' — ' . $template->site_title)
     @section('meta_description', $blog->meta_description ? $blog->meta_description : $template->meta_description)
     @section('meta_keywords', $blog->meta_keywords ? $blog->meta_keywords : $template->meta_keywords)
 

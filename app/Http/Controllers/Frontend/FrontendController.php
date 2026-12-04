@@ -17,6 +17,7 @@ use App\Models\Page;
 use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Models\Specialty;
+use Barryvdh\Debugbar\Facade as Debugbar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -28,7 +29,7 @@ class FrontendController extends Controller
 
     public function __construct()
     {
-        \Debugbar::disable();
+        Debugbar::disable();
         $this->template = SiteSetting::select('site_title', 'meta_description', 'meta_keywords')->find(1);
     }
 
@@ -329,7 +330,7 @@ class FrontendController extends Controller
 
     public function contact()
     {
-        $template = $this->template;
+        $template = SiteSetting::select('site_title', 'meta_description', 'meta_keywords','phone','email')->find(1);;
         $menu = Menu::select('id', 'url')->where('url', 'specialties')->where('status', 0)->with('meta')->first();
 
         return view('frontend.contact', compact('template', 'menu'));
@@ -440,6 +441,7 @@ class FrontendController extends Controller
 
         // Prepare email data
         $subject = 'Enquiry Form - '.$hospital;
+        $url = url()->previous();
         $data = [
             'patient_name' => $validated['patient_name'],
             'whatsapp_number' => $validated['whatsapp_number'],
@@ -448,6 +450,7 @@ class FrontendController extends Controller
             'type' => $type,
             'hospital' => $hospital,
             'subject' => $subject,
+            'profile_link' => $url,
         ];
 
         try {
