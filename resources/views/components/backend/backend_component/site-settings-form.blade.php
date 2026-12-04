@@ -2,6 +2,8 @@
 
 <x-form.form :route="route('update.site.setting', $sitesetting->id)" method="patch" class="forms-sample needs-validation" novalidate="novalidate" files="true">
 
+    <h2 class="mt-3 text-success"><i class="feather feather-home"></i>Basic Infomation</h2>
+    <hr>
     <div class="row mb-3">
         <div class="col-12 col-md-6">
             <div class="row">
@@ -89,7 +91,7 @@
         <x-form.text-input name="pagination" :value="$sitesetting->pagination" max="50" placeholder="Pagination" />
     </div>
 
-    <h2 class="mt-3">Send Enquiry</h2>
+    <h2 class="mt-3">Send Enquiry <span class="badge bg-success"><i data-feather="send"></i> All Page Enquiry(Hospital,doctor,home,contact)</span></h2>
     <hr>
 
     <div class="row mb-3">
