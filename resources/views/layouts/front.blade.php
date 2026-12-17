@@ -2,22 +2,81 @@
 <html class="no-js" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
-    @php
-        $template = App\Models\SiteSetting::find(1);
-        $menus = App\Models\Menu::select('url', 'title', 'type')->group(1)->active(0)->orderBy('position')->get();
+    
+@php
+    $template = App\Models\SiteSetting::find(1);
 
-    @endphp
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <!-- Place favicon.ico in the root directory -->
-    <title>@yield('title')</title>
-    <meta name="description" content="@yield('meta_description')" />
-    <meta name="keywords" content="@yield('meta_keywords')" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="{{ asset($template?->favicon) }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="canonical" href="{{ url()->current() }}">
+    $menus = App\Models\Menu::select('url', 'title', 'type')
+        ->group(1)
+        ->active(0)
+        ->orderBy('position')
+        ->get();
+
+    // Dynamic SEO values
+    $seoTitle = trim($__env->yieldContent('title')) ?: 'Medical Tourism in India | Treat India';
+
+    $seoDescription = trim($__env->yieldContent('meta_description'))
+        ?: 'Explore affordable medical treatment in India with Treat India. Connect with leading hospitals and experienced doctors.';
+
+    $seoKeywords = trim($__env->yieldContent('meta_keywords'));
+
+    $canonicalUrl = trim($__env->yieldContent('canonical_url'))
+        ?: url()->current();
+
+    $ogTitle = trim($__env->yieldContent('og_title')) ?: $seoTitle;
+
+    $ogDescription = trim($__env->yieldContent('og_description'))
+        ?: $seoDescription;
+
+    $ogImage = trim($__env->yieldContent('og_image'))
+        ?: asset($template?->favicon);
+
+    $twitterTitle = trim($__env->yieldContent('twitter_title')) ?: $ogTitle;
+
+    $twitterDescription = trim($__env->yieldContent('twitter_description'))
+        ?: $ogDescription;
+
+    $twitterImage = trim($__env->yieldContent('twitter_image'))
+        ?: $ogImage;
+@endphp
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<title>{{ $seoTitle }}</title>
+
+<meta name="description" content="{{ $seoDescription }}">
+
+@if($seoKeywords)
+<meta name="keywords" content="{{ $seoKeywords }}">
+@endif
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<link rel="icon" href="{{ asset($template?->favicon) }}">
+
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="{{ $canonicalUrl }}">
+
+<!-- Open Graph -->
+<meta property="og:type" content="@yield('og_type', 'website')">
+<meta property="og:title" content="{{ $ogTitle }}">
+<meta property="og:description" content="{{ $ogDescription }}">
+<meta property="og:url" content="{{ $canonicalUrl }}">
+<meta property="og:site_name" content="Treat India">
+<meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:locale" content="en_IN">
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $twitterTitle }}">
+<meta name="twitter:description" content="{{ $twitterDescription }}">
+<meta name="twitter:image" content="{{ $twitterImage }}">
+
     <!-- CSS here -->
 
 
