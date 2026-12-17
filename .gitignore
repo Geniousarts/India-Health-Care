@@ -12,14 +12,22 @@
 .env.production
 .phpactor.json
 .phpunit.result.cache
+
 Homestead.json
 Homestead.yaml
 npm-debug.log
 yarn-error.log
+
+# Database backup files
+india_lara_db.sql
+laravel_doctor.sql
+
 /auth.json
 /.fleet
 /.idea
 /.nova
 /.vscode
 /.zed
+
+
 
