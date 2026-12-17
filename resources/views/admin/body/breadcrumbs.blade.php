@@ -34,7 +34,7 @@
                          </a>
 
                          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="customDropdown">
-
+                               @can('site.setting')
                              <a class="dropdown-item" data-value="Settings" data-icon=""
                                  href="{{ route('site.setting') }}">
                                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -46,7 +46,8 @@
                                      </path>
                                  </svg> Settings
                              </a>
-
+                                @endcan
+                                @can('module.index')
                              <a class="dropdown-item" data-value="User" data-icon="" href="{{ route('modules.index') }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -55,7 +56,8 @@
                                     <circle cx="12" cy="7" r="4"></circle>
                                 </svg> Module
                             </a>
-                            
+                                 @endcan
+                                  @can('module.index')
                              <a class="dropdown-item" data-value="User" data-icon="" href="{{ route('all.admin') }}">
                                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -64,7 +66,7 @@
                                      <circle cx="12" cy="7" r="4"></circle>
                                  </svg> Users
                              </a>
-
+                                @endcan
                          </div>
 
                      </div>

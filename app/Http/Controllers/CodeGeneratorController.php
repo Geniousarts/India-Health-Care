@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Log; // For logging errors
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str; // For logging errors
 
 class CodeGeneratorController extends Controller
 {
@@ -17,9 +17,10 @@ class CodeGeneratorController extends Controller
             'id', 'string', 'text', 'integer', 'bigInteger', 'boolean', 'date',
             'dateTime', 'time', 'timestamp', 'decimal', 'float', 'double',
             'json', 'longText', 'mediumInteger', 'mediumText', 'smallInteger',
-            'tinyInteger', 'foreignId', 'uuid', 'char', 'binary'
+            'tinyInteger', 'foreignId', 'uuid', 'char', 'binary',
             // Add more as needed
         ];
+
         return view('code_generator.form', compact('dataTypes'));
     }
 
@@ -45,8 +46,8 @@ class CodeGeneratorController extends Controller
         foreach ($validated['models'] as $modelData) {
             $modelName = Str::studly(Str::singular($modelData['name'])); // e.g., CareerLayout
             $tableName = Str::plural(Str::snake($modelData['name'])); // e.g., career_layouts
-            $formName = Str::camel($modelName) . "Form"; // e.g., careerLayoutForm
-            $componentSlug = Str::kebab($modelName) . "-form"; // e.g., career-layout-form
+            $formName = Str::camel($modelName).'Form'; // e.g., careerLayoutForm
+            $componentSlug = Str::kebab($modelName).'-form'; // e.g., career-layout-form
 
             try {
                 // 1. Create Model, Migration, Resource Controller
@@ -58,7 +59,7 @@ class CodeGeneratorController extends Controller
                 $outputMessages[] = "Model {$modelName}, Migration, and Resource Controller created.";
 
                 // 2. Update Migration
-                if (!empty($modelData['fields'])) {
+                if (! empty($modelData['fields'])) {
                     $this->addFieldsToMigrationViaController($tableName, $modelData['fields']);
                     $outputMessages[] = "Migration for {$tableName} updated.";
                 } else {
@@ -67,10 +68,9 @@ class CodeGeneratorController extends Controller
                     $outputMessages[] = "Basic migration structure for {$tableName} ensured.";
                 }
 
-
                 // 3. Create Blade Files (assuming templates exist)
                 $this->createBladeFilesViaController(Str::snake($modelName));
-                $outputMessages[] = "Blade views for " . Str::snake($modelName) . " created.";
+                $outputMessages[] = 'Blade views for '.Str::snake($modelName).' created.';
 
                 // 4. Create Component
                 Artisan::call('make:component', ['name' => "backend/backend_component/{$formName}"]);
@@ -78,20 +78,20 @@ class CodeGeneratorController extends Controller
                 $outputMessages[] = "Component {$formName} created and updated.";
 
             } catch (\Exception $e) {
-                Log::error("Error generating for model {$modelName}: " . $e->getMessage() . "\n" . $e->getTraceAsString());
-                $errorMessages[] = "Error generating for model {$modelName}: " . $e->getMessage();
+                Log::error("Error generating for model {$modelName}: ".$e->getMessage()."\n".$e->getTraceAsString());
+                $errorMessages[] = "Error generating for model {$modelName}: ".$e->getMessage();
                 // Optionally, attempt cleanup or skip to next model
             }
         }
 
-        if (!empty($errorMessages)) {
+        if (! empty($errorMessages)) {
             return redirect()->route('code-generator.show')
-                ->with('error', implode("<br>", $errorMessages))
-                ->with('success_details', implode("<br>", $outputMessages)) // Show successes even if some errors
+                ->with('error', implode('<br>', $errorMessages))
+                ->with('success_details', implode('<br>', $outputMessages)) // Show successes even if some errors
                 ->withInput();
         }
 
-        return redirect()->route('code-generator.show')->with('success', "Code generation process completed!<br>" . implode("<br>", $outputMessages));
+        return redirect()->route('code-generator.show')->with('success', 'Code generation process completed!<br>'.implode('<br>', $outputMessages));
     }
 
     // --- Helper methods adapted from your command ---
@@ -99,56 +99,57 @@ class CodeGeneratorController extends Controller
     protected function addFieldsToMigrationViaController($tableName, $fieldsData)
     {
         $migrationFile = $this->getLastMigrationFileForTable($tableName);
-        if (!$migrationFile) {
+        if (! $migrationFile) {
             throw new \Exception("Could not find migration file for table: {$tableName}");
         }
 
         $fieldLines = "            \$table->id();\n"; // Always start with id
         foreach ($fieldsData as $field) {
-            if (strtolower($field['name']) === 'id') continue; // Skip if 'id' is manually added
+            if (strtolower($field['name']) === 'id') {
+                continue;
+            } // Skip if 'id' is manually added
 
             $line = "            \$table->{$field['type']}('{$field['name']}'";
 
-            if ($field['type'] === 'string' && !empty($field['length'])) {
+            if ($field['type'] === 'string' && ! empty($field['length'])) {
                 $line .= ", {$field['length']}";
-            } else if (($field['type'] === 'decimal' || $field['type'] === 'float' || $field['type'] === 'double') && !empty($field['length'])) {
+            } elseif (($field['type'] === 'decimal' || $field['type'] === 'float' || $field['type'] === 'double') && ! empty($field['length'])) {
                 // For decimals, length can be [total_digits, decimal_places] e.g., "8,2"
                 $precisionScale = explode(',', $field['length']);
-                $line .= ", " . (int)$precisionScale[0];
+                $line .= ', '.(int) $precisionScale[0];
                 if (isset($precisionScale[1])) {
-                    $line .= ", " . (int)$precisionScale[1];
+                    $line .= ', '.(int) $precisionScale[1];
                 }
             }
-            $line .= ")";
+            $line .= ')';
 
-            if (!empty($field['nullable'])) {
-                $line .= "->nullable()";
+            if (! empty($field['nullable'])) {
+                $line .= '->nullable()';
             }
-            if (!empty($field['unsigned']) && in_array($field['type'], ['integer', 'bigInteger', 'mediumInteger', 'smallInteger', 'tinyInteger', 'decimal', 'float', 'double'])) {
-                $line .= "->unsigned()";
+            if (! empty($field['unsigned']) && in_array($field['type'], ['integer', 'bigInteger', 'mediumInteger', 'smallInteger', 'tinyInteger', 'decimal', 'float', 'double'])) {
+                $line .= '->unsigned()';
             }
             if (array_key_exists('default', $field) && $field['default'] !== null && $field['default'] !== '') {
-                 if (is_numeric($field['default']) || in_array(strtolower($field['default']), ['true', 'false'])) {
+                if (is_numeric($field['default']) || in_array(strtolower($field['default']), ['true', 'false'])) {
                     $line .= "->default({$field['default']})";
-                } else if (strtoupper($field['default']) === 'CURRENT_TIMESTAMP'){
+                } elseif (strtoupper($field['default']) === 'CURRENT_TIMESTAMP') {
                     $line .= "->default(DB::raw('CURRENT_TIMESTAMP'))";
-                }
-                 else {
+                } else {
                     $line .= "->default('{$field['default']}')";
                 }
             }
 
-            if ($field['type'] === 'foreignId' && !empty($field['foreign_table'])) {
+            if ($field['type'] === 'foreignId' && ! empty($field['foreign_table'])) {
                 $line .= "->constrained('{$field['foreign_table']}')";
-                if(!empty($field['on_delete'])) {
+                if (! empty($field['on_delete'])) {
                     $line .= "->onDelete('{$field['on_delete']}')";
                 }
             }
 
-            $line .= ";";
-            $fieldLines .= $line . "\n";
+            $line .= ';';
+            $fieldLines .= $line."\n";
         }
-        $fieldLines .= "            \$table->timestamps();"; // Always add timestamps
+        $fieldLines .= '            $table->timestamps();'; // Always add timestamps
 
         $migrationContent = file_get_contents($migrationFile);
 
@@ -164,9 +165,9 @@ class CodeGeneratorController extends Controller
             $simplePattern = '/public function up\(\)\s*{\s*Schema::create\(\s*\''.$tableName.'\'\s*,\s*function\s*\(Blueprint\s*\$table\)\s*{\s*(.*?)\s*}\);\s*}/s';
             $simpleReplacement = "public function up()\n    {\n        Schema::create('{$tableName}', function (Blueprint \$table) {\n{$fieldLines}\n        });\n    }";
             $newMigrationContent = preg_replace($simplePattern, $simpleReplacement, $migrationContent, 1, $count);
-             if ($count === 0) {
+            if ($count === 0) {
                 throw new \Exception("Failed to update migration content for {$tableName}. Pattern not found.");
-             }
+            }
         }
 
         file_put_contents($migrationFile, $newMigrationContent);
@@ -175,13 +176,13 @@ class CodeGeneratorController extends Controller
     protected function ensureBasicMigrationStructure($tableName)
     {
         $migrationFile = $this->getLastMigrationFileForTable($tableName);
-        if (!$migrationFile) {
+        if (! $migrationFile) {
             throw new \Exception("Could not find migration file for table: {$tableName}");
         }
         $content = File::get($migrationFile);
-        if (!Str::contains($content, '$table->id();')) {
+        if (! Str::contains($content, '$table->id();')) {
             $fieldLines = "            \$table->id();\n";
-            $fieldLines .= "            \$table->timestamps();";
+            $fieldLines .= '            $table->timestamps();';
 
             $pattern = '/Schema::create\(\s*\''.$tableName.'\'\s*,\s*function\s*\(Blueprint\s*\$table\)\s*{\s*(\/\/\s*.*)?\s*([\s\S]*?)\s*\}\);/m';
             $replacement = "Schema::create('{$tableName}', function (Blueprint \$table) {\n{$fieldLines}\n        });";
@@ -191,7 +192,6 @@ class CodeGeneratorController extends Controller
             }
         }
     }
-
 
     protected function getLastMigrationFileForTable($tableName)
     {
@@ -207,6 +207,7 @@ class CodeGeneratorController extends Controller
         // Fallback: if specific table not found (e.g., new migration), return the absolute latest.
         // This might not be 100% accurate if multiple migrations are generated quickly.
         $allFiles = glob(database_path('migrations/*.php'));
+
         return end($allFiles) ?: null;
     }
 
@@ -214,13 +215,13 @@ class CodeGeneratorController extends Controller
     {
         $bladeDirectory = resource_path("views/backend/{$modelSnakeName}");
 
-        if (!File::exists($bladeDirectory)) {
+        if (! File::exists($bladeDirectory)) {
             File::makeDirectory($bladeDirectory, 0755, true);
         }
 
         // Ensure your template files exist at these locations
-        $templateDir = resource_path("views/templates"); // Standardized template location
-        if (!File::isDirectory($templateDir)) {
+        $templateDir = resource_path('views/templates'); // Standardized template location
+        if (! File::isDirectory($templateDir)) {
             File::makeDirectory($templateDir, 0755, true);
             // Create dummy templates if they don't exist
             File::put("{$templateDir}/create.blade.php", "<!-- Create Template for {$modelSnakeName} -->\n@extends('layouts.app')\n@section('content')\n<h1>Create New ".Str::studly($modelSnakeName)."</h1>\n{{-- Form using component: <x-backend.backend_component.".Str::kebab($modelSnakeName)."-form /> --}}\n@endsection");
@@ -229,9 +230,9 @@ class CodeGeneratorController extends Controller
         }
 
         $filePaths = [
-            'add'  => "{$templateDir}/create.blade.php",
+            'add' => "{$templateDir}/create.blade.php",
             'edit' => "{$templateDir}/edit.blade.php",
-            'all'  => "{$templateDir}/show.blade.php", // Assuming your command used 'all' for the show/index view
+            'all' => "{$templateDir}/show.blade.php", // Assuming your command used 'all' for the show/index view
         ];
 
         foreach ($filePaths as $type => $templatePath) {
@@ -242,7 +243,7 @@ class CodeGeneratorController extends Controller
                 $bladeContent = str_replace('{{modelNameKebab}}', Str::kebab($modelSnakeName), $bladeContent);
                 File::put("{$bladeDirectory}/{$type}_{$modelSnakeName}.blade.php", $bladeContent);
             } else {
-                 Log::warning("Template file not found: {$templatePath}");
+                Log::warning("Template file not found: {$templatePath}");
             }
         }
     }
@@ -250,14 +251,13 @@ class CodeGeneratorController extends Controller
     protected function updateComponentWithDummyDataViaController($componentSlug)
     {
         $componentViewPath = resource_path("views/components/backend/backend_component/{$componentSlug}.blade.php");
-        $dummyTemplatePath = resource_path("views/templates/component-form.blade.php");
+        $dummyTemplatePath = resource_path('views/templates/component-form.blade.php');
 
         // Ensure dummy template exists
-        if (!File::exists($dummyTemplatePath)) {
+        if (! File::exists($dummyTemplatePath)) {
             File::makeDirectory(dirname($dummyTemplatePath), 0755, true, true);
             File::put($dummyTemplatePath, "<!-- Dummy Component Form for {$componentSlug} -->\n<form>\n    <!-- Add form fields here -->\n    <button type=\"submit\">Submit</button>\n</form>");
         }
-
 
         if (File::exists($componentViewPath) && File::exists($dummyTemplatePath)) {
             $bladeContent = File::get($dummyTemplatePath);

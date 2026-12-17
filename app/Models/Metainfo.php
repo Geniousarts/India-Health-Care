@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Metainfo extends Model
 {
-    protected $fillable = ['meta_description', 'meta_keywords'];
+    protected $fillable = ['meta_title', 'meta_description', 'meta_keywords'];
 
     public $timestamps = false;
 

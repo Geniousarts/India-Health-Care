@@ -108,8 +108,10 @@ class AdminController extends Controller
         $user->status = 0;
         $user->save();
 
-        if ($request->roles) {
-            $user->assignRole($request->roles);
+        $role = Role::find($request->roles);
+
+        if ($role) {
+            $user->assignRole($role);
         }
 
         $notification = [
@@ -165,16 +167,21 @@ class AdminController extends Controller
         if (! empty($request->password)) {
             $user->password = Hash::make($request->password);
         }
-        $user->top = ($request->top == null) ? 0 : 1;
+
         $user->role = $role;
         $user->status = 0;
         $user->save();
 
         if ($user->id != 1) {
-            $user->roles()->detach();
-            if ($request->roles) {
-                $user->assignRole($request->roles);
+
+            // Remove old roles
+            $user->syncRoles([]);
+
+            if ($request->filled('roles')) {
+                $role = Role::findById($request->roles, 'web');
+                $user->assignRole($role);
             }
+
             $notification = [
                 'message' => 'Admin User Updated Successfully',
                 'alert-type' => 'success',
@@ -184,7 +191,6 @@ class AdminController extends Controller
                 'message' => 'You can not change superadmin role',
                 'alert-type' => 'warning',
             ];
-
         }
 
         return redirect()->route('all.admin')->with($notification);
@@ -209,7 +215,7 @@ class AdminController extends Controller
     // End Method
     public function Ajax_Load(Request $request, User $user)
     {
-        $query = User::select('id', 'photo', 'name', 'email', 'phone', 'top', 'role')->where('role', 'user')->get();
+        $query = User::select('id', 'photo', 'name', 'email', 'phone', 'role')->where('role', 'user')->get();
 
         return DataTables::of($query)
             ->setRowClass(function (User $user) {
@@ -222,9 +228,7 @@ class AdminController extends Controller
                                                     src="'.$img.'"
                                                     alt="profile">';
             })
-            ->addColumn('top', function (User $user) {
-                return '<span class="shadow-none badge badge-'.(($user->top == 0) ? 'danger' : 'success').'">'.(($user->top == 0) ? 'No' : 'Yes').'</span>';
-            })
+
             ->addColumn('name', function (User $user) {
                 return $user->name;
             })
@@ -257,7 +261,7 @@ class AdminController extends Controller
                 return $x;
             })
 
-            ->rawColumns(['image', 'top', 'name', 'email', 'phone', 'role', 'action'])
+            ->rawColumns(['image', 'name', 'email', 'phone', 'role', 'action'])
             ->make(true);
     }
 }

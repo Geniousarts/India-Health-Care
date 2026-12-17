@@ -3,27 +3,33 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
-use App\Models\ImagePresets;
+use App\Http\Requests\Backend\UpdateSiteSettingRequest;
+use App\Http\Requests\Backend\UpdateSmtpSettingRequest;
 use App\Models\SiteSetting;
 use App\Models\SmtpSetting;
+use App\Services\ImagePresetService;
+use App\Services\SettingsService;
 use App\Traits\ImageGenTrait;
-use Illuminate\Http\Request;
 
 class SettingController extends Controller
 {
-    //
     public $path = 'upload/template/thumbnail/';
-
-    public $image_preset;
-
-    public $image_preset_main;
 
     use ImageGenTrait;
 
-    public function __construct()
+    public function __construct(
+        private readonly ImagePresetService $imagePresetService,
+        private readonly SettingsService $settingsService,
+    ) {}
+
+    protected function imageSizes()
     {
-        $this->image_preset = ImagePresets::whereIn('id', [1])->get();
-        $this->image_preset_main = ImagePresets::find(14);
+        return $this->imagePresetService->sizes([1]);
+    }
+
+    protected function mainImagePreset()
+    {
+        return $this->imagePresetService->main(14);
     }
 
     public function SmtpSetting()
@@ -34,18 +40,10 @@ class SettingController extends Controller
     }
 
     // End Method
-    public function UpdateSmtpSetting(Request $request, $id)
+    public function UpdateSmtpSetting(UpdateSmtpSettingRequest $request, $id)
     {
-        SmtpSetting::findOrFail($id)->update([
-            'mailer' => $request->mailer,
-            'host' => $request->host,
-            'port' => $request->port,
-            'username' => $request->username,
-            'password' => $request->password,
-            'encryption' => $request->encryption,
-            'from_name' => $request->from_name,
-            'from_address' => $request->from_address,
-        ]);
+        SmtpSetting::query()->findOrFail($id)->update($request->validated());
+        $this->settingsService->forget();
 
         $notification = [
             'message' => 'Smtp Setting Updated Successfully',
@@ -65,62 +63,55 @@ class SettingController extends Controller
     }
 
     // End Method
-    public function UpdateSiteSetting(Request $request, $id)
+    public function UpdateSiteSetting(UpdateSiteSettingRequest $request, $id)
     {
 
-        $site_id = $id;
+        $siteSetting = SiteSetting::query()->findOrFail($id);
+        $validated = $request->validated();
+        $imageSizes = $this->imageSizes();
+        $mainImagePreset = $this->mainImagePreset();
 
-        $validated = $request->validate([
-            'site_title' => 'required',
-            'app_name' => 'required',
-            'logo' => 'mimes:jpeg,jpg,png|max:2048',
-            'favicon' => 'mimes:jpeg,jpg,png|max:1048',
-        ]);
-        if ($request->file('logo')) {
-            $image = $request->file('logo');
-            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
-            $image = $request->file('logo');
-            $save_url = $this->imageGenrator($image, $this->image_preset_main, $this->image_preset, $this->path);
-        } else {
-            $save_url = SiteSetting::find($site_id)->logo;
+        $logo = $siteSetting->logo;
+        if ($request->hasFile('logo') && $mainImagePreset) {
+            $this->imageRemove($siteSetting->logo, $imageSizes);
+            $logo = $this->imageGenrator($request->file('logo'), $mainImagePreset, $imageSizes, $this->path);
         }
 
-        if ($request->file('favicon')) {
-            $image = $request->file('favicon');
-            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
-            $image = $request->file('favicon');
-            $save_url2 = $this->imageGenrator($image, $this->image_preset_main, $this->image_preset, $this->path);
-        } else {
-            $save_url2 = SiteSetting::find($site_id)->favicon;
+        $favicon = $siteSetting->favicon;
+        if ($request->hasFile('favicon') && $mainImagePreset) {
+            $this->imageRemove($siteSetting->favicon, $imageSizes);
+            $favicon = $this->imageGenrator($request->file('favicon'), $mainImagePreset, $imageSizes, $this->path);
         }
 
-        if ($request->file('map')) {
-            $image = $request->file('map');
-            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
-            $image = $request->file('map');
-            $save_url_map = $this->imageGenrator($image, $this->image_preset_main, $this->image_preset, $this->path);
-        } else {
-            $save_url_map = SiteSetting::find($site_id)->map;
-        }
-        SiteSetting::findOrFail($site_id)->update([
-            'site_title' => $request->site_title,
-            'meta_description' => $request->meta_description,
-            'meta_keywords' => $request->meta_keywords,
-            'about' => $request->about,
-            'support_phone' => $request->support_phone,
-            'company_address' => $request->company_address,
-            'app_name' => $request->app_name,
-            'email' => $request->email,
-            'facebook' => $request->facebook,
-            'twitter' => $request->twitter,
-            'gplus' => $request->gplus,
-            'linkdin' => $request->linkdin,
-            'copywrite' => $request->copywrite,
-            'paginate' => $request->paginate,
-            'map' => $save_url_map,
-            'logo' => $save_url,
-            'favicon' => $save_url2,
-        ]);
+        $siteSetting->update(
+            [
+                'site_title' => $request->site_title,
+                'app_name' => $request->app_name,
+                'phone' => $request->phone,
+                'email' => $request->email,
+                'send_email' => $request->send_email,
+                'address' => $request->address,
+
+                'meta_description' => $request->meta_description,
+                'meta_keywords' => $request->meta_keywords,
+                'about' => $request->about,
+
+                'facebook' => $request->facebook,
+                'twitter' => $request->twitter,
+                'instagram' => $request->instagram,
+                'youtube' => $request->youtube,
+                'pinterest' => $request->pinterest,
+
+                'copywrite' => $request->copywrite,
+                'pagination' => $request->pagination ?? 10,
+                'script' => $request->script,
+                'body_script' => $request->body_script,
+                'disclaimer' => $request->disclaimer,
+                'logo' => $logo,
+                'favicon' => $favicon,
+            ]);
+
+        $this->settingsService->forget();
 
         $notification = [
             'message' => 'SiteSetting Updated  Successfully',

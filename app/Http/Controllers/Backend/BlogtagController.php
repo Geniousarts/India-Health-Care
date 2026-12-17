@@ -2,27 +2,33 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\BlogTagDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Blogtag;
+use App\Traits\CommonTrait;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class BlogtagController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        $tags = Blogtag::latest()->get(['id', 'tag_name', 'tag_slug']);
+    use CommonTrait;
 
-        return view(
-            'backend.blog_tag.all_tag',
-            compact('tags')
+    /**
+     * Show all tags.
+     */
+    public function index(BlogTagDataTable $dataTable)
+    {
+        return $this->executeWithNotification(
+            function () use ($dataTable) {
+                return $dataTable->render('backend.blog_tag.all_tag');
+            },
+            '', // No success message needed
+            'Failed to load blog categories.'
         );
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Form for creating a new tag.
      */
     public function create()
     {
@@ -30,83 +36,76 @@ class BlogtagController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a new tag.
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'tag_name' => 'required|unique:Blogtags|max:200',
+        $request->validate([
+            'name' => 'required|unique:blogtags|max:200',
         ]);
 
-        Blogtag::insert([
-            'tag_name' => $request->tag_name,
-            'tag_slug' => strtolower(str_replace(' ', '-', $request->tag_name)),
-        ]);
-
-        $notification = [
-            'message' => 'Tag Added Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
+        return $this->executeWithNotification(
+            function () use ($request) {
+                Blogtag::create([
+                    'name' => $request->name,
+                    'slug' => Str::slug($request->name),
+                ]);
+            },
+            'Tag Added Successfully',
+            'Failed to add tag.'
+        );
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(Blogtag $blogtag)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
+     * Edit tag form.
      */
     public function edit(Blogtag $tag)
     {
-
         return view('backend.blog_tag.edit_tag', compact('tag'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update the tag.
      */
     public function update(Request $request, Blogtag $tag)
     {
-        $validated = $request->validate([
-            'tag_name' => 'required|max:200',
+        $request->validate([
+            'name' => 'required|max:200',
         ]);
 
-        $tag->update([
-            'tag_name' => $request->tag_name,
-            'tag_slug' => strtolower(str_replace(' ', '-', $request->tag_name)),
-
-        ]);
-        $notification = [
-            'message' => 'tag Updated Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
+        return $this->executeWithNotification(
+            function () use ($request, $tag) {
+                $tag->update([
+                    'name' => $request->name,
+                    'slug' => Str::slug($request->name),
+                ]);
+            },
+            'Tag Updated Successfully',
+            'Failed to update tag.'
+        );
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete (single or multiple) tags.
      */
     public function delete(Request $request)
     {
-        if (is_array($request->id)) {
-            $blogtag = Blogtag::whereIn('id', $request->id);
-        } else {
-            $blogtag = Blogtag::find($request->id);
-        }
-
-        $blogtag->delete();
-        $notification = [
-            'message' => 'Tag Deleted successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
+        return $this->executeWithNotification(
+            function () use ($request) {
+                if (is_array($request->id)) {
+                    $tags = Blogtag::whereIn('id', $request->id)->get();
+                    foreach ($tags as $tag) {
+                        $tag->delete();
+                    }
+                } else {
+                    $tag = Blogtag::find($request->id);
+                    if ($tag) {
+                        $tag->delete();
+                    }
+                }
+            },
+            'Tag Deleted successfully',
+            'Failed to delete tag.'
+        );
     }
 }

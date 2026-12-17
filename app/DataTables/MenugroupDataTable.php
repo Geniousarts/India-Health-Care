@@ -1,0 +1,78 @@
+<?php
+
+namespace App\DataTables;
+
+use App\Models\Menugroup;
+use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Support\Str;
+use Yajra\DataTables\EloquentDataTable;
+use Yajra\DataTables\Html\Column;
+use Yajra\DataTables\Services\DataTable;
+
+class MenugroupDataTable extends DataTable
+{
+    public function dataTable(QueryBuilder $query): EloquentDataTable
+    {
+        return (new EloquentDataTable($query))
+            ->setRowClass(fn ($row) => Str::snake(class_basename($row)).'-'.$row->id)
+
+            ->addColumn('action', function ($row) {
+                $name = Str::snake(class_basename($row));
+                $edit = route('menugroup.edit', $row->id);
+
+                return '<a href="'.$edit.'" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" title="Edit">
+                            <i data-feather="edit"></i>
+                        </a>
+                        <a href="javascript:void(0)" onClick="deleteFunction('.$row->id.', \''.$name.'\')"
+                           class="action-btn btn-edit bs-tooltip delete'.$row->id.'" data-toggle="tooltip" title="Delete">
+                            <i data-feather="trash-2"></i>
+                        </a>';
+            })
+            ->rawColumns(['action'])
+            ->setRowId('id');
+    }
+
+    public function query(Menugroup $model): QueryBuilder
+    {
+        return $model->newQuery();
+    }
+
+    public function html()
+    {
+        return $this->builder()
+            ->setTableId('menugroup-table')
+            ->columns($this->getColumns())
+            ->minifiedAjax()
+            ->orderBy(0, 'asc')
+            ->parameters([
+                'processing' => true,
+                'serverSide' => true,
+                'drawCallback' => 'function() { feather.replace(); }',
+                'dom' => " <'dt--top-section'<'row'<'col-md-6'lB><'col-md-6'f>>><'table-responsive'tr><'dt--bottom-section d-flex justify-content-between'<'dt--pages-count'i><'dt--pagination'p>>",
+                'buttons' => [
+                    ['extend' => 'copy', 'className' => 'btn btn-sm btn-light'],
+                    ['extend' => 'csv',  'className' => 'btn btn-sm btn-light'],
+                    ['extend' => 'excel', 'className' => 'btn btn-sm btn-light'],
+                    ['extend' => 'print', 'className' => 'btn btn-sm btn-light'],
+                ],
+                'oLanguage' => [
+                    'oPaginate' => [
+                        'sPrevious' => '<i data-feather="arrow-left"></i>',
+                        'sNext' => '<i data-feather="arrow-right"></i>',
+                    ],
+                    'sSearch' => '<i data-feather="search"></i>',
+                    'sSearchPlaceholder' => 'Search...',
+                    'sLengthMenu' => 'Results : _MENU_',
+                ],
+            ]);
+    }
+
+    public function getColumns(): array
+    {
+        return [
+            Column::make('id')->title('Id'),
+            Column::make('title')->title('Title'),
+            Column::computed('action')->exportable(false)->printable(false)->width(60)->addClass('text-center'),
+        ];
+    }
+}

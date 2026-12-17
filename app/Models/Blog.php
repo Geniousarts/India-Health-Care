@@ -7,7 +7,25 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Blog extends Model
 {
-    protected $guarded = [];
+    // ✅ Fillable fields (IMPORTANT for security)
+    protected $fillable = [
+        'blogcat_id',
+        'popular',
+        'user_id',
+        'post_title',
+        'post_slug',
+        'post_image',
+        'short_descp',
+        'long_descp',
+        'post_tags',
+        'status',
+    ];
+
+    // ✅ Type casting (performance + consistency)
+    protected $casts = [
+        'popular' => 'boolean',
+        'status' => 'boolean',
+    ];
 
     public function category(): BelongsTo
     {

@@ -4,8 +4,8 @@
   @endphp
    @section('main')
    @section('title', '404 - Page not found')
-   @section('meta_description', $template->meta_description)
-   @section('meta_keywords', $template->meta_keywords)
+   @section('meta_description', $template?->meta_description ?? $template->site_title)
+   @section('meta_keywords', $template?->meta_keywords ?? $template->site_title)
 
    <div class="container-fluid error-content">
       <div class="">

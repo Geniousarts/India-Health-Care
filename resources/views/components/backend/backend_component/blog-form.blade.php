@@ -4,8 +4,8 @@
 
     {{-- Blog Category --}}
     <div class="mb-3">
-        <x-form.input-label for="blogcat_id" value="Blog Category" />
-        <x-form.select name="blogcat_id" :options="$blogCategories" :selected="$blog->blogcat_id ?? null" placeholder="Select Blog Category" />
+        <x-form.input-label for="blogcat_id" value="Blog Category" required />
+        <x-form.select name="blogcat_id" :options="$blogCategories" :selected="$blog->blogcat_id ?? null" required placeholder="Select Blog Category" />
         <x-form.input-error :messages="$errors->get('blogcat_id')" class="mt-2" />
     </div>
 
@@ -30,12 +30,20 @@
 
     {{-- Post Title --}}
     <div class="mb-3">
-        <x-form.input-label for="post_title" value="Post Title" />
+        <x-form.input-label for="post_title" value="Post Title" required/>
         <x-form.text-input name="post_title" :value="$blog->post_title ?? ''" required placeholder="Post Title" />
         <x-form.input-error :messages="$errors->get('post_title')" class="mt-2" />
     </div>
 
-
+ <div class="row">
+        <div class="col-sm-12">
+            <div class="mb-3">
+                <x-form.input-label for="meta_title" value="Meta Title" />
+                <x-form.text-input name="meta_title" :value="$blog->meta->meta_title ?? ''" placeholder="Meta Title" />
+                <x-form.input-error :messages="$errors->get('meta_title')" class="mt-2" />
+            </div>
+        </div>
+    </div>
     <div class="row">
         <div class="col-sm-6">
             <div class="mb-3">
@@ -47,8 +55,8 @@
         </div>
         <div class="col-sm-6">
             <div class="mb-3">
-                <x-form.input-label for="type" value="Meta Keywords" />
-                <x-form.textarea name="meta_keyword" :value="$blog->meta->meta_description ?? ''" class="meta_key" :rows="5"
+                <x-form.input-label for="meta_keywords" value="Meta Keywords" />
+                <x-form.textarea name="meta_keywords" :value="$blog->meta->meta_keywords ?? ''" class="meta_key" :rows="5"
                     placeholder="Meta Keywords" />
             </div>
         </div>
@@ -56,7 +64,7 @@
     {{-- Popular Checkbox --}}
     <div class="form-check form-check-primary form-check-inline">
         <input type="checkbox" name="popular" id="form-check-default" value="1" class="form-check-input"
-            {{ $blog->popular == 1 ? 'checked' : '' }}>
+            {{ isset($blog) && $blog->popular == 1 ? 'checked' : '' }}>
         <label for="form-check-default" class="form-check-label">Popular</label>
     </div>
 

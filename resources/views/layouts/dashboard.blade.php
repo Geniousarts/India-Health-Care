@@ -116,6 +116,7 @@
             </div>
             <!--  BEGIN FOOTER  -->
             @include('admin.body.footer')
+
             <!--  END FOOTER  -->
         </div>
         <!--  END CONTENT AREA  -->
@@ -170,14 +171,13 @@
     </script>
     <!-- BEGIN PAGE LEVEL SCRIPTS -->
     <script src="{{ asset('backend/assets/src/plugins/src/table/datatable/datatables.js') }}"></script>
-    <script src="{{ asset('backend/assets/src/plugins/src/table/datatable/button-ext/dataTables.buttons.min.js') }}">
-    </script>
+    <script src="{{ asset('backend/assets/src/plugins/src/table/datatable/button-ext/dataTables.buttons.min.js') }}"></script>
     <script src="{{ asset('backend/assets/src/plugins/src/table/datatable/button-ext/jszip.min.js') }}"></script>
     <script src="{{ asset('backend/assets/src/plugins/src/table/datatable/button-ext/buttons.html5.min.js') }}"></script>
     <script src="{{ asset('backend/assets/src/plugins/src/table/datatable/button-ext/buttons.print.min.js') }}"></script>
     <script src="{{ asset('backend/assets/src/plugins/src/table/datatable/custom_miscellaneous.js') }}"></script>
 
-@yield('script') 
+@yield('script')
     <!-- END PAGE LEVEL SCRIPTS -->
 
 </body>

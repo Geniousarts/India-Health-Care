@@ -8,7 +8,20 @@ class Module extends Model
 {
     public $timestamps = false;
 
-    protected $guarded = [];
+    // ✅ FIX: Use fillable (not guarded)
+    protected $fillable = [
+        'name',
+        'heading',
+        'link',
+        'small_text',
+        'image',
+        'text',
+        'status',
+    ];
+
+    protected $casts = [
+        'status' => 'boolean',
+    ];
 
     public function scopeActive($query, $status)
     {

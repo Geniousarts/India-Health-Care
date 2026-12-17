@@ -2,102 +2,94 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\DataTables\BlogCategoryDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Blogcategory;
+use App\Traits\CommonTrait;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class BlogcategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        $category = Blogcategory::latest()->get(['id', 'category_name', 'category_slug']);
+    use CommonTrait;
 
-        return view('backend.blogcategory.all_blogcategory', compact('category'));
+    public function index(BlogCategoryDataTable $dataTable)
+    {
+        return $this->executeWithNotification(
+            function () use ($dataTable) {
+                return $dataTable->render('backend.blogcategory.all_blogcategory');
+            },
+            '', // No success message needed
+            'Failed to load blog categories.'
+        );
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        return view('backend.blogcategory.add_blogcategory');
+        return $this->executeWithNotification(
+            function () {
+                return view('backend.blogcategory.add_blogcategory');
+            },
+            '',
+            'Failed to open create category page.'
+        );
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'category_name' => 'required|unique:blogcategories|max:200',
+        $request->validate([
+            'name' => 'required|unique:blogcategories|max:200',
         ]);
 
-        Blogcategory::insert([
-            'category_name' => $request->category_name,
-            'category_slug' => strtolower(str_replace(' ', '-', $request->category_name)),
-        ]);
-
-        $notification = [
-            'message' => 'Blog Category Added Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
+        return $this->executeWithNotification(
+            function () use ($request) {
+                Blogcategory::create([
+                    'name' => $request->name,
+                    'slug' => Str::slug($request->name),
+                ]);
+            },
+            'Blog Category Added Successfully',
+            'Failed to add blog category.'
+        );
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Blogcategory $blogcategory)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Blogcategory $blogcategory)
     {
-
-        return view('backend.blogcategory.edit_blogcategory', compact('blogcategory'));
+        return $this->executeWithNotification(
+            function () use ($blogcategory) {
+                return view('backend.blogcategory.edit_blogcategory', compact('blogcategory'));
+            },
+            '',
+            'Failed to open edit category page.'
+        );
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Blogcategory $blogcategory)
     {
-        $validated = $request->validate([
-            'category_name' => 'required|max:200',
+        $request->validate([
+            'name' => 'required|max:200',
         ]);
 
-        $blogcategory->update([
-            'category_name' => $request->category_name,
-            'category_slug' => strtolower(str_replace(' ', '-', $request->category_name)),
-
-        ]);
-        $notification = [
-            'message' => 'Blog Category Updated Successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
+        return $this->executeWithNotification(
+            function () use ($request, $blogcategory) {
+                $blogcategory->update([
+                    'name' => $request->name,
+                    'slug' => Str::slug($request->name),
+                ]);
+            },
+            'Blog Category Updated Successfully',
+            'Failed to update blog category.'
+        );
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Blogcategory $blogcategory)
     {
-        $blogcategory->delete();
-        $notification = [
-            'message' => 'Blog Category Deleted successfully',
-            'alert-type' => 'success',
-        ];
-
-        return redirect()->back()->with($notification);
+        return $this->executeWithNotification(
+            function () use ($blogcategory) {
+                $blogcategory->delete();
+            },
+            'Blog Category Deleted successfully',
+            'Failed to delete blog category.'
+        );
     }
 }

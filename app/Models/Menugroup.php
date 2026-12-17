@@ -9,7 +9,12 @@ class Menugroup extends Model
 {
     public $timestamps = false;
 
-    protected $guarded = [];
+    // ✅ FIX: Use fillable (not guarded)
+    protected $fillable = [
+        'title',
+    ];
+
+    protected $casts = [];
 
     public function title(): Attribute
     {
